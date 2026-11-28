@@ -117,7 +117,7 @@ loopModel : ConcreteGroup→Group (BSymConcrete n) ⊨ CoxeterPresentation n
 loopModel .gen = loop
 loopModel .rel (cancel k) = ap (_∙ loop k) (cancel k) ∙ lCancel (loop k)
 loopModel .rel (comm k l p) = sym (Square→compPath (comm k l p))
-loopModel .rel (braid k l p) = sym (Hexagon→compPath (braid₌ k l p) (braid₁ k l p) (braid₂ k l p))
+loopModel .rel (braid k l p) = sym (Hexagon→compPath (hexagon (braid₌ k l p) (braid₁ k l p) (braid₂ k l p)))
 
 module Univ (H : ConcreteGroup ℓ) {n : ℕ} where
 
@@ -137,7 +137,7 @@ module Univ (H : ConcreteGroup ℓ) {n : ℕ} where
         open Hexagon
         hex : (k l : Fin n) → suc (k .fst) ≡ l .fst
           → Hexagon (M .gen k) (M .gen l) (M .gen k) (M .gen l) (M .gen k) (M .gen l)
-        hex k l p = doubleCompPath→Hexagon (compPathEq→doubleCompPathEq (sym (M .rel (braid k l p))))
+        hex k l p = compPath→Hexagon (sym (M .rel (braid k l p)))
 
   _♯ : ConcreteGroup→Group H ⊨ CoxeterPresentation n → ∞GroupHom (BSymConcrete n .fst) (H .fst)
   (M ♯) .fst = rec M

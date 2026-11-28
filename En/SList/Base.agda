@@ -20,13 +20,18 @@ data SList {ℓ} (A : Type ℓ) : Type ℓ where
 
     is-groupoid : isGroupoid (SList A)
 
+SList-hexagon : {A : Type ℓ} (x y z : A) (xs : SList A)
+    → Hexagon (swap x y (z :: xs)) (ap (y ::_) (swap x z xs)) (swap y z (x :: xs))
+        (ap (x ::_) (swap y z xs)) (swap x z (y :: xs)) (ap (z ::_) (swap x y xs))
+SList-hexagon x y z xs = hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs)
+
 SList-⬡ : {A : Type ℓ} (x y z : A) (xs : SList A) →
     Square
     (sym (swap x y (z :: xs)) ∙ ap (x ::_) (swap y z xs))
     (swap y z (x :: xs) ∙ sym (ap (z ::_) (swap x y xs)))
     (ap (y ::_) (swap x z xs))
     (swap x z (y :: xs))
-SList-⬡ x y z xs = Hexagon→Square (hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs))
+SList-⬡ x y z xs = Hexagon→Square (SList-hexagon x y z xs)
 
 SList-⬡' : {A : Type ℓ} (x y z : A) (xs : SList A) →
     Square

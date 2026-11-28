@@ -6,9 +6,6 @@ private
   variable
     A B C D E F G H : Type ℓ
 
--- postulate
---     sorry : ∀ {l} {A : Type l} → A
-
 record Hexagon {ℓ} {A : Type ℓ}
     {a b c d e f : A}
     (p : a ≡ b) (q : b ≡ c) (r : c ≡ d)
@@ -18,6 +15,8 @@ record Hexagon {ℓ} {A : Type ℓ}
     field ⬡₌ : a ≡ d
     field ⬡₁ : Square (sym p) r q ⬡₌
     field ⬡₂ : Square s (sym u) ⬡₌ t
+
+open Hexagon
 
 
 -- b c d      c-->d
@@ -100,37 +99,16 @@ HexagonRotate⁻ :
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     (⬡ : Hexagon p q r s t u )
     → Hexagon (sym s) p q t u (sym r)
-HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .Hexagon.⬡₌ = t ∙ u ∙ sym r
-HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .Hexagon.⬡₁ i j = 
+HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .⬡₌ = t ∙ u ∙ sym r
+HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .⬡₁ i j = 
     hcomp (λ k → λ
       { (i = i0) → compPath→Square (sym (rUnit (sym p ∙ s))) j k
       ; (i = i1) → invSides-fillerp (sym q) q refl (u ∙ sym r) (r ∙ sym u) (sym (symDistr r (sym u))) j k
       ; (j = i0) → invSides-filler (sym p) q i k
       ; (j = i1) → compPath→Square (lUnit (t ∙ u ∙ sym r)) i k
       })
-      ((⬡ .Hexagon.⬡₁ ∙h ⬡ .Hexagon.⬡₂ ) i j)
-HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .Hexagon.⬡₂ = compPath→Square (sym (assoc t (u ∙ sym r) r) ∙ ap (t ∙_) (sym (assoc u (sym r) r)) ∙ ap (λ x → t ∙ u ∙ x) (lCancel r) ∙ ap (t ∙_) (sym (rUnit u)))
-
-doubleCompPath→Hexagon :
-    {a b c d e f : A}
-    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
-    → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u) → Hexagon p q r s t u
-doubleCompPath→Hexagon {p = p} {q} {r} {s} {t} {u} P .Hexagon.⬡₌ = p ∙ q ∙ r
-doubleCompPath→Hexagon {p = p} {q} {r} {s} {t} {u} P .Hexagon.⬡₁ = compPath→Square (lUnit (q ∙ r) ∙ ap (_∙ q ∙ r) (sym (lCancel p)) ∙ sym (assoc (sym p) p (q ∙ r)))
-doubleCompPath→Hexagon {p = p} {q} {r} {s} {t} {u} P .Hexagon.⬡₂ = compPath→Square (ap (_∙ sym u) (sym (doubleCompPath≡compPath p q r) ∙ P ∙ (doubleCompPath≡compPath s t u)) ∙ sym (assoc s (t ∙ u) (sym u)) ∙ ap (s ∙_) (sym (assoc t u (sym u))) ∙ ap (λ a → s ∙ t ∙ a) (rCancel u) ∙ ap (s ∙_) (sym (rUnit t)))
-
-Hexagon→doubleCompPath :
-    {a b c d e f : A}
-    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
-    → Hexagon p q r s t u → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u)
-Hexagon→doubleCompPath {p = p} {q} {r} {s} {t} {u} ⬡ =
-    doubleCompPath≡compPath p q r
-    ∙ rUnit (p ∙ q ∙ r)
-    ∙ (ap ((p ∙ q ∙ r) ∙_) (sym (lCancel u)))
-    ∙ assoc (p ∙ q ∙ r) (sym u) u
-    ∙ ap (_∙ u) (sym (assoc p (q ∙ r) (sym u)) ∙ ap (p ∙_) (sym (assoc q r (sym u)) ∙ Square→compPath (⬡. Hexagon.⬡₁ ∙h ⬡. Hexagon.⬡₂)))
-    ∙ (ap (_∙ u) (assoc p (sym p ∙ s) t) ∙ ap (λ a → (a ∙ t) ∙ u ) (assoc p (sym p) s ∙ ap (_∙ s) (rCancel p) ∙ sym (lUnit s)) ∙ sym (assoc s t u))
-    ∙ sym (doubleCompPath≡compPath s t u)
+      ((⬡ .⬡₁ ∙h ⬡ .⬡₂ ) i j)
+HexagonRotate⁻ {p = p} {q} {r} {s} {t} {u} ⬡ .⬡₂ = compPath→Square (sym (assoc t (u ∙ sym r) r) ∙ ap (t ∙_) (sym (assoc u (sym r) r)) ∙ ap (λ x → t ∙ u ∙ x) (lCancel r) ∙ ap (t ∙_) (sym (rUnit u)))
 
 --  e f       e-->f
 -- a---d  ->  a   d
@@ -140,7 +118,7 @@ Hexagon→Square :
     {a b c d e f : A}
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     → Hexagon p q r s t u → Square (sym p ∙ s) (r ∙ sym u) q t
-Hexagon→Square {p = p} {q} {r} {s} {t} {u} ⬡ = ⬡ .Hexagon.⬡₁ ∙h ⬡ .Hexagon.⬡₂
+Hexagon→Square {p = p} {q} {r} {s} {t} {u} ⬡ = ⬡ .⬡₁ ∙h ⬡ .⬡₂
 
 Square→Hexagon :
     {a b c d e f : A}
@@ -178,3 +156,79 @@ compPath≡refl→≡sym : ∀ {ℓ} {A : Type ℓ} {a b : A} {p : a ≡ b} {q :
     (γ : p ∙ q ≡ refl) → p ≡ sym q
 compPath≡refl→≡sym {p = p} {q} γ =
   rUnit p ∙ ap (p ∙_) (sym (rCancel q)) ∙ assoc p q (sym q) ∙ ap (_∙ sym q) γ ∙ sym (lUnit (sym q))
+
+compPath3→Square : {a b c d : A} {p : a ≡ d} {r : a ≡ b} {q : b ≡ c} {s : c ≡ d}
+    → p ≡ r ∙ q ∙ s → Square r (sym s) p q
+compPath3→Square {p = p} {r} {q} {s} γ =
+    compPath→Square (ap (_∙ sym s) (γ ∙ assoc r q s) ∙ compPathr-cancel (sym s) (r ∙ q))
+
+Square→compPath3 : {a b c d : A} {p : a ≡ d} {r : a ≡ b} {q : b ≡ c} {s : c ≡ d}
+    → Square r (sym s) p q → p ≡ r ∙ q ∙ s
+Square→compPath3 {p = p} {r} {q} {s} S =
+    sym (compPathr-cancel s p) ∙ ap (_∙ s) (Square→compPath S) ∙ sym (assoc r q s)
+
+compPath3→Square' : {a b c d : A} {x : a ≡ d} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d}
+    → x ≡ p ∙ q ∙ r → Square (sym p) r q x
+compPath3→Square' {x = x} {p} {q} {r} γ =
+    compPath→Square (sym (compPathl-cancel (sym p) (q ∙ r)) ∙ ap (sym p ∙_) (sym γ))
+
+Square→compPath3' : {a b c d : A} {x : a ≡ d} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d}
+    → Square (sym p) r q x → x ≡ p ∙ q ∙ r
+Square→compPath3' {x = x} {p} {q} {r} S =
+    sym (compPathl-cancel p x) ∙ ap (p ∙_) (sym (Square→compPath S))
+
+Hexagon→compPath :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → Hexagon p q r s t u → p ∙ q ∙ r ≡ s ∙ t ∙ u
+Hexagon→compPath ⬡ = sym (Square→compPath3' (⬡ .⬡₁)) ∙ Square→compPath3 (⬡ .⬡₂)
+
+compPath→Hexagon :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → p ∙ q ∙ r ≡ s ∙ t ∙ u → Hexagon p q r s t u
+compPath→Hexagon {p = p} {q} {r} γ = hexagon (p ∙ q ∙ r) (compPath3→Square' refl) (compPath3→Square γ)
+
+compPath→Hexagon∙∙ :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → p ∙ q ∙ r ≡ s ∙ t ∙ u → Hexagon p q r s t u
+compPath→Hexagon∙∙ {p = p} {q} {r} γ =
+    hexagon (p ∙∙ q ∙∙ r)
+      (flipSquare (doubleCompPath-filler p q r))
+      (compPath3→Square (doubleCompPath≡compPath p q r ∙ γ))
+
+Pentagon :
+    {a b c d e : A}
+    (p : a ≡ b) (q : b ≡ c) (r : a ≡ d) (s : d ≡ e) (t : e ≡ c) → Type _
+Pentagon p q r s t = Hexagon p refl q r s t
+
+Pentagon→compPath :
+    {a b c d e : A}
+    {p : a ≡ b} {q : b ≡ c} {r : a ≡ d} {s : d ≡ e} {t : e ≡ c}
+    → Pentagon p q r s t → p ∙ q ≡ r ∙ s ∙ t
+Pentagon→compPath {p = p} {q} ⬠ = ap (p ∙_) (lUnit q) ∙ Hexagon→compPath ⬠
+
+compPath→Pentagon :
+    {a b c d e : A}
+    {p : a ≡ b} {q : b ≡ c} {r : a ≡ d} {s : d ≡ e} {t : e ≡ c}
+    → p ∙ q ≡ r ∙ s ∙ t → Pentagon p q r s t
+compPath→Pentagon {p = p} {q} γ = compPath→Hexagon (ap (p ∙_) (sym (lUnit q)) ∙ γ)
+
+HexagonFlip :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → Hexagon p q r s t u → Hexagon s t u p q r
+HexagonFlip ⬡ = compPath→Hexagon (sym (Hexagon→compPath ⬡))
+
+doubleCompPath→Hexagon :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u) → Hexagon p q r s t u
+doubleCompPath→Hexagon P = compPath→Hexagon (doubleCompPathEq→compPathEq P)
+
+Hexagon→doubleCompPath :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → Hexagon p q r s t u → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u)
+Hexagon→doubleCompPath ⬡ = compPathEq→doubleCompPathEq (Hexagon→compPath ⬡)
