@@ -157,46 +157,45 @@ compPath≡refl→≡sym : ∀ {ℓ} {A : Type ℓ} {a b : A} {p : a ≡ b} {q :
 compPath≡refl→≡sym {p = p} {q} γ =
   rUnit p ∙ ap (p ∙_) (sym (rCancel q)) ∙ assoc p q (sym q) ∙ ap (_∙ sym q) γ ∙ sym (lUnit (sym q))
 
-compPath3→Square : {a b c d : A} {p : a ≡ d} {r : a ≡ b} {q : b ≡ c} {s : c ≡ d}
-    → p ≡ r ∙ q ∙ s → Square r (sym s) p q
-compPath3→Square {p = p} {r} {q} {s} γ =
-    compPath→Square (ap (_∙ sym s) (γ ∙ assoc r q s) ∙ compPathr-cancel (sym s) (r ∙ q))
+private
+  filler→∙∙ : {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {x : a ≡ d}
+      → PathP (λ j → p (~ j) ≡ r j) q x → p ∙∙ q ∙∙ r ≡ x
+  filler→∙∙ {p = p} {q} {r} S i j =
+      hcomp (λ k → λ { (j = i0) → p (~ k)
+                     ; (j = i1) → r k
+                     ; (i = i1) → S k j
+                     })
+            (q j)
 
-Square→compPath3 : {a b c d : A} {p : a ≡ d} {r : a ≡ b} {q : b ≡ c} {s : c ≡ d}
-    → Square r (sym s) p q → p ≡ r ∙ q ∙ s
-Square→compPath3 {p = p} {r} {q} {s} S =
-    sym (compPathr-cancel s p) ∙ ap (_∙ s) (Square→compPath S) ∙ sym (assoc r q s)
+Hexagon→doubleCompPath :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → Hexagon p q r s t u → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u)
+Hexagon→doubleCompPath {p = p} {q} {r} {s} {t} {u} ⬡ =
+    (p ∙∙ q ∙∙ r) ≡⟨ filler→∙∙ (flipSquare (⬡ .⬡₁)) ⟩
+    ⬡ .⬡₌         ≡⟨ sym (filler→∙∙ (symP (flipSquare (⬡ .⬡₂)))) ⟩
+    (s ∙∙ t ∙∙ u) ∎
 
-compPath3→Square' : {a b c d : A} {x : a ≡ d} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d}
-    → x ≡ p ∙ q ∙ r → Square (sym p) r q x
-compPath3→Square' {x = x} {p} {q} {r} γ =
-    compPath→Square (sym (compPathl-cancel (sym p) (q ∙ r)) ∙ ap (sym p ∙_) (sym γ))
-
-Square→compPath3' : {a b c d : A} {x : a ≡ d} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d}
-    → Square (sym p) r q x → x ≡ p ∙ q ∙ r
-Square→compPath3' {x = x} {p} {q} {r} S =
-    sym (compPathl-cancel p x) ∙ ap (p ∙_) (sym (Square→compPath S))
+doubleCompPath→Hexagon :
+    {a b c d e f : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
+    → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u) → Hexagon p q r s t u
+doubleCompPath→Hexagon {p = p} {q} {r} {s} {t} {u} γ =
+    hexagon (p ∙∙ q ∙∙ r)
+      (flipSquare (doubleCompPath-filler p q r))
+      (flipSquare (symP (doubleCompPath-filler s t u ▷ sym γ)))
 
 Hexagon→compPath :
     {a b c d e f : A}
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     → Hexagon p q r s t u → p ∙ q ∙ r ≡ s ∙ t ∙ u
-Hexagon→compPath ⬡ = sym (Square→compPath3' (⬡ .⬡₁)) ∙ Square→compPath3 (⬡ .⬡₂)
+Hexagon→compPath ⬡ = doubleCompPathEq→compPathEq (Hexagon→doubleCompPath ⬡)
 
 compPath→Hexagon :
     {a b c d e f : A}
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     → p ∙ q ∙ r ≡ s ∙ t ∙ u → Hexagon p q r s t u
-compPath→Hexagon {p = p} {q} {r} γ = hexagon (p ∙ q ∙ r) (compPath3→Square' refl) (compPath3→Square γ)
-
-compPath→Hexagon∙∙ :
-    {a b c d e f : A}
-    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
-    → p ∙ q ∙ r ≡ s ∙ t ∙ u → Hexagon p q r s t u
-compPath→Hexagon∙∙ {p = p} {q} {r} γ =
-    hexagon (p ∙∙ q ∙∙ r)
-      (flipSquare (doubleCompPath-filler p q r))
-      (compPath3→Square (doubleCompPath≡compPath p q r ∙ γ))
+compPath→Hexagon γ = doubleCompPath→Hexagon (compPathEq→doubleCompPathEq γ)
 
 Pentagon :
     {a b c d e : A}
@@ -219,16 +218,4 @@ HexagonFlip :
     {a b c d e f : A}
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     → Hexagon p q r s t u → Hexagon s t u p q r
-HexagonFlip ⬡ = compPath→Hexagon (sym (Hexagon→compPath ⬡))
-
-doubleCompPath→Hexagon :
-    {a b c d e f : A}
-    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
-    → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u) → Hexagon p q r s t u
-doubleCompPath→Hexagon P = compPath→Hexagon (doubleCompPathEq→compPathEq P)
-
-Hexagon→doubleCompPath :
-    {a b c d e f : A}
-    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
-    → Hexagon p q r s t u → (p ∙∙ q ∙∙ r) ≡ (s ∙∙ t ∙∙ u)
-Hexagon→doubleCompPath ⬡ = compPathEq→doubleCompPathEq (Hexagon→compPath ⬡)
+HexagonFlip ⬡ = doubleCompPath→Hexagon (sym (Hexagon→doubleCompPath ⬡))
