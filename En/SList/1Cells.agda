@@ -83,7 +83,7 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) (p : xs ++ ys ≡ ys
 
     β-aux' : ap (x ::_) (++-:: y ys xs) ∙ ++-:: x ys (y :: xs) ∙ ap (ys ++_) (swap x y xs)
       ≡ swap x y (ys ++ xs) ∙ ap (y ::_) (++-:: x ys xs) ∙ ++-:: y ys (x :: xs)
-    β-aux' = doubleCompPathEq→compPathEq ++-β-aux
+    β-aux' = Hexagon∙∙→Hexagon∙ ++-β-aux
 
     β-nat : ap (x ::_) (ap (y ::_) p) ∙ swap x y (ys ++ xs)
       ≡ swap x y (xs ++ ys) ∙ ap (y ::_) (ap (x ::_) p)
