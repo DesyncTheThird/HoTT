@@ -199,7 +199,7 @@ module YBActTheory {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) w
               ; (j = i0) → down i k
               ; (j = i1) → ap ((z :: zs) ⊳_) (σ x y w) i
               })
-            (compPath→Square (lUnit _ ∙ Square→compPath (doubleCompPathEq→compPathEq P) ∙ sym (rUnit _) ∙ assoc _ _ _) i j)
+            (compPath→Square (lUnit _ ∙ Square→compPath (Hexagon∙∙→Hexagon∙ P) ∙ sym (rUnit _) ∙ assoc _ _ _) i j)
 
   opaque
     yb⊳∙∙ : (x y : A) (ys : SList A) (w : C)
@@ -227,6 +227,6 @@ module YBActTheory {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) w
   yb⊳ : (x y : A) (ys : SList A) (w : C)
     → Hexagon (ap (x ▸_) (σ⊳ y ys w)) (σ⊳ x ys (y ▸ w)) (ap (ys ⊳_) (σ x y w))
         (σ x y (ys ⊳ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ⊳ y ys (x ▸ w))
-  yb⊳ x y ys w = doubleCompPath→Hexagon (yb⊳∙∙ x y ys w)
+  yb⊳ x y ys w = Hexagon∙∙→Hexagon (yb⊳∙∙ x y ys w)
 
 open YBActTheory public

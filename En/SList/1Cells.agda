@@ -81,6 +81,14 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) (p : xs ++ ys ≡ ys
       ≡ ap (x ::_) (ap (y ::_) p) ∙ ap (x ::_) (++-:: y ys xs)
     β-ap-∙₁ = ap-∙ (x ::_) (ap (y ::_) p) (++-:: y ys xs)
 
+    β-aux' : ap (x ::_) (++-:: y ys xs) ∙ ++-:: x ys (y :: xs) ∙ ap (ys ++_) (swap x y xs)
+      ≡ swap x y (ys ++ xs) ∙ ap (y ::_) (++-:: x ys xs) ∙ ++-:: y ys (x :: xs)
+    β-aux' = Hexagon∙∙→Hexagon∙ ++-β-aux
+
+    β-nat : ap (x ::_) (ap (y ::_) p) ∙ swap x y (ys ++ xs)
+      ≡ swap x y (xs ++ ys) ∙ ap (y ::_) (ap (x ::_) p)
+    β-nat = sym (homotopyNatural (swap x y) p)
+
     β-ap-∙₂ : ap (y ::_) (ap (x ::_) p) ∙ ap (y ::_) (++-:: x ys xs)
       ≡ ap (y ::_) (ap (x ::_) p ∙ ++-:: x ys xs)
     β-ap-∙₂ = sym (ap-∙ (y ::_) (ap (x ::_) p) (++-:: x ys xs))
