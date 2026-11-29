@@ -116,6 +116,31 @@ module SListElimProp {ℓ ℓ'} {A : Type ℓ} (P : SList A → Type ℓ')
         (λ x y {xs} xs* → isProp→PathP (λ i → is-prop* (swap x y xs i)) (x ::* (y ::* xs*)) (y ::* (x ::* xs*)))
         (λ xs → isProp→isSet (is-prop* xs))
 
+module SListRec {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'}
+    (nil* : B)
+    (_::*_ : A → B → B)
+    (swap* : (x y : A) (b : B) → x ::* (y ::* b) ≡ y ::* (x ::* b))
+    (swap²* : (x y : A) (b : B) → swap* x y b ≡ sym (swap* y x b))
+    (⬡₌* : (x y z : A) (b : B) → x ::* (y ::* (z ::* b)) ≡ z ::* (y ::* (x ::* b)))
+    (⬡₁* : (x y z : A) (b : B)
+        → Square (sym (swap* x y (z ::* b))) (swap* y z (x ::* b)) (ap (y ::*_) (swap* x z b)) (⬡₌* x y z b))
+    (⬡₂* : (x y z : A) (b : B)
+        → Square (ap (x ::*_) (swap* y z b)) (sym (ap (z ::*_) (swap* x y b))) (⬡₌* x y z b) (swap* x z (y ::* b)))
+    (is-groupoid* : isGroupoid B)
+    where
+    rec : SList A → B
+    rec = SListElim.elim (λ _ → B) nil* (λ x → x ::*_) (λ x y → swap* x y) (λ x y → swap²* x y)
+      (λ x y z → ⬡₌* x y z) (λ x y z → ⬡₁* x y z) (λ x y z → ⬡₂* x y z) (λ _ → is-groupoid*)
+
+module SListRecSet {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'}
+    (nil* : B)
+    (_::*_ : A → B → B)
+    (swap* : (x y : A) (b : B) → x ::* (y ::* b) ≡ y ::* (x ::* b))
+    (is-set* : isSet B)
+    where
+    rec : SList A → B
+    rec = SListElimSet.elim (λ _ → B) nil* (λ x → x ::*_) (λ x y → swap* x y) (λ _ → is-set*)
+
 module SListElimPaths {ℓ ℓ'} {A : Type ℓ} (P : SList A → Type ℓ') (f g : (xs : SList A) → P xs)
     (nil* : f nil ≡ g nil)
     (_::*_ : (x : A) {xs : SList A} → (H : f xs ≡ g xs) → f (x :: xs) ≡ g (x :: xs))
@@ -151,3 +176,21 @@ module SListElim2Paths {ℓ ℓ'} {A : Type ℓ} (P : SList A → Type ℓ')
     elim =
       SListElimProp.elim (λ xs → p xs ≡ q xs) nil* _::*_
         (λ xs → is-groupoid* xs (f xs) (g xs) (p xs) (q xs))
+
+module SListRecPaths {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} (f g : SList A → B)
+    (nil* : f nil ≡ g nil)
+    (_::*_ : (x : A) {xs : SList A} → f xs ≡ g xs → f (x :: xs) ≡ g (x :: xs))
+    (swap* : (x y : A) {xs : SList A} (xs* : f xs ≡ g xs)
+        → PathP (λ i → f (swap x y xs i) ≡ g (swap x y xs i)) (x ::* (y ::* xs*)) (y ::* (x ::* xs*)))
+    (is-groupoid* : isGroupoid B)
+    where
+    rec : (xs : SList A) → f xs ≡ g xs
+    rec = SListElimPaths.elim (λ _ → B) f g nil* _::*_ swap* (λ _ → is-groupoid*)
+
+module SListRec2Paths {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} (f g : SList A → B) (p q : (xs : SList A) → f xs ≡ g xs)
+    (nil* : p nil ≡ q nil)
+    (_::*_ : (x : A) {xs : SList A} → p xs ≡ q xs → p (x :: xs) ≡ q (x :: xs))
+    (is-groupoid* : isGroupoid B)
+    where
+    rec : (xs : SList A) → p xs ≡ q xs
+    rec = SListElim2Paths.elim (λ _ → B) f g p q nil* _::*_ (λ _ → is-groupoid*)
