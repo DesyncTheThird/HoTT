@@ -1,0 +1,205 @@
+module En.YB.Properties where
+
+open import En.Prelude
+open import En.SList.Base
+open import En.YB.Base hiding ( _⊳_ )
+
+module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
+
+  open YBAct Act
+  open YBActBase Act
+
+  σσ : (x y : A) (w : C) → σ x y w ∙ σ y x w ≡ refl
+  σσ x y w = ap (σ x y w ∙_) (σ² y x w) ∙ rCancel (σ x y w)
+
+  σ⊳∷ : (x y : A) {ys : SList A} {w : C}
+    → x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w) → x ▸ y ▸ ys ⊳ w ≡ y ▸ ys ⊳ (x ▸ w)
+  σ⊳∷ x y {ys} {w} p = σ x y (ys ⊳ w) ∙ ap (y ▸_) p
+
+  -- a = ys ⊳ w, b = ys ⊳ (x ▸ w)
+  --
+  -- xyz·a ──σxyz·a──> yxz·a ──yσxz·a──> yzx·a ──yzp──> yz·b
+  --   │                                   │             │
+  -- xσyz·a              yb             σyzx·a   nat   σyz·b
+  --   ↓                                   ↓             ↓
+  -- xzy·a ──σxzy·a──> zxy·a ──zσxy·a──> zyx·a ──zyp──> zy·b
+  σ⊳-swap : (x y z : A) {ys : SList A} {w : C} (p : x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w))
+    → Square (σ⊳∷ x y {z :: ys} (σ⊳∷ x z {ys} p)) (σ⊳∷ x z {y :: ys} (σ⊳∷ x y {ys} p))
+             (ap (x ▸_) (σ y z (ys ⊳ w))) (σ y z (ys ⊳ (x ▸ w)))
+  σ⊳-swap x y z {ys} {w} p i j =
+    hcomp (λ k → λ
+      { (i = i0) → (σ x y (z ▸ ys ⊳ w) ∙ ap (y ▸_) (compPath-filler (σ x z (ys ⊳ w)) (ap (z ▸_) p) k)) j
+      ; (i = i1) → (σ x z (y ▸ ys ⊳ w) ∙ ap (z ▸_) (compPath-filler (σ x y (ys ⊳ w)) (ap (y ▸_) p) k)) j
+      ; (j = i0) → x ▸ σ y z (ys ⊳ w) i
+      ; (j = i1) → σ y z (p k) i
+      })
+      (Hexagon→compSquare (yb x y z (ys ⊳ w)) i j)
+
+  opaque
+    σ⊳ : (x : A) (ys : SList A) (w : C) → x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w)
+    σ⊳ x ys w =
+      SListRecPaths.rec (λ ys → x ▸ ys ⊳ w) (λ ys → ys ⊳ (x ▸ w))
+        refl
+        (λ y {ys} → σ⊳∷ x y {ys})
+        (λ y z {ys} → σ⊳-swap x y z {ys})
+        isGpd
+        ys
+
+  opaque
+    unfolding σ⊳
+
+    σ⊳-nil : (x : A) (w : C) → σ⊳ x nil w ≡ refl
+    σ⊳-nil x w = refl
+
+    σ⊳-cons : (x z : A) (zs : SList A) (w : C)
+      → σ⊳ x (z :: zs) w ≡ σ x z (zs ⊳ w) ∙ ap (z ▸_) (σ⊳ x zs w)
+    σ⊳-cons x z zs w = refl
+
+    σ⊳-[-] : (x y : A) (w : C) → σ⊳ x (y :: nil) w ≡ σ x y w
+    σ⊳-[-] x y w = sym (rUnit (σ x y w))
+
+  σ⊳-nat : (x : A) (ys : SList A) {w w' : C} (p : w ≡ w')
+    → Square (σ⊳ x ys w) (σ⊳ x ys w')
+             (ap (λ v → x ▸ ys ⊳ v) p) (ap (λ v → ys ⊳ (x ▸ v)) p)
+  σ⊳-nat x ys p i j = σ⊳ x ys (p i) j
+
+  module _ (x y : A) (w : C) (z : A) (zs : SList A) where
+    opaque
+      private
+        S : Square
+            (σ z x (zs ⊳ (y ▸ w)))
+            refl
+            (ap (z ▸_) (σ⊳ x zs (y ▸ w)))
+            (σ⊳ x (z :: zs) (y ▸ w))
+        S = compPath→Square (sym (rUnit (ap (z ▸_) (σ⊳ x zs (y ▸ w))))
+            ∙ lUnit (ap (z ▸_) (σ⊳ x zs (y ▸ w)))
+            ∙ ap (_∙ ap (z ▸_) (σ⊳ x zs (y ▸ w))) (sym (σσ z x (zs ⊳ (y ▸ w))))
+            ∙ sym (assoc (σ z x (zs ⊳ (y ▸ w))) (σ x z (zs ⊳ (y ▸ w))) (ap (z ▸_) (σ⊳ x zs (y ▸ w))))
+            ∙ ap (σ z x (zs ⊳ (y ▸ w)) ∙_) (sym (σ⊳-cons x z zs (y ▸ w))))
+        T : Square
+            (σ z x (y ▸ zs ⊳ w))
+            (σ z x (zs ⊳ (y ▸ w)))
+            (ap (λ a → z ▸ x ▸ a) (σ⊳ y zs w))
+            (ap (λ a → x ▸ z ▸ a) (σ⊳ y zs w))
+        T = homotopyNaturalSq (σ z x) (σ⊳ y zs w)
+        U : Square
+            (ap (x ▸_) (σ z y (zs ⊳ w)))
+            refl
+            (ap (λ a → x ▸ z ▸ a) (σ⊳ y zs w))
+            (ap (x ▸_) (σ⊳ y (z :: zs) w))
+        U = compPath→Square (sym (rUnit (ap (λ a → x ▸ z ▸ a) (σ⊳ y zs w)))
+            ∙ ap (ap (x ▸_)) (lUnit _
+              ∙ ap (_∙ ap (z ▸_) (σ⊳ y zs w)) (sym (σσ z y (zs ⊳ w)))
+              ∙ sym (assoc (σ z y (zs ⊳ w)) (σ y z (zs ⊳ w)) (ap (z ▸_) (σ⊳ y zs w)))
+              ∙ ap (σ z y (zs ⊳ w) ∙_) (sym (σ⊳-cons y z zs w)))
+            ∙ ap-∙ (x ▸_) (σ z y (zs ⊳ w)) (σ⊳ y (z :: zs) w))
+        S' : Square
+            (σ z y (zs ⊳ (x ▸ w)))
+            refl
+            (ap (z ▸_) (σ⊳ y zs (x ▸ w)))
+            (σ⊳ y (z :: zs) (x ▸ w))
+        S' = compPath→Square (sym (rUnit (ap (z ▸_) (σ⊳ y zs (x ▸ w))))
+            ∙ lUnit (ap (z ▸_) (σ⊳ y zs (x ▸ w)))
+            ∙ ap (_∙ ap (z ▸_) (σ⊳ y zs (x ▸ w))) (sym (σσ z y (zs ⊳ (x ▸ w))))
+            ∙ sym (assoc (σ z y (zs ⊳ (x ▸ w))) (σ y z (zs ⊳ (x ▸ w))) (ap (z ▸_) (σ⊳ y zs (x ▸ w))))
+            ∙ ap (σ z y (zs ⊳ (x ▸ w)) ∙_) (sym (σ⊳-cons y z zs (x ▸ w))))
+        T' : Square
+            (σ z y (x ▸ zs ⊳ w))
+            (σ z y (zs ⊳ (x ▸ w)))
+            (ap (λ a → z ▸ y ▸ a) (σ⊳ x zs w))
+            (ap (λ a → y ▸ z ▸ a) (σ⊳ x zs w))
+        T' = homotopyNaturalSq (σ z y) (σ⊳ x zs w)
+        U' : Square
+            (ap (y ▸_) (σ z x (zs ⊳ w)))
+            refl
+            (ap (λ a → y ▸ z ▸ a) (σ⊳ x zs w))
+            (ap (y ▸_) (σ⊳ x (z :: zs) w))
+        U' = compPath→Square (sym (rUnit (ap (λ a → y ▸ z ▸ a) (σ⊳ x zs w)))
+            ∙ ap (ap (y ▸_)) (lUnit _
+              ∙ ap (_∙ ap (z ▸_) (σ⊳ x zs w)) (sym (σσ z x (zs ⊳ w)))
+              ∙ sym (assoc (σ z x (zs ⊳ w)) (σ x z (zs ⊳ w)) (ap (z ▸_) (σ⊳ x zs w)))
+              ∙ ap (σ z x (zs ⊳ w) ∙_) (sym (σ⊳-cons x z zs w)))
+            ∙ ap-∙ (y ▸_) (σ z x (zs ⊳ w)) (σ⊳ x (z :: zs) w))
+        V : Hexagon (sym (ap (z ▸_) (σ x y (zs ⊳ w)))) (σ z x (y ▸ zs ⊳ w)) (ap (x ▸_) (σ z y (zs ⊳ w)))
+              (σ z y (x ▸ zs ⊳ w)) (ap (y ▸_) (σ z x (zs ⊳ w))) (sym (σ x y (z ▸ zs ⊳ w)))
+        V = HexagonRotate⁻ (yb z x y (zs ⊳ w))
+        down : Square
+               (σ z x (y ▸ zs ⊳ w) ∙ ap (x ▸_) (σ z y (zs ⊳ w)))
+               (σ z y (x ▸ zs ⊳ w) ∙ ap (y ▸_) (σ z x (zs ⊳ w)))
+               (ap (z ▸_) (σ x y (zs ⊳ w)))
+               (σ x y (z ▸ zs ⊳ w))
+        down = flipSquare (HexagonAssoc⁻ (Hexagon→Square V))
+        left : Square
+               (σ z x (y ▸ zs ⊳ w) ∙ ap (x ▸_) (σ z y (zs ⊳ w)))
+               refl
+               (ap (λ a → z ▸ x ▸ a) (σ⊳ y zs w) ∙ ap (z ▸_) (σ⊳ x zs (y ▸ w)))
+               (ap (x ▸_) (σ⊳ y (z :: zs) w) ∙ σ⊳ x (z :: zs) (y ▸ w))
+        left = tpt (λ a → Square
+                      (σ z x (y ▸ zs ⊳ w) ∙ ap (x ▸_) (σ z y (zs ⊳ w)))
+                      a
+                      (ap (λ a → z ▸ x ▸ a) (σ⊳ y zs w) ∙ ap (z ▸_) (σ⊳ x zs (y ▸ w)))
+                      (ap (x ▸_) (σ⊳ y (z :: zs) w) ∙ σ⊳ x (z :: zs) (y ▸ w)))
+                   (sym (lUnit refl))
+                   ((T ∙v S) ∙h (U ∙v (λ i j → σ⊳ x (z :: zs) (y ▸ w) i)))
+        right : Square
+                (σ z y (x ▸ zs ⊳ w) ∙ ap (y ▸_) (σ z x (zs ⊳ w)))
+                refl
+                (ap (λ a → z ▸ y ▸ a) (σ⊳ x zs w) ∙ ap (z ▸_) (σ⊳ y zs (x ▸ w)))
+                (ap (y ▸_) (σ⊳ x (z :: zs) w) ∙ σ⊳ y (z :: zs) (x ▸ w))
+        right = tpt (λ a → Square
+                       (σ z y (x ▸ zs ⊳ w) ∙ ap (y ▸_) (σ z x (zs ⊳ w)))
+                       a
+                       (ap (λ a → z ▸ y ▸ a) (σ⊳ x zs w) ∙ ap (z ▸_) (σ⊳ y zs (x ▸ w)))
+                       (ap (y ▸_) (σ⊳ x (z :: zs) w) ∙ σ⊳ y (z :: zs) (x ▸ w)))
+                    (sym (lUnit refl))
+                    ((T' ∙v S') ∙h (U' ∙v (λ i j → σ⊳ y (z :: zs) (x ▸ w) i)))
+
+      yb⊳-step : (p : (ap (x ▸_) (σ⊳ y zs w) ∙∙ σ⊳ x zs (y ▸ w) ∙∙ ap (zs ⊳_) (σ x y w))
+            ≡ (σ x y (zs ⊳ w) ∙∙ ap (y ▸_) (σ⊳ x zs w) ∙∙ σ⊳ y zs (x ▸ w)))
+        → Square
+          (ap (x ▸_) (σ⊳ y (z :: zs) w) ∙ σ⊳ x (z :: zs) (y ▸ w))
+          (ap (y ▸_) (σ⊳ x (z :: zs) w) ∙ σ⊳ y (z :: zs) (x ▸ w))
+          (σ x y (z ▸ zs ⊳ w))
+          (ap ((z :: zs) ⊳_) (σ x y w))
+      yb⊳-step p i j =
+        let P = sym (ap-∙∙ (z ▸_) (ap (x ▸_) (σ⊳ y zs w)) (σ⊳ x zs (y ▸ w)) (ap (zs ⊳_) (σ x y w)))
+              ∙ ap (ap (z ▸_)) p
+              ∙ ap-∙∙ (z ▸_) (σ x y (zs ⊳ w)) (ap (y ▸_) (σ⊳ x zs w)) (σ⊳ y zs (x ▸ w))
+        in hcomp (λ k → λ
+              { (i = i0) → left j k
+              ; (i = i1) → right j k
+              ; (j = i0) → down i k
+              ; (j = i1) → ap ((z :: zs) ⊳_) (σ x y w) i
+              })
+            (compPath→Square (lUnit _ ∙ Square→compPath (Hexagon∙∙→Hexagon∙ P) ∙ sym (rUnit _) ∙ assoc _ _ _) i j)
+
+  opaque
+    yb⊳∙∙ : (x y : A) (ys : SList A) (w : C)
+      → (ap (x ▸_) (σ⊳ y ys w) ∙∙ σ⊳ x ys (y ▸ w) ∙∙ ap (ys ⊳_) (σ x y w))
+      ≡ (σ x y (ys ⊳ w) ∙∙ ap (y ▸_) (σ⊳ x ys w) ∙∙ σ⊳ y ys (x ▸ w))
+    yb⊳∙∙ x y ys w = SListRec2Paths.rec
+      (λ ys → x ▸ y ▸ ys ⊳ w)
+      (λ ys → ys ⊳ (y ▸ x ▸ w))
+      (λ ys → ap (x ▸_) (σ⊳ y ys w) ∙∙ σ⊳ x ys (y ▸ w) ∙∙ ap (ys ⊳_) (σ x y w))
+      (λ ys → σ x y (ys ⊳ w) ∙∙ ap (y ▸_) (σ⊳ x ys w) ∙∙ σ⊳ y ys (x ▸ w))
+      ((λ i → ap (x ▸_) (σ⊳-nil y w i) ∙∙ σ⊳-nil x (y ▸ w) i ∙∙ σ x y w)
+      ∙ sym (lUnit (σ x y w))
+      ∙ rUnit _ ∙ rUnit _
+      ∙ sym (assoc (σ x y w) refl refl)
+      ∙ sym (doubleCompPath≡compPath (σ x y w) refl refl)
+      ∙ (λ i → σ x y w ∙∙ ap (y ▸_) (σ⊳-nil x w (~ i)) ∙∙ σ⊳-nil y (x ▸ w) (~ i)))
+      (λ z {zs} p →
+        doubleCompPath≡compPath (ap (x ▸_) (σ⊳ y (z :: zs) w)) (σ⊳ x (z :: zs) (y ▸ w)) (ap ((z :: zs) ⊳_) (σ x y w))
+        ∙ assoc (ap (x ▸_) (σ⊳ y (z :: zs) w)) (σ⊳ x (z :: zs) (y ▸ w)) (ap ((z :: zs) ⊳_) (σ x y w))
+        ∙ sym (Square→compPath (yb⊳-step x y w z zs p))
+        ∙ sym (doubleCompPath≡compPath (σ x y (z ▸ zs ⊳ w)) (ap (y ▸_) (σ⊳ x (z :: zs) w)) (σ⊳ y (z :: zs) (x ▸ w))))
+      isGpd
+      ys
+
+  yb⊳ : (x y : A) (ys : SList A) (w : C)
+    → Hexagon (ap (x ▸_) (σ⊳ y ys w)) (σ⊳ x ys (y ▸ w)) (ap (ys ⊳_) (σ x y w))
+        (σ x y (ys ⊳ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ⊳ y ys (x ▸ w))
+  yb⊳ x y ys w = Hexagon∙∙→Hexagon (yb⊳∙∙ x y ys w)
+
+
+open YBActProperties public
