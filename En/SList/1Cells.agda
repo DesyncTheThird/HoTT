@@ -4,6 +4,7 @@ open import En.Prelude
 open import En.SList.0Cells
 open import En.SList.Base
 open import En.YB.Base
+open import En.YB.Properties
 import En.SMG as S hiding (SMG* ; SMG*Fun)
 
 private
