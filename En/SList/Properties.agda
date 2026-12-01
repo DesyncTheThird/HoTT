@@ -6,6 +6,7 @@ open import En.SList.0Cells
 open import En.SList.1Cells
 open import En.SList.2Cells
 import En.SMG as S hiding (SMG* ; SMG*Fun)
+import En.MG as M
 open import En.SMG.Free
 
 private
@@ -29,6 +30,17 @@ SList* A .S.⬡₂ = sorry -- TODO: hexagon ⬡₂ for SList*
 SList* A .S.β² = sorry -- TODO: symmetry involution β² for SList*
 SList* A .S.is-groupoid = is-groupoid
 
+SListMG* : ∀ {ℓ} (A : Type ℓ) → M.MG*Sq (SList A)
+SListMG* A .M.𝕀 = nil
+SListMG* A .M._⊗_ = _++_
+SListMG* A .M.α = ++-α
+SListMG* A .M.Λ = ++-Λ
+SListMG* A .M.ρ = ++-ρ
+SListMG* A .M.▽ = ++-▽
+SListMG* A .M.⬠₌ = ++-⬠₌
+SListMG* A .M.⬠₁ = ++-⬠₁
+SListMG* A .M.⬠₂ = ++-⬠₂
+SListMG* A .M.is-groupoid = is-groupoid
 
 -- singletons
 
