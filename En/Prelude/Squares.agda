@@ -214,6 +214,18 @@ Hexagon→compSquare :
     → Hexagon p q r s t u → Square (p ∙ q) (t ∙ u) s r
 Hexagon→compSquare ⬡ = compPath→Square (sym (Hexagon→Hexagon∙ ⬡) ∙ assoc _ _ _)
 
+Hexagon∙Square :
+    {a b c d e f g h : A}
+    {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d} {v : c ≡ g} {w : d ≡ h} {x : g ≡ h}
+    → Hexagon p q r s t u → Square v w r x → Square (p ∙ q ∙ v) (t ∙ u ∙ w) s x
+Hexagon∙Square {p = p} {q} {r} {s} {t} {u} {v} {w} {x} ⬡ □ i j =
+  hcomp (λ k →
+          λ { (i = i0) → (p ∙ compPath-filler q v k) j
+            ; (i = i1) → (t ∙ compPath-filler u w k) j
+            ; (j = i0) → s i
+            ; (j = i1) → □ i k })
+          (Hexagon→compSquare ⬡ i j)
+
 Pentagon :
     {a b c d e : A}
     (p : a ≡ b) (q : b ≡ c) (r : a ≡ d) (s : d ≡ e) (t : e ≡ c) → Type _
@@ -262,3 +274,12 @@ HexagonFlip :
     {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : a ≡ e} {t : e ≡ f} {u : f ≡ d}
     → Hexagon p q r s t u → Hexagon s t u p q r
 HexagonFlip ⬡ = Hexagon∙∙→Hexagon (sym (Hexagon→Hexagon∙∙ ⬡))
+
+Hexagon∙∙001100 : {a b : A} (p : a ≡ b) → Hexagon∙∙ refl refl p p refl refl
+Hexagon∙∙001100 p i j =
+  hcomp (λ k →
+          λ { (i = i0) → doubleCompPath-filler refl refl p k j
+            ; (i = i1) → doubleCompPath-filler p refl refl k j
+            ; (j = i0) → p (i ∧ ~ k)
+            ; (j = i1) → p (i ∨ k) })
+          (p i)
