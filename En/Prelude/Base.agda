@@ -61,5 +61,10 @@ infix 40 _⁻¹ₑ
 _⁻¹ₑ : ∀ {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} → A ≃ B → B ≃ A
 _⁻¹ₑ = invEquiv
 
+-- shortcut for isoToEquiv
+isoEquiv : ∀ {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} (f : A → B) (g : B → A)
+  → section f g × retract f g → A ≃ B
+isoEquiv f g (sec , ret) = isoToEquiv (iso f g sec ret)
+
 postulate
     sorry : ∀ {ℓ : Level} {A : Type ℓ} → A
