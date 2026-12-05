@@ -71,7 +71,7 @@ module CodeSMG {El : Type ℓ}
   Code* _ .S.Λ = Λ
   Code* _ .S.ρ = ρ
   Code* _ .S.β = β
-  Code* _ .S.▽ X Y = compPath→Square₁ (encodeInj (lhs ∙ ▽ᶜ X Y ∙ sym rhs))
+  Code* _ .S.▽ X Y = □∙₃₂→□ (sym (encodeInj (lhs ∙ ▽ᶜ X Y ∙ sym rhs)))
     where
       lhs : encode (ap (_⊗ Y) (ρ X)) ≡ ρᶜ X ⊗ᶜ reflᶜ Y
       lhs = encode-⊗ₗ (ρ X) Y ∙ ap (_⊗ᶜ reflᶜ Y) (encodeDecode _)
@@ -80,7 +80,7 @@ module CodeSMG {El : Type ℓ}
               (encode-∙ _ _ ∙ cong₂ _∙ᶜ_ (encode-⊗ᵣ X (Λ Y) ∙ ap (reflᶜ X ⊗ᶜ_) (encodeDecode _)) (encodeRefl _))
   Code* _ .S.⬠₌ W X Y Z = α (W ⊗ X) Y Z ∙∙ refl ∙∙ α W X (Y ⊗ Z)
   Code* _ .S.⬠₁ W X Y Z = flipSquare (doubleCompPath-filler (α (W ⊗ X) Y Z) refl (α W X (Y ⊗ Z)))
-  Code* _ .S.⬠₂ W X Y Z = compPath→Square₂ (encodeInj (lhs ∙ ⬠ᶜ W X Y Z ∙ sym rhs))
+  Code* _ .S.⬠₂ W X Y Z = □∙₀₃→□ (sym (encodeInj (lhs ∙ ⬠ᶜ W X Y Z ∙ sym rhs)))
     where
       lhs : encode (α (W ⊗ X) Y Z ∙∙ refl ∙∙ α W X (Y ⊗ Z))
           ≡ αᶜ (W ⊗ X) Y Z ∙ᶜ (reflᶜ ((W ⊗ X) ⊗ (Y ⊗ Z)) ∙ᶜ αᶜ W X (Y ⊗ Z))
@@ -92,7 +92,7 @@ module CodeSMG {El : Type ℓ}
               (encode-∙ _ _ ∙ cong₂ _∙ᶜ_ (encodeDecode _) (encode-⊗ᵣ W _ ∙ ap (reflᶜ W ⊗ᶜ_) (encodeDecode _)))
   Code* _ .S.⬡₌ X Y Z = α X Y Z ∙∙ β X (Y ⊗ Z) ∙∙ α Y Z X
   Code* _ .S.⬡₁ X Y Z = flipSquare (doubleCompPath-filler (α X Y Z) (β X (Y ⊗ Z)) (α Y Z X))
-  Code* _ .S.⬡₂ X Y Z = compPath→Square₂ (encodeInj (lhs ∙ ⬡ᶜ X Y Z ∙ sym rhs))
+  Code* _ .S.⬡₂ X Y Z = □∙₀₃→□ (sym (encodeInj (lhs ∙ ⬡ᶜ X Y Z ∙ sym rhs)))
     where
       lhs : encode (α X Y Z ∙∙ β X (Y ⊗ Z) ∙∙ α Y Z X) ≡ αᶜ X Y Z ∙ᶜ (βᶜ X (Y ⊗ Z) ∙ᶜ αᶜ Y Z X)
       lhs = ap encode (doubleCompPath≡compPath _ _ _) ∙ encode-∙ _ _

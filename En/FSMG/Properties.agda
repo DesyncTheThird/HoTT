@@ -41,8 +41,8 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
     _♯* .S.-α₌ X Y Z = ap _♯ (α X Y Z) -- B.α (X ♯) (Y ♯) (Z ♯)
     _♯* .S.-α₁ X Y Z i j = (ap _♯ (α X Y Z)) j
     _♯* .S.-α₂ X Y Z i j = (B.α (X ♯) (Y ♯) (Z ♯)) j
-    _♯* .S.-Λ X = Eq→Square₀₃ (lCancel (B.Λ (X ♯)))
-    _♯* .S.-ρ X = Eq→Square₀₃ (lCancel (B.ρ (X ♯)))
+    _♯* .S.-Λ X = flipSquare (△∙→△₀₁₂₂ (rCancel (B.Λ (X ♯))))
+    _♯* .S.-ρ X = flipSquare (△∙→△₀₁₂₂ (rCancel (B.ρ (X ♯))))
     _♯* .S.-β X Y i j = (B.β (X ♯) (Y ♯)) i
 
   _♭ : Σ (FSMG A → B) (S.SMG*Fun*Sq (FSMG* A) B*) → (A → B)
@@ -61,7 +61,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
           (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ ap₂ B._⊗_ (p ∙ refl) (-⊗ h* Y Z ∙ ap₂ B._⊗_ q r)
         ≡⟨ ap (λ x → (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ x) (ap₂-∙ B._⊗_ p refl (-⊗ h* Y Z) (ap₂ B._⊗_ q r)) ⟩
           (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ (ap₂ B._⊗_ p (-⊗ h* Y Z)) ∙ ap₂ (B._⊗_) refl (ap₂ B._⊗_ q r)
-        ≡⟨ ap (λ z → (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ z) (Square→compPath (flipSquare (λ i j → (p j) B.⊗ pqpq (-⊗ h* Y Z) (ap₂ B._⊗_ q r) i j))) ⟩
+        ≡⟨ ap (λ z → (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ z) (Square→compPath (flipSquare (λ i j → (p j) B.⊗ □-refl (-⊗ h* Y Z) (ap₂ B._⊗_ q r) i j))) ⟩
           (ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z) ∙ ap ((h X) B.⊗_) (-⊗ h* Y Z) ∙ ap₃ (λ x y z → x B.⊗ (y B.⊗ z)) p q r
         ≡⟨ assoc (ap h (FSMG.α X Y Z)) (-⊗ h* X (Y FSMG.⊗ Z)) (ap ((h X) B.⊗_) (h* .-⊗ Y Z) ∙ ap₃ (λ x y z → x B.⊗ (y B.⊗ z)) p q r) ⟩
           ((ap h (FSMG.α X Y Z)) ∙ -⊗ h* X (Y FSMG.⊗ Z)) ∙ ap ((h X) B.⊗_) (h* .-⊗ Y Z) ∙ ap₃ (λ x y z → x B.⊗ (y B.⊗ z)) p q r
@@ -79,7 +79,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
           h* .-⊗ (X FSMG.⊗ Y) Z ∙ ap (B._⊗ h Z) (-⊗ h* X Y) ∙ ap₃ (λ x y z → (x B.⊗ y) B.⊗ z) p q r ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z)
         ≡⟨ ap (h* .-⊗ (X FSMG.⊗ Y) Z ∙_) (assoc (ap (B._⊗ h Z) (-⊗ h* X Y)) (ap₃ (λ x y z → (x B.⊗ y) B.⊗ z) p q r) (B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z))) ⟩
           h* .-⊗ (X FSMG.⊗ Y) Z ∙ (ap (B._⊗ h Z) (-⊗ h* X Y) ∙ ap₃ (λ x y z → (x B.⊗ y) B.⊗ z) p q r) ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z)
-        ≡⟨ ap (λ z → h* .-⊗ (X FSMG.⊗ Y) Z ∙ z ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z)) (Square→compPath (λ i j → pqpq (-⊗ h* X Y) (ap₂ B._⊗_ p q) i j B.⊗ r j)) ⟩
+        ≡⟨ ap (λ z → h* .-⊗ (X FSMG.⊗ Y) Z ∙ z ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z)) (Square→compPath (λ i j → □-refl (-⊗ h* X Y) (ap₂ B._⊗_ p q) i j B.⊗ r j)) ⟩
           h* .-⊗ (X FSMG.⊗ Y) Z ∙ (ap₂ B._⊗_ (h* .-⊗ X Y) r ∙ ap₂ (B._⊗_) (ap₂ (B._⊗_) p q) refl) ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z)
         ≡⟨ ap (λ x → (-⊗ h* (X FSMG.⊗ Y) Z ∙ x ∙ B.α ((f ♯) X) ((f ♯) Y) ((f ♯) Z))) (ap-lemma B._⊗_ p q r (h* .-⊗ X Y)) ⟩
           h* .-⊗ (X FSMG.⊗ Y) Z ∙ (ap₂ B._⊗_ (h* .-⊗ X Y ∙ ap₂ B._⊗_ p q) r) ∙ (λ i → (f ♯) (FSMG.α X Y Z i))
@@ -93,9 +93,9 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
             S : Square (ap (B.𝕀 B.⊗_) p) p (B.Λ (h X)) (B.Λ ((f ♯) X))
             S = flipSquare (S.Λ-nat*sq B* p)
             V : Square (h* .-⊗ FSMG.𝕀 X) (sym (B.Λ ((f ♯) X))) (ap h (FSMG.Λ X) ∙ p) (ap (B._⊗ (h X)) (h* .-𝕀) ∙ ap (B.𝕀 B.⊗_) p)
-            V = R ∙v (flipSquare (invSquareh S))
-            in tpt (λ x → Square (h* .-⊗ FSMG.𝕀 X ∙ x) p (ap h (FSMG.Λ X)) (ap (f ♯) (FSMG.Λ X)))
-               (sym (Square→compPath (ap₂-coh₁ B._⊗_ (h* .-𝕀) p)) ∙ sym (rUnit _)) (morphSquare V)
+            V = R ∙v (flipSquare (□-symᵢ S))
+            in ⬡∙→⬡₀₃₄₅ (⬡₀₁₃₄→⬡∙ V)
+               □∙₀⬭ ap (h* .-⊗ FSMG.𝕀 X ∙_) (sym (Square→compPath (ap₂-coh₁ B._⊗_ (h* .-𝕀) p)) ∙ sym (rUnit _))
                )
       (λ {X = X} q i j →
         let left1 : Square (sym (h* .-⊗ X FSMG.𝕀))
@@ -112,12 +112,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
                           (ap ((f ♯) X B.⊗_) (h* .-𝕀))
                           (ap (B._⊗ h FSMG.𝕀) q)
                           (h* .-⊗ X FSMG.𝕀 ∙ ap₂ B._⊗_ q (h* .-𝕀))
-            left = tpt (λ x → Square (sym (h* .-⊗ X FSMG.𝕀))
-                                     (ap ((f ♯) X B.⊗_) (h* .-𝕀))
-                                     x
-                                     (h* .-⊗ X FSMG.𝕀 ∙ ap₂ B._⊗_ q (h* .-𝕀))
-                                     )
-                       (sym (lUnit _)) (left1 ∙v left2)
+            left = (left1 ∙v left2) □∙₃⬭ sym (lUnit _)
             -- compPath→Square (assoc (sym (h* .-⊗ X FSMG.𝕀)) (h* .-⊗ X FSMG.𝕀) (ap₂ B._⊗_ q (h* .-𝕀)) ∙ ap (_∙ (ap₂ B._⊗_ q (h* .-𝕀))) (lCancel (h* .-⊗ X FSMG.𝕀)) ∙ Square→compPath (ap₂-coh₂ (flip B._⊗_) (h* .-𝕀) q))
             right : Square refl refl q q
             right i j = q i
@@ -125,12 +120,12 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
                          (B.ρ ((f ♯) X))
                          (ap ((f ♯) X B.⊗_) (h* .-𝕀))
                          (B.ρ ((f ♯) X))
-            up' i j = pqpq (ap ((f ♯) X B.⊗_) (h* .-𝕀)) (B.ρ ((f ♯) X)) i j
+            up' i j = □-refl (ap ((f ♯) X B.⊗_) (h* .-𝕀)) (B.ρ ((f ♯) X)) i j
             up : Square (ap ((f ♯) X B.⊗_) (h* .-𝕀))
                         (refl {x = (f ♯) X})
                         (ap ((f ♯) X B.⊗_) (h* .-𝕀) ∙ B.ρ ((f ♯) X))
                         (B.ρ ((f ♯) X))
-            up = shiftSquare up'
+            up = □→□₀₁₂₂ up'
             down' : Square (sym (h* .-⊗ X FSMG.𝕀))
                           (B.ρ (h X))
                           (ap (h X B.⊗_) (h* .-𝕀))
@@ -140,7 +135,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
                           (refl {x = h X})
                           (ap (h X B.⊗_) (h* .-𝕀) ∙ B.ρ (h X))
                           (ap h (FSMG.ρ X))
-            down = shiftSquare down'
+            down = □→□₀₁₂₂ down'
             base1 : Square (ap (B._⊗ h FSMG.𝕀) q)
                            (ap (B._⊗ B.𝕀) q)
                            (ap ((h X) B.⊗_) (h* .-𝕀))
@@ -200,7 +195,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
         S.SMG*Fun*Sq≡ {f = g♭ ♯} {g = g}
         (g♭ ♯*) g* (smg*nat*sq nat
           (λ i j → (g* .-𝕀) (~ i ∨ j))
-          λ X Y → forceSquare (foo (sym (ap₂ B._⊗_ (nat X) (nat Y))) (g* .-⊗ X Y))
+          λ X Y → forceSquare (□-inv (sym (ap₂ B._⊗_ (nat X) (nat Y))) (g* .-⊗ X Y))
           -- S.-⊗ g* X Y (~ i ∨ j)
         )
     -- ΣPathP ((funExt (λ x → sym (♯-uniq ((g , g*) ♭) g g* refl x)) , {! !}))
