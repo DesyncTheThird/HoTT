@@ -26,7 +26,7 @@ SList-⬡ : {A : Type ℓ} (x y z : A) (xs : SList A) →
     (swap y z (x :: xs) ∙ sym (ap (z ::_) (swap x y xs)))
     (ap (y ::_) (swap x z xs))
     (swap x z (y :: xs))
-SList-⬡ x y z xs = Hexagon→Square (hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs))
+SList-⬡ x y z xs = flipSquare (⬡→⬡₁₂₄₅ (hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs)))
 
 SList-⬡' : {A : Type ℓ} (x y z : A) (xs : SList A) →
     Square
@@ -34,15 +34,12 @@ SList-⬡' : {A : Type ℓ} (x y z : A) (xs : SList A) →
     (swap y z (x :: xs) ∙ (ap (z ::_) (swap y x xs)))
     (ap (y ::_) (swap x z xs))
     (swap x z (y :: xs))
-SList-⬡' x y z xs = tpt2
-    (λ a b → Square
-        (a ∙ ap (x ::_) (swap y z xs))
-        (swap y z (x :: xs) ∙ ap (z ::_) b)
-        (ap (y ::_) (swap x z xs))
-        (swap x z (y :: xs)))
-    (sym (swap² y x (z :: xs)))
-    (sym (swap² y x xs))
-    (SList-⬡ x y z xs)
+SList-⬡' x y z xs =
+  □≡ (ap (_∙ ap (x ::_) (swap y z xs)) (sym (swap² y x (z :: xs))))
+     refl
+     (ap (λ b → swap y z (x :: xs) ∙ ap (z ::_) b) (sym (swap² y x xs)))
+     refl
+     (SList-⬡ x y z xs)
 
 
 module SListElim {ℓ ℓ'} {A : Type ℓ} (P : SList A → Type ℓ')
