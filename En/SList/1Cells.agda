@@ -38,16 +38,13 @@ opaque
       (λ y {xs} p → swap x y (xs ++ ys) ∙ ap (y ::_) p)
       (λ y z {xs} p →
         let S i j = homotopyNaturalSq (swap y z) p j i
-            T = invSquarev (compPath→Triangle₀ (sym (ap-∙ (y ::_) (swap x z (xs ++ ys)) (ap (z ::_) p))))
-            U = invSquareh (compPath→Triangle₀ (sym (ap-∙ (z ::_) (swap x y (xs ++ ys)) (ap (y ::_) p))))
+            T = □-symⱼ (flipSquare (△∙→△₀₁₂₀ (sym (ap-∙ (y ::_) (swap x z (xs ++ ys)) (ap (z ::_) p)))))
+            U = □-symᵢ (flipSquare (△∙→△₀₁₂₀ (sym (ap-∙ (z ::_) (swap x y (xs ++ ys)) (ap (y ::_) p)))))
             V = T ∙h ⬡₁ x y z (xs ++ ys) ∙h ⬡₂ x y z (xs ++ ys)
-            W = flipSquare (yaMorphSquare (S ∙v U))
+            W = flipSquare (□→□₁₁₂₃ (S ∙v U))
             X = V ∙v W
-            Y = tpt3 (λ p' q r → Square p' ( swap y z (xs ++ x :: ys)
-                                           ∙ sym (ap (z ::_) (swap x y (xs ++ ys)
-                                           ∙ (ap (y ::_) p)))) q r)
-                     (sym (lUnit _)) (sym (rUnit _)) (sym (rUnit _)) X
-        in flipSquare (yaaMorphSquare Y))
+            Y = □≡ (sym (lUnit _)) (sym (rUnit _)) refl (sym (rUnit _)) X
+        in ⬡₀₁₃₄→⬡₅₁₂₄ (flipSquare Y))
       (λ xs → is-groupoid)
       xs
 
@@ -71,10 +68,8 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) where
           refl
           (ap (z ::_) (++-:: x zs (y :: xs)))
           (++-:: x (z :: zs) (y :: xs))
-      S = compPath→Square (sym (rUnit (ap (z ::_) (++-:: x zs (y :: xs))))
-          ∙ lUnit (ap (z ::_) (++-:: x zs (y :: xs))) ∙ (ap ( _∙ (ap (z ::_) (++-:: x zs (y :: xs)))) (sym (swap²-++-:: z x zs (y :: xs)))) ∙ sym (assoc (swap z x (zs ++ y :: xs)) (swap x z (zs ++ y :: xs)) (ap (z ::_) (++-:: x zs (y :: xs))))
-          ∙ ap (swap z x (zs ++ y :: xs) ∙_) (sym (++-::-cons x z zs (y :: xs)))
-          )
+      S = △∙→△₀₁₂₂ (sym (lUnit (ap (z ::_) (++-:: x zs (y :: xs))) ∙ (ap ( _∙ (ap (z ::_) (++-:: x zs (y :: xs)))) (sym (swap²-++-:: z x zs (y :: xs)))) ∙ sym (assoc (swap z x (zs ++ y :: xs)) (swap x z (zs ++ y :: xs)) (ap (z ::_) (++-:: x zs (y :: xs))))
+          ∙ ap (swap z x (zs ++ y :: xs) ∙_) (sym (++-::-cons x z zs (y :: xs)))))
       T : Square
           (swap z x (y :: zs ++ xs))
           (swap z x (zs ++ y :: xs))
@@ -86,18 +81,17 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) where
           refl
           (ap (λ a → x :: z :: a) (++-:: y zs xs))
           (ap (x ::_) (++-:: y (z :: zs) xs))
-      U = compPath→Square (sym ((rUnit (ap (λ a → x :: z :: a) (++-:: y zs xs))))
-          ∙ ap (ap (x ::_)) (lUnit _ ∙ ap (_∙ (ap (z ::_) (++-:: y zs xs))) (sym (swap²-++-:: z y zs xs))
+      U = △∙→△₀₁₂₂ (sym (ap (ap (x ::_)) (lUnit _ ∙ ap (_∙ (ap (z ::_) (++-:: y zs xs))) (sym (swap²-++-:: z y zs xs))
           ∙ sym (assoc (swap z y (zs ++ xs)) (swap y z (zs ++ xs)) (ap (z ::_) (++-:: y zs xs)))
           ∙ ap (swap z y (zs ++ xs) ∙_) (sym (++-::-cons y z zs xs)))
-          ∙ ap-∙ (x ::_) (swap z y (zs ++ xs)) (++-:: y (z :: zs) xs))
+          ∙ ap-∙ (x ::_) (swap z y (zs ++ xs)) (++-:: y (z :: zs) xs)))
       S' : Square
           (swap z y (zs ++ x :: xs))
           refl
           (ap (z ::_) (++-:: y zs (x :: xs)))
           (++-:: y (z :: zs) (x :: xs))
-      S' = compPath→Square ((sym (rUnit (ap (z ::_) (++-:: y zs (x :: xs))))) ∙ lUnit (ap (z ::_) (++-:: y zs (x :: xs))) ∙ (ap ( _∙ (ap (z ::_) (++-:: y zs (x :: xs)))) (sym (swap²-++-:: z y zs (x :: xs)))) ∙ sym (assoc (swap z y (zs ++ x :: xs)) (swap y z (zs ++ x :: xs)) (ap (z ::_) (++-:: y zs (x :: xs))))
-           ∙ ap (swap z y (zs ++ x :: xs) ∙_) (sym (++-::-cons y z zs (x :: xs))))
+      S' = △∙→△₀₁₂₂ (sym (lUnit (ap (z ::_) (++-:: y zs (x :: xs))) ∙ (ap ( _∙ (ap (z ::_) (++-:: y zs (x :: xs)))) (sym (swap²-++-:: z y zs (x :: xs)))) ∙ sym (assoc (swap z y (zs ++ x :: xs)) (swap y z (zs ++ x :: xs)) (ap (z ::_) (++-:: y zs (x :: xs))))
+           ∙ ap (swap z y (zs ++ x :: xs) ∙_) (sym (++-::-cons y z zs (x :: xs)))))
       T' : Square
           (swap z y (x :: zs ++ xs))
           (swap z y (zs ++ x :: xs))
@@ -109,18 +103,17 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) where
           refl
           (ap (λ a → y :: z :: a) (++-:: x zs xs))
           (ap (y ::_) (++-:: x (z :: zs) xs))
-      U' = compPath→Square (sym (rUnit (ap (λ a → y :: z :: a) (++-:: x zs xs)))
-           ∙ ap (ap (y ::_)) (lUnit _ ∙ ap (_∙ (ap (z ::_) (++-:: x zs xs))) (sym (swap²-++-:: z x zs xs)) ∙ sym (assoc (swap z x (zs ++ xs)) (swap x z (zs ++ xs)) (ap (z ::_) (++-:: x zs xs)))
+      U' = △∙→△₀₁₂₂ (sym (ap (ap (y ::_)) (lUnit _ ∙ ap (_∙ (ap (z ::_) (++-:: x zs xs))) (sym (swap²-++-:: z x zs xs)) ∙ sym (assoc (swap z x (zs ++ xs)) (swap x z (zs ++ xs)) (ap (z ::_) (++-:: x zs xs)))
            ∙ ap (swap z x (zs ++ xs) ∙_) (sym (++-::-cons x z zs xs)))
-           ∙ ap-∙ (y ::_) (swap z x (zs ++ xs)) (++-:: x (z :: zs) xs))
-      V : Hexagon (sym (ap (z ::_) (swap x y (zs ++ xs)))) (swap z x (y :: zs ++ xs)) (ap (x ::_) (swap z y (zs ++ xs))) (swap z y (x :: zs ++ xs)) (ap (y ::_) (swap z x (zs ++ xs))) (sym (swap x y (z :: zs ++ xs)))
-      V = HexagonRotate⁻ (hexagon (⬡₌ z x y (zs ++ xs)) (⬡₁ z x y (zs ++ xs)) (⬡₂ z x y (zs ++ xs)))
+           ∙ ap-∙ (y ::_) (swap z x (zs ++ xs)) (++-:: x (z :: zs) xs)))
+      V : Hexagon∙ (sym (ap (z ::_) (swap x y (zs ++ xs)))) (swap z x (y :: zs ++ xs)) (ap (x ::_) (swap z y (zs ++ xs))) (sym (swap x y (z :: zs ++ xs))) (ap (y ::_) (swap z x (zs ++ xs))) (swap z y (x :: zs ++ xs))
+      V = ⬡∙→⬡∙₅₀₁₂₃₄ (⬡→⬡∙ (hexagon (⬡₌ z x y (zs ++ xs)) (⬡₁ z x y (zs ++ xs)) (⬡₂ z x y (zs ++ xs))))
       down : Square
              (swap z x (y :: zs ++ xs) ∙ ap (x ::_) (swap z y (zs ++ xs)))
              (swap z y (x :: zs ++ xs) ∙ ap (y ::_) (swap z x (zs ++ xs)))
              (ap (z ::_) (swap x y (zs ++ xs)))
              (swap x y (z :: zs ++ xs))
-      down = flipSquare (HexagonAssoc⁻ (V .Hexagon.⬡₁ ∙h V .Hexagon.⬡₂))
+      down = ⬡∙→⬡₁₃₄₀ V
       left : Square
              (swap z x (y :: zs ++ xs) ∙ ap (x ::_) (swap z y (zs ++ xs)))
              refl
@@ -168,7 +161,7 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) where
             ; (i = i1) → right j k
             ; (j = i0) → down i k
             ; (j = i1) → ap (z :: zs ++_) (swap x y xs) i
-            }))) ((compPath→Square ((lUnit _) ∙ Square→compPath (doubleCompPathEq→compPathEq P) ∙ sym (rUnit _) ∙ assoc _ _ _)) i j)
+            }))) ((compPath→Square ((lUnit _) ∙ Square→compPath (⬡∙∙→⬡∙ P) ∙ sym (rUnit _) ∙ assoc _ _ _)) i j)
 
 -- this is the generalised path algebra used in β-boundary
 -- if inlined it causes agda to run out of memory
@@ -235,7 +228,7 @@ module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) (p : xs ++ ys ≡ ys
 
     β-aux' : ap (x ::_) (++-:: y ys xs) ∙ ++-:: x ys (y :: xs) ∙ ap (ys ++_) (swap x y xs)
       ≡ swap x y (ys ++ xs) ∙ ap (y ::_) (++-:: x ys xs) ∙ ++-:: y ys (x :: xs)
-    β-aux' = doubleCompPathEq→compPathEq ++-β-aux
+    β-aux' = ⬡∙∙→⬡∙ ++-β-aux
 
     β-nat : ap (x ::_) (ap (y ::_) p) ∙ swap x y (ys ++ xs)
       ≡ swap x y (xs ++ ys) ∙ ap (y ::_) (ap (x ::_) p)
