@@ -1,27 +1,11 @@
 module En.Prelude.Bigon where
 
-open import En.Prelude.Base public
+open import En.Prelude.Triangle public
 
 private
   variable
     A : Type ℓ
 
---    --p-->
--- a₀        b₁
---    --q-->
---
--- b₁ =========> b₁     a₀ ----p----> b₁     b₁ =========> b₁     a₀ ----p----> b₁
--- ^             ^      ||            ||     ^             ||     ||            ^
--- p   ₀₁₁₀      q      ||  ₀₀₁₁      ||     p   ₀₁₁₁      ||     ||  ₀₀₁₀      q
--- |             |      ||            ||     |             ||     ||            |
--- a₀ =========> a₀     a₀ ----q----> b₁     a₀ ----q----> b₁     a₀ =========> a₀
---
-Bigon Bigon₀₁₁₀ Bigon₀₀₁₁ Bigon₀₁₁₁ Bigon₀₀₁₀ : {a b : A} (p q : a ≡ b) → Type _
-Bigon p q = p ≡ q                     -- (1,1) cell
-Bigon₀₁₁₀ p q = Square p q refl refl  -- 1 0 | 0 1
-Bigon₀₀₁₁ p q = Square refl refl q p  -- 0 1 | 1 0
-Bigon₀₁₁₁ p q = Square p refl q refl  -- 1 0 | 1 0
-Bigon₀₀₁₀ p q = Square refl q refl p  -- 0 1 | 0 1
 
 module _ {a b : A} {p q : a ≡ b} where
 
@@ -38,40 +22,16 @@ module _ {a b : A} {p q : a ≡ b} where
   ⬭₀₀₁₁→⬭ B j i = B i (~ j)
 
   ⬭₀₁₁₀→⬭₀₁₁₁ : Bigon₀₁₁₀ p q → Bigon₀₁₁₁ p q
-  ⬭₀₁₁₀→⬭₀₁₁₁ B i j =
-    hcomp (λ k →
-            λ { (i = i0) → p j
-              ; (i = i1) → q (j ∨ k)
-              ; (j = i0) → q (i ∧ k)
-              ; (j = i1) → b })
-            (B i j)
+  ⬭₀₁₁₀→⬭₀₁₁₁ = △₀₁₂₀→△₀₁₂₂
 
   ⬭₀₁₁₁→⬭₀₁₁₀ : Bigon₀₁₁₁ p q → Bigon₀₁₁₀ p q
-  ⬭₀₁₁₁→⬭₀₁₁₀ B i j =
-    hcomp (λ k →
-            λ { (i = i0) → p j
-              ; (i = i1) → q (j ∨ ~ k)
-              ; (j = i0) → q (i ∧ ~ k)
-              ; (j = i1) → b })
-            (B i j)
+  ⬭₀₁₁₁→⬭₀₁₁₀ = △₀₁₂₂→△₀₁₂₀
 
   ⬭₀₀₁₁→⬭₀₀₁₀ : Bigon₀₀₁₁ p q → Bigon₀₀₁₀ p q
-  ⬭₀₀₁₁→⬭₀₀₁₀ B i j =
-    hcomp (λ k →
-            λ { (i = i0) → a
-              ; (i = i1) → q (j ∨ ~ k)
-              ; (j = i0) → q (i ∧ ~ k)
-              ; (j = i1) → p i })
-            (B i j)
+  ⬭₀₀₁₁→⬭₀₀₁₀ = △₀₁₂₂→△₀₁₂₀
 
   ⬭₀₀₁₀→⬭₀₀₁₁ : Bigon₀₀₁₀ p q → Bigon₀₀₁₁ p q
-  ⬭₀₀₁₀→⬭₀₀₁₁ B i j =
-    hcomp (λ k →
-            λ { (i = i0) → a
-              ; (i = i1) → q (j ∨ k)
-              ; (j = i0) → q (i ∧ k)
-              ; (j = i1) → p i })
-            (B i j)
+  ⬭₀₀₁₀→⬭₀₀₁₁ = △₀₁₂₀→△₀₁₂₂
 
   ⬭→⬭₀₁₁₁ : Bigon p q → Bigon₀₁₁₁ p q
   ⬭→⬭₀₁₁₁ = ⬭₀₁₁₀→⬭₀₁₁₁ ∘ ⬭→⬭₀₁₁₀
@@ -85,61 +45,71 @@ module _ {a b : A} {p q : a ≡ b} where
   ⬭₀₀₁₀→⬭ : Bigon₀₀₁₀ p q → Bigon p q
   ⬭₀₀₁₀→⬭ = ⬭₀₀₁₁→⬭ ∘ ⬭₀₀₁₀→⬭₀₀₁₁
 
-  --    --p-->               --q-->
-  -- a₀        b₁    -->   a₀        b₁
-  --    --q-->               --p-->
+  --    ──p₀──→             ──q₁──→
+  -- a₀         b₁   ↦   a₀         b₁
+  --    ──q₁──→             ──p₀──→
   --
   ⬭-flip : Bigon p q → Bigon q p
   ⬭-flip B = sym B
 
-  --    --p-->               --sym q-->
-  -- a₀        b₁    -->   b₁            a₀
-  --    --q-->               --sym p-->
+  --    ──p₀──→             ──q₁⁻¹──→
+  -- a₀         b₁   ↦   b₀           a₁
+  --    ──q₁──→             ──p₀⁻¹──→
   --
   ⬭-rot : Bigon p q → Bigon (sym q) (sym p)
   ⬭-rot B = ap sym (sym B)
 
-  --    --p'->
-  --    --p-->
-  -- a₀        b₁
-  --    --q-->
+  --    ──p₀'──→
+  -- a₀ ──p₀───→ b₁
+  --    ──q₁───→
   --
-  _⬭∙₀⬭_ : {p' : a ≡ b} → Bigon p q → p ≡ p' → Bigon p' q
+  _⬭∙₀⬭_ : {p' : a ≡ b} → Bigon p q → Bigon p p' → Bigon p' q
   B ⬭∙₀⬭ B' = sym B' ∙ B
 
-  --    --p-->
-  -- a₀        b₁
-  --    --q-->
-  --    --q'->
+  --    ──p₀───→
+  -- a₀ ──q₁───→ b₁
+  --    ──q₁'──→
   --
-  _⬭∙₁⬭_ : {q' : a ≡ b} → Bigon p q → q ≡ q' → Bigon p q'
+  _⬭∙₁⬭_ : {q' : a ≡ b} → Bigon p q → Bigon q q' → Bigon p q'
   B ⬭∙₁⬭ B' = B ∙ B'
 
 module _ {a b : A} where
 
-  ⬭refl₀₁₁₀ : (p : a ≡ b) → Bigon₀₁₁₀ p p
-  ⬭refl₀₁₁₀ p = refl
-
-  ⬭refl₀₀₁₁ : (p : a ≡ b) → Bigon₀₀₁₁ p p
-  ⬭refl₀₀₁₁ p i j = p i
-
-  ⬭refl₀₁₁₁ : (p : a ≡ b) → Bigon₀₁₁₁ p p
-  ⬭refl₀₁₁₁ p i j = p (i ∨ j)
-
-  ⬭refl₀₀₁₀ : (p : a ≡ b) → Bigon₀₀₁₀ p p
-  ⬭refl₀₀₁₀ p i j = p (i ∧ j)
-
+  --    ───────p────────→          b₁ ══════════ b₁
+  -- a₀     ·   ·   ·     b₁       ↑  ─────────  ↑
+  --    ───────p────────→      ↦   p  ─────────  p
+  --                               │  ─────────  │
+  --                               a₀ ══════════ a₀
+  --
   ⬭→⬭₀₁₁₀-refl : (p : a ≡ b) → ⬭→⬭₀₁₁₀ (refl {x = p}) ≡ ⬭refl₀₁₁₀ p
   ⬭→⬭₀₁₁₀-refl p = refl
 
+  --    ───────p────────→          a₀ ────p────→ b₁
+  -- a₀     ·   ·   ·     b₁       ║   │  │  │   ║
+  --    ───────p────────→      ↦   ║   │  │  │   ║
+  --                               ║   │  │  │   ║
+  --                               a₀ ────p────→ b₁
+  --
   ⬭→⬭₀₀₁₁-refl : (p : a ≡ b) → ⬭→⬭₀₀₁₁ (refl {x = p}) ≡ ⬭refl₀₀₁₁ p
   ⬭→⬭₀₀₁₁-refl p = refl
 
+  --    ───────p────────→          b₁ ══════════ b₁
+  -- a₀     ·   ·   ·     b₁       ↑  ───────┐   ║
+  --    ───────p────────→      ↦   p  ────┐  │   ║
+  --                               │  ─┐  │  │   ║
+  --                               a₀ ────p────→ b₁
+  --
   ⬭→⬭₀₁₁₁-refl : (p : a ≡ b) → ⬭→⬭₀₁₁₁ (refl {x = p}) ≡ ⬭refl₀₁₁₁ p
-  ⬭→⬭₀₁₁₁-refl p = sorry -- TODO: ⬭→⬭₀₁₁₁ refl is ⬭refl₀₁₁₁
+  ⬭→⬭₀₁₁₁-refl p = □-slide-uniq _ (λ k i j → ⬭refl₀₀₁₀ (⬭refl₀₁₁₁ p j) k i)
 
+  --    ───────p────────→          a₀ ────p────→ b₁
+  -- a₀     ·   ·   ·     b₁       ║   │  │  └─  ↑
+  --    ───────p────────→      ↦   ║   │  └────  p
+  --                               ║   └───────  │
+  --                               a₀ ══════════ a₀
+  --
   ⬭→⬭₀₀₁₀-refl : (p : a ≡ b) → ⬭→⬭₀₀₁₀ (refl {x = p}) ≡ ⬭refl₀₀₁₀ p
-  ⬭→⬭₀₀₁₀-refl p = sorry -- TODO: ⬭→⬭₀₀₁₀-refl is ⬭refl₀₀₁₀
+  ⬭→⬭₀₀₁₀-refl p = □-slide-uniq _ (λ k i j → symP (⬭refl₀₁₁₁ (⬭refl₀₀₁₀ p i)) k j)
 
 module _ {a b : A} {p q : a ≡ b} where
 
@@ -150,7 +120,7 @@ module _ {a b : A} {p q : a ≡ b} where
   ⬭₀₀₁₁≃⬭ = isoEquiv ⬭₀₀₁₁→⬭ ⬭→⬭₀₀₁₁ ((λ _ → refl) , (λ _ → refl))
 
   ⬭₀₁₁₁≃⬭₀₁₁₀ : Bigon₀₁₁₁ p q ≃ Bigon₀₁₁₀ p q
-  ⬭₀₁₁₁≃⬭₀₁₁₀ = isoEquiv ⬭₀₁₁₁→⬭₀₁₁₀ ⬭₀₁₁₀→⬭₀₁₁₁ sorry -- TODO: ⬭₀₁₁₁ view inverse laws
+  ⬭₀₁₁₁≃⬭₀₁₁₀ = □-slide≃ (□worm-sym (△₀₁₂₀→△₀₁₂₂-worm p refl q))
 
   ⬭₀₀₁₀≃⬭₀₀₁₁ : Bigon₀₀₁₀ p q ≃ Bigon₀₀₁₁ p q
-  ⬭₀₀₁₀≃⬭₀₀₁₁ = isoEquiv ⬭₀₀₁₀→⬭₀₀₁₁ ⬭₀₀₁₁→⬭₀₀₁₀ sorry -- TODO: ⬭₀₀₁₀ view inverse laws
+  ⬭₀₀₁₀≃⬭₀₀₁₁ = □-slide≃ (△₀₁₂₀→△₀₁₂₂-worm refl p q)
