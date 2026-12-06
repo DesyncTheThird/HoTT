@@ -183,6 +183,19 @@ module _ {a b c d e f : A}
     ⬡∙→⬡₁₃₄₀ : Hexagon∙ p q r s t u → Hexagon₁₃₄₀ p q r s t u
     ⬡∙→⬡₁₃₄₀ = ⬡₀₁₃₄→⬡₁₃₄₀ ∘ ⬡∙→⬡₀₁₃₄
 
+    --      b₁ ──q₁──→ c₂
+    --     ^             \
+    --    p₀              r₂         f₅ ──t₄──(e₄)──s₃──→ d₃
+    --   /                 v         ↑                    ↑
+    -- a₀         ∙         d₃   ↦   u₅       ₀₅₃₂        r₂
+    --   \                 ^         │                    │
+    --    u₅              s₃         a₀ ──p₀──(b₁)──q₁──→ c₂
+    --     v             /
+    --      f₅ ──t₄──→ e₄
+    --
+    ⬡∙→⬡₀₅₃₂ : Hexagon∙ p q r s t u → Hexagon₀₅₃₂ p q r s t u
+    ⬡∙→⬡₀₅₃₂ = flipSquare ∘ ⬡∙→⬡₀₂₃₅
+
 module _ {a b c d e f : A}
   {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f} where
   opaque
@@ -199,6 +212,22 @@ module _ {a b c d e f : A}
     --
     ⬡∙→⬡∙₅₀₁₂₃₄ : Hexagon∙ p q r s t u → Hexagon∙₅₀₁₂₃₄ p q r s t u
     ⬡∙→⬡∙₅₀₁₂₃₄ = ⬡₀₁₃₄→⬡∙ ∘ □-rot₃ ∘ ⬡∙→⬡₀₂₃₅
+
+module _ {a b : A} {p q : a ≡ b} where
+
+  ⬭→⬡∙∙₀₀₀₁₁₁ : Bigon p q → Bigon₀₀₀₁₁₁ p q
+  ⬭→⬡∙∙₀₀₀₁₁₁ B i j =
+    hcomp (λ k →
+             λ { (i = i0) → doubleCompPath-filler refl refl p k j
+               ; (i = i1) → doubleCompPath-filler q refl refl k j
+               ; (j = i0) → q (i ∧ ~ k)
+               ; (j = i1) → p (i ∨ k)  })
+             (B (~ j) i)
+
+module _ {a b : A} (p : a ≡ b) where
+
+  ⬡refl₀₀₀₁₁₁ : Bigon₀₀₀₁₁₁ p p
+  ⬡refl₀₀₀₁₁₁ = ⬭→⬡∙∙₀₀₀₁₁₁ (⬭refl₀₁₁₀ p)
 
 module _ where
 

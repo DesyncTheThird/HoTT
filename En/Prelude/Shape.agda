@@ -358,6 +358,17 @@ Hexagon₁₃₄₀ : ⬡Shape A
 Hexagon₁₃₄₀ p q r s t u = Square (q ∙ r) (u ∙ t) (sym p) (sym s)  -- 2 1 | 1 2 from b
 {-# DISPLAY Square (_∙_ q r) (_∙_ u t) (sym p) (sym s) = Hexagon₁₃₄₀ p q r s t u #-}
 
+-- f₅ ──t₄──(e₄)──s₃──→ d₃
+-- ↑                    ↑
+-- u₅       ₀₅₃₂        r₂
+-- │                    │
+-- a₀ ──p₀──(b₁)──q₁──→ c₂
+--
+Hexagon₀₅₃₂ : ⬡Shape A
+Hexagon₀₅₃₂ p q r s t u = Square u r (p ∙ q) (t ∙ s)  -- 2 1 | 1 2
+{-# DISPLAY Square u r (_∙_ p q) (_∙_ t s) = Hexagon₀₅₃₂ p q r s t u #-}
+
+
 --      a₀ ──p₀──→ b₁
 --     ^             \
 --    u₅⁻¹            q₁
@@ -370,3 +381,53 @@ Hexagon₁₃₄₀ p q r s t u = Square (q ∙ r) (u ∙ t) (sym p) (sym s)  --
 --
 Hexagon∙₅₀₁₂₃₄ : ⬡Shape A
 Hexagon∙₅₀₁₂₃₄ p q r s t u = Hexagon∙ (sym u) p q (sym r) s t
+
+--      a₀ ══════ a₀
+--     /            \
+--    /              p₀
+--   /                v
+-- a₀     ₀₀₀₁₁₁       b₁
+--   \                /
+--    q₁             /
+--     v            /
+--      b₁ ══════ b₁
+--
+Bigon₀₀₀₁₁₁ : ⬭Shape A
+Bigon₀₀₀₁₁₁ p q = Hexagon∙∙ refl refl p refl refl q
+
+
+--      b₁ ──q₁──→ c₂ ──r₂──→ d₃
+--     ^                        \
+--    p₀                         s₃
+--   /                            v
+-- a₀             4+4              e₄
+--   \                            ^
+--    w₇                         t₄
+--     v                        /
+--      h₇ ──v₆──→ g₆ ──u₅──→ f₅
+--
+OctShape : ∀ {ℓ} → Type ℓ → Type (ℓ-suc ℓ)
+OctShape {ℓ} A = {a b c d e f g h : A} (p : a ≡ b) (q : b ≡ c) (r : c ≡ d) (s : d ≡ e) (t : f ≡ e) (u : g ≡ f) (v : h ≡ g) (w : a ≡ h) → Type ℓ
+
+--      b₁ ──q₁──→ c₂ ──r₂──→ d₃
+--     ^                        \
+--    p₀                         s₃
+--   /                            v
+-- a₀             ∙∙               e₄
+--   \                            ^
+--    w₇                         t₄
+--     v                        /
+--      h₇ ──v₆──→ g₆ ──u₅──→ f₅
+--
+Octagon∙∙ : OctShape A
+Octagon∙∙ p q r s t u v w = p ∙ (q ∙∙ r ∙∙ s) ≡ w ∙ (v ∙∙ u ∙∙ t)  -- (4,4) cell
+{-# DISPLAY _≡_ (_∙_ p (_∙∙_∙∙_ q r s)) (_∙_ w (_∙∙_∙∙_ v u t)) = Octagon∙∙ p q r s t u v w #-}
+
+-- h₇ ──v₆──(g₆)──u₅──(f₅)──t₄──→ e₄
+-- ↑                              ↑
+-- w₇            ₀₇₄₃             s₃
+-- │                              │
+-- a₀ ──p₀──(b₁)──q₁──(c₂)──r₂──→ d₃
+--
+Octagon∙₀₇₄₃ : OctShape A
+Octagon∙₀₇₄₃ p q r s t u v w = Square w s (p ∙ q ∙ r) (v ∙ u ∙ t)  -- (4,4) cell
