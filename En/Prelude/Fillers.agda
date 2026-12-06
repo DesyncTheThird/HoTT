@@ -46,6 +46,28 @@ module _ {a b : A} where
   ⬭refl₀₀₁₀ p i j = p (i ∧ j)
 
 
+module _ {a b c : A} where
+
+  -- a₀ ──p──(b₁)──q──→ c₂
+  -- ↑    │        │    ║
+  -- p⁻¹  │   ┌────┘    ║
+  -- │  ──┘   │         ║
+  -- b₁ ──────q───────→ c₂
+  --
+  ∙-fill₀₁₂₂ : (p : a ≡ b) (q : b ≡ c) → Triangle₀₁₂₂ (sym p) (p ∙ q) q
+  ∙-fill₀₁₂₂ p q = flipSquare (compPath-filler' p q)
+
+  -- c₂ ═════════════ c₂
+  -- ↑  ────────────  ↑
+  -- q                p (b₁) q
+  -- │       ┌──────  │
+  -- │       │        │
+  -- b₁ ────p⁻¹─────→ a₀
+  --
+  ∙-fill₀₂₂₁ : (p : a ≡ b) (q : b ≡ c) → Triangle₀₂₂₁ (sym p) (p ∙ q) q
+  ∙-fill₀₂₂₁ = compPath-filler'
+
+
 module _ {a b c d : A} where
 
   -- d₃ ───────────r───────────→ c₂

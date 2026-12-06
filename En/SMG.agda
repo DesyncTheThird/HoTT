@@ -93,10 +93,10 @@ record SMG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
 
     is-groupoid : isGroupoid El
 
-  Λ-nat*sq : {X Y : El} (p : X ≡ Y) → Square (Λ X) (Λ Y) (ap (𝕀 ⊗_) p) p
-  Λ-nat*sq p = homotopyNaturalSq Λ p
+  Λ-nat*sq' : {X Y : El} (p : X ≡ Y) → Square (Λ X) (Λ Y) (ap (𝕀 ⊗_) p) p
+  Λ-nat*sq' p = homotopyNaturalSq' Λ p
 
-  ρ-nat*sq : {X Y : El} (p : X ≡ Y) → Square (ρ X) (ρ Y) (ap (_⊗ 𝕀) p) p
+  ρ-nat*sq : {X Y : El} (p : X ≡ Y) → Square (ap (_⊗ 𝕀) p) p (ρ X) (ρ Y)
   ρ-nat*sq p = homotopyNaturalSq ρ p
 
   ⊗-bi : {X X' Y Y' : El} (p : X ≡ X') (q : Y ≡ Y')
@@ -108,13 +108,13 @@ record SMG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
     → Square (α X Y Z) (α X' Y' Z') (ap₃ (λ X Y Z → (X ⊗ Y) ⊗ Z) p q r) (ap₃ (λ X Y Z → X ⊗ (Y ⊗ Z)) p q r)
   α-nat p q r i j = α (p i) (q i) (r i) j
 
-  β-nat : {X X' Y Y' : El} (p : X ≡ X') (q : Y ≡ Y')
+  β-nat' : {X X' Y Y' : El} (p : X ≡ X') (q : Y ≡ Y')
     → Square (β X Y) (β X' Y') (ap₂ _⊗_ p q) (ap₂ _⊗_ q p)
-  β-nat p q i j = β (p i) (q i) j
+  β-nat' p q i j = β (p i) (q i) j
 
-
-
- -- (homotopyNatural {f = {!λ X → 𝕀 ⊗ X!}} {g = λ X → X} {!!} {!!}) -- (homotopyNatural {f = λ X → 𝕀 ⊗ X} {g = λ X → X} Λ p)
+  β-nat : {X X' Y Y' : El} (p : X ≡ X') (q : Y ≡ Y')
+    → Square (ap₂ _⊗_ p q) (ap₂ _⊗_ q p) (β X Y) (β X' Y')
+  β-nat p q i j = β (p j) (q j) i
 
 open SMG*Sq public
 
@@ -260,6 +260,13 @@ module _ {ℓ ℓ'}
   --   -- {c₋₁₀ = ap (B._⊗ f X) (f* .-𝕀)} {c₋₁₁ = ap (B._⊗ g X) (g* .-𝕀)}
   --   --   (flipSquare (s .nat-⊗ A.𝕀 X)) {!!} {!!} {!!} {!!} {!!} B.is-groupoid i j k
 
+  private
+    nat-α-worm : (s : SMG*Nat*Sq f* g*) (X Y Z : A)
+      → □Wormhole (ap f (A.α X Y Z)) (s .nat (X A.⊗ (Y A.⊗ Z))) (ap g (A.α X Y Z)) (s .nat ((X A.⊗ Y) A.⊗ Z))
+          (f* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat X) (s .nat (Y A.⊗ Z))) (g* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat (X A.⊗ Y)) (s .nat Z))
+    nat-α-worm s X Y Z = □worm (f* .-α₁ X Y Z) (flipSquare (s .nat-⊗ X (Y A.⊗ Z)))
+      (g* .-α₁ X Y Z) (flipSquare (s .nat-⊗ (X A.⊗ Y) Z))
+
   lemma : (s : SMG*Nat*Sq f* g*) → PathP (λ i → SMG*Fun*Sq A* B* (λ x → SMG*Nat*Sq.nat s x i)) f* g*
   -- lemma s i =
   --   smg*fun*sq (s .nat-𝕀 i) (λ X Y → s .nat-⊗ X Y i) {!!} {!!} {!!} {!!} {!!} {!!}
@@ -267,37 +274,19 @@ module _ {ℓ ℓ'}
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) i .-𝕀 = nat-𝕀 i
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) i .-⊗ X Y = nat-⊗ X Y i
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) i .-α₌ X Y Z j =
-    hcomp
-      (λ k → λ { (i = i0) → f* .-α₁ X Y Z k j
-               ; (i = i1) → g* .-α₁ X Y Z k j
-               ; (j = i0) → nat-⊗ (X A.⊗ Y) Z i k
-               ; (j = i1) → nat-⊗ X (Y A.⊗ Z) i k
-               } )
-      (homotopyNaturalSq nat (A.α X Y Z) j i)
+    □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) i j
 
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) k .-α₁ X Y Z i j =
     isGroupoid→Cube
       (λ j k → nat (A.α X Y Z j) k)
-      (λ j k → hcomp
-          (λ { k₁ (k = i0) → -α₁ f* X Y Z k₁ j
-             ; k₁ (k = i1) → -α₁ g* X Y Z k₁ j
-             ; k₁ (j = i0) → nat-⊗ (X A.⊗ Y) Z k k₁
-             ; k₁ (j = i1) → nat-⊗ X (Y A.⊗ Z) k k₁
-             })
-          (homotopyNaturalSq nat (A.α X Y Z) j k))
+      (λ j k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k j)
       (λ i k → nat-⊗ (X A.⊗ Y) Z k i)
       (λ i k → nat-⊗ X (Y A.⊗ Z) k i)
       (f* .-α₁ X Y Z) (g* .-α₁ X Y Z) B.is-groupoid i j k
 
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) k .-α₂ X Y Z i j =
     isGroupoid→Cube
-      (λ j k → hcomp
-          (λ { k₁ (k = i0) → -α₁ f* X Y Z k₁ j
-             ; k₁ (k = i1) → -α₁ g* X Y Z k₁ j
-             ; k₁ (j = i0) → nat-⊗ (X A.⊗ Y) Z k k₁
-             ; k₁ (j = i1) → nat-⊗ X (Y A.⊗ Z) k k₁
-             })
-          (homotopyNaturalSq nat (A.α X Y Z) j k))
+      (λ j k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k j)
       (λ j k → B.α (nat X k) (nat Y k) (nat Z k) j)
       (λ i k → nat-⊗ X Y k i B.⊗ nat Z k)
       (λ i k → nat X k B.⊗ nat-⊗ Y Z k i)

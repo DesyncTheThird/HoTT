@@ -8,6 +8,9 @@ private
 
 module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} where
 
+  infixl 25 _□∙₀⬭_ _□∙₁⬭_ _□∙₂⬭_ _□∙₃⬭_
+  infixr 30 _□∙₁□_ _□∙₂□_
+
   -- f₅ ══════ b₁ ──q₁───→ c₂
   -- ↑         ↑           ↑
   -- p₀'  ⬭    p₀    □     r₂
@@ -16,6 +19,28 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
   --
   _□∙₀⬭_ : {p' : a ≡ b} → Square p r s q → Bigon p p' → Square p' r s q
   S □∙₀⬭ B = □≡ B refl refl refl S
+
+  -- e₄ ──q₁'──→ f₅
+  -- ║           ║
+  -- ║     ⬭     ║
+  -- ║           ║
+  -- b₁ ──q₁───→ c₂
+  -- ↑           ↑
+  -- p₀    □     r₂
+  -- │           │
+  -- a₀ ──s₃───→ d₃
+  --
+  _□∙₁⬭_ : {q' : b ≡ c} → Square p r s q → Bigon q q' → Square p r s q'
+  S □∙₁⬭ B = □≡ refl B refl refl S
+
+  -- b₁ ──q₁───→ c₂ ══════ f₅
+  -- ↑           ↑         ↑
+  -- p₀    □     r₂   ⬭    r₂'
+  -- │           │         │
+  -- a₀ ──s₃───→ d₃ ══════ e₄
+  --
+  _□∙₂⬭_ : {r' : d ≡ c} → Square p r s q → Bigon r r' → Square p r' s q
+  S □∙₂⬭ B = □≡ refl refl B refl S
 
   -- b₁ ──q₁───→ c₂
   -- ↑           ↑
@@ -29,6 +54,30 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
   --
   _□∙₃⬭_ : {s' : a ≡ d} → Square p r s q → Bigon s s' → Square p r s' q
   S □∙₃⬭ B = □≡ refl refl refl B S
+
+  -- e₄ ──q₁'──→ f₅
+  -- ↑           ↑
+  -- p₀'   □     r₂'
+  -- │           │
+  -- b₁ ──q₁───→ c₂
+  -- ↑           ↑
+  -- p₀    □     r₂
+  -- │           │
+  -- a₀ ──s₃───→ d₃
+  --
+  _□∙₁□_ : {b' c' : A} {p' : b ≡ b'} {r' : c ≡ c'} {q' : b' ≡ c'}
+    → Square p r s q → Square p' r' q q' → Hexagon₀₂₃₅ p p' q' r' r s
+  S □∙₁□ T = S ∙h T
+
+  -- b₁ ──q₁───→ c₂ ──q₁'──→ f₅
+  -- ↑           ↑           ↑
+  -- p₀    □     r₂    □     r₂'
+  -- │           │           │
+  -- a₀ ──s₃───→ d₃ ──s₃'──→ e₄
+  --
+  _□∙₂□_ : {c' d' : A} {q' : c ≡ c'} {r' : d' ≡ c'} {s' : d ≡ d'}
+    → Square p r s q → Square r r' s' q' → Hexagon₀₁₃₄ p q q' r' s' s
+  S □∙₂□ T = S ∙v T
 
 private
   Square→doubleCompPath : {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {x : a ≡ d}
