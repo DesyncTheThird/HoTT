@@ -79,17 +79,26 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
               (ap (f z B.⊗_) (swap12 x y b)) (swap12 x z (f y B.⊗ b)) (ap (f x B.⊗_) (swap12 y z b))
         hex x y z b = ⬡∙→⬡ (swap12-⬡ x y z b)
 
+    opaque
+      ♯-⊗ : (xs ys : SList A) → (xs ++ ys) ♯ ≡ (xs ♯) B.⊗ (ys ♯)
+      ♯-⊗ xs ys =
+        SListElimSet.elim (λ xs → (xs ++ ys) ♯ ≡ (xs ♯) B.⊗ (ys ♯))
+          (sym (B.Λ (ys ♯)))
+          (λ x {xs} p → ap (f x B.⊗_) p ∙ sym (B.α (f x) (xs ♯) (ys ♯)))
+          sorry
+          -- TODO: swap case of SList ♯ preserves ⊗
+          --  naturality of swap12 against α and β
+          (λ xs → B.is-groupoid _ _)
+          xs
+
+    opaque
+      unfolding ♯-⊗
+      ♯-Λ : (X : SList A) → ♯-⊗ nil X ≡ sym (B.Λ (X ♯))
+      ♯-Λ X = refl
+
     _♯* : S.SMG*Fun*Sq (SList* A) B* _♯
     _♯* .S.-𝕀 = refl
-    _♯* .S.-⊗ xs ys =
-      SListElimSet.elim (λ xs → (xs ++ ys) ♯ ≡ (xs ♯) B.⊗ (ys ♯))
-        (sym (B.Λ (ys ♯)))
-        (λ x {xs} p → ap (f x B.⊗_) p ∙ sym (B.α (f x) (xs ♯) (ys ♯)))
-        sorry
-        -- TODO: swap case of SList ♯ preserves ⊗
-        --  naturality of swap12 against α and β
-        (λ xs → B.is-groupoid _ _)
-        xs
+    _♯* .S.-⊗ = ♯-⊗
     _♯* .S.-α₌ X Y Z =
       ((X ++ Y) ♯) B.⊗ (Z ♯) ≡⟨ sym (_♯* .S.-⊗ (X ++ Y) Z) ⟩∙∙
       ((X ++ Y) ++ Z) ♯ ≡⟨ ap _♯ (++-α X Y Z) ⟩∙∙
@@ -99,7 +108,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
       doubleCompPath-filler (sym (_♯* .S.-⊗ (X ++ Y) Z)) (ap _♯ (++-α X Y Z)) (_♯* .S.-⊗ X (Y ++ Z))
     _♯* .S.-α₂ = sorry
       -- TODO: SList ♯ preserves α (-α₂)
-    _♯* .S.-Λ X i = sym (B.Λ (X ♯))
+    _♯* .S.-Λ X = ♯-Λ X
     _♯* .S.-ρ = sorry
       -- TODO: SList ♯ preserves ρ
     _♯* .S.-β = sorry
