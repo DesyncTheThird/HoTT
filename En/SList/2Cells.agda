@@ -39,7 +39,7 @@ module _ (X Y : SList A) where
     (λ W → ((W ++ X) ++ Y) ++ Z ≡ W ++ X ++ Y ++ Z)
     (++-α X Y Z)
     (λ x {xs} P i → x :: P i)
-    (λ x y {xs} P → flipSquare (homotopyNaturalSq (swap x y) P))
+    (λ x y {xs} P → homotopyNaturalSq (swap x y) P)
     (λ xs → isOfHLevelPathP' 2 is-groupoid _ _)
     W
 

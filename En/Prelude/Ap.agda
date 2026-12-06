@@ -24,12 +24,6 @@ module _ where
     → Square (ap (λ x → f x y) p) refl (ap₂ f p q) (ap (λ b → f x' b) q)
   ap₂-coh₁ f {x = x} {x'} {y} {y'} p q i j = f (p (i ∨ j)) (q i)
 
-  ap₂-coh₂ :
-    (f : A → B → C) {x x' : A} {y y' : B}
-    (p : x ≡ x') (q : y ≡ y')
-    → Square (ap (λ b → f x b) q) (ap₂ f p q) refl (ap (λ x → f x y') p)
-  ap₂-coh₂ f p q i j = f (p (i ∧ j)) (q j)
-
   ap₃ :
     (f : A → B → C → D) {x x' : A} {y y' : B} {z z' : C}
     (p : x ≡ x') (q : y ≡ y') (r : z ≡ z')
@@ -55,11 +49,17 @@ module _ where
 --   → Square (ap (λ y → f x y z) q) (sym (ap (λ y → f x' y z') q)) (ap₃ f p q r) {! !}
 -- ap₃-coh₃ f p q r i j = {!!} {!!} {!!} {!!}
 
-  homotopyNaturalSq : {f g : A → B}
+  homotopyNaturalSq' : {f g : A → B}
                       (H : ∀ a → f a ≡ g a)
                       {x y : A} (p : x ≡ y)
                       → Square (H x) (H y) (ap f p) (ap g p)
-  homotopyNaturalSq {f = f} {g} H {x} {y} p i j = H (p i) j
+  homotopyNaturalSq' {f = f} {g} H {x} {y} p i j = H (p i) j
+
+  homotopyNaturalSq : {f g : A → B}
+                       (H : ∀ a → f a ≡ g a)
+                       {x y : A} (p : x ≡ y)
+                       → Square (ap f p) (ap g p) (H x) (H y)
+  homotopyNaturalSq H p i j = H (p j) i
 
 
   homotopyNatural₂ : {f g : A → A → B}
@@ -87,18 +87,9 @@ module _ where
     (s : Y' ≡ Y'')
     → ap₂ f (p ∙ q) (r ∙ s) ≡ (ap₂ f p r) ∙ (ap₂ f q s)
   ap₂-∙ {X = X} {X'} {X''} {Y} {Y'} {Y''} f p q r s =
-    let Q : ∀ {ℓ} {A : Type ℓ} {a b c d : A} {p : a ≡ b} {q : c ≡ d} {r : a ≡ c} {s : b ≡ d}
-          (S : Square p q (refl ∙ r) (s ∙ refl)) → Square p q r s
-        Q {p = p} {q} {r} {s} S i j = hcomp
-          (λ k → λ { (i = i0) → p j
-                   ; (i = i1) → q j
-                   ; (j = i0) → (sym (lUnit r)) k i
-                   ; (j = i1) → (sym (rUnit s)) k i
-          })
-          (S i j)
-        P : {X X' : A} {Y Y' : B} {q : X ≡ X'} {r : Y ≡ Y'} (f : A → B → C) →
+    let P : {X X' : A} {Y Y' : B} {q : X ≡ X'} {r : Y ≡ Y'} (f : A → B → C) →
             Square (λ i → f X (r i)) (λ i → f X' (r i)) (λ i → f (q i) Y) (λ i → f (q i) Y')
-        P {q = q} {r} f = Q ((ap₂-coh₂ f q r) ∙v flipSquare (ap₂-coh₁ f q r)) in
+        P {q = q} {r} f i j = f (q i) (r j) in
     ap₂ f (p ∙ q) (r ∙ s) ≡⟨ rUnit (ap₂ f (p ∙ q) (r ∙ s)) ⟩
     ap₂ f (p ∙ q) (r ∙ s) ∙ refl ≡⟨ Square→compPath (ap₂-coh₁ f (p ∙ q) (r ∙ s)) ⟩
     ap (λ X → f X Y) (p ∙ q) ∙ ap (f X'') (r ∙ s) ≡⟨ ap₂ (_∙_) (ap-∙ (λ X → f X Y) p q) (ap-∙ (f X'') r s) ⟩
@@ -107,12 +98,3 @@ module _ where
     (ap (λ X → f X Y) p ∙ (ap (f X') r) ∙ (ap (λ X'' → f X'' Y') q)) ∙ ap (f X'') s ≡⟨ ap (_∙ ap (f X'') s) (assoc (ap (λ X → f X Y) p) (ap (f X') r)  ((ap (λ X'' → f X'' Y') q))) ∙ sym (assoc (ap (λ X → f X Y) p ∙ (ap (f X') r)) (ap (λ X'' → f X'' Y') q) (ap (λ Y → f X'' Y) s)) ⟩
     (ap (λ X → f X Y) p ∙ ap (f X') r) ∙ ap (λ X'' → f X'' Y') q ∙ ap (f X'') s ≡⟨ sym (ap₂ (_∙_) (rUnit (ap₂ f p r) ∙ Square→compPath (ap₂-coh₁ f p r)) (rUnit (ap₂ f q s) ∙ Square→compPath (ap₂-coh₁ f q s)) ) ⟩
     ap₂ f p r ∙ ap₂ f q s ∎
-
-  ap-lemma : {X Y Z W X' Y' Z' : B}
-    (_⊗_ : B → B → B)
-    (p : X ≡ X')
-    (q : Y ≡ Y')
-    (r : Z ≡ Z')
-    (s : W ≡ X ⊗ Y)
-    → ap₂ _⊗_ s r ∙ ap₂ (_⊗_) (ap₂ (_⊗_) p q) refl ≡ (ap₂ _⊗_ (s ∙ ap₂ _⊗_ p q) r)
-  ap-lemma _⊗_ p q r s = (lUnit (ap₂ _⊗_ s r ∙ ap₂ _⊗_ (ap₂ _⊗_ p q) refl) ∙ (Square→compPath (ap₂-∙ _⊗_ s (ap₂ _⊗_ p q) r refl)) ∙ ap (λ x → ap₂ _⊗_ (s ∙ ap₂ _⊗_ p q) x ∙ refl) (sym (rUnit r))) ∙ sym (rUnit (ap₂ _⊗_ (s ∙ (ap₂ _⊗_ p q)) r))
