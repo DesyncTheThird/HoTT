@@ -55,14 +55,9 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
           (f x B.⊗ f y) B.⊗ b ≡⟨ ap (B._⊗ b) (B.β² (f x) (f y) i) ⟩∙∙
           (f y B.⊗ f x) B.⊗ b ≡⟨ B.α (f y) (f x) b ⟩∙∙
           f y B.⊗ (f x B.⊗ b) ∎∙∙)
-        (λ x y z {xs} b i →
-          hcomp (hex-faces x y z b i) (f y B.⊗ swap12 x z b i))
-        (λ x y z {xs} b i j →
-          hfill (hex-faces x y z b i) (inS (f y B.⊗ swap12 x z b i)) j)
-        sorry
-        -- TODO: ⬡₂ case of SList ♯
-        -- needs hexagon for swap12
-        -- should use ⬡₁, ⬡₂, β-nat, α-nat and the pentagon
+        (λ x y z {xs} b → Hexagon.⬡₌ (hex x y z b))
+        (λ x y z {xs} b → Hexagon.⬡₁ (hex x y z b))
+        (λ x y z {xs} b → Hexagon.⬡₂ (hex x y z b))
         (λ _ → B.is-groupoid)
       where
         swap12 : (x y : A) (b : B) → (f x B.⊗ (f y B.⊗ b)) ≡ (f y B.⊗ (f x B.⊗ b))
@@ -71,9 +66,18 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
           (f x B.⊗ f y) B.⊗ b ≡⟨ ap (B._⊗ b) (B.β (f x) (f y)) ⟩∙∙
           (f y B.⊗ f x) B.⊗ b ≡⟨ B.α (f y) (f x) b ⟩∙∙
           f y B.⊗ (f x B.⊗ b) ∎∙∙
-        hex-faces : (x y z : A) (b : B) (i : I) → I → Partial (i ∨ ~ i) B
-        hex-faces x y z b i j (i = i0) = swap12 x y (f z B.⊗ b) (~ j)
-        hex-faces x y z b i j (i = i1) = swap12 y z (f x B.⊗ b) j
+        swap12-⬡ : (x y z : A) (b : B)
+          → Hexagon∙
+              (swap12 x y (f z B.⊗ b)) (ap (f y B.⊗_) (swap12 x z b)) (swap12 y z (f x B.⊗ b))
+              (ap (f z B.⊗_) (swap12 x y b)) (swap12 x z (f y B.⊗ b)) (ap (f x B.⊗_) (swap12 y z b))
+        swap12-⬡ = sorry
+          -- TODO: ⬡₂ case of SList ♯
+          -- should use ⬡₁, ⬡₂, β-nat, α-nat and the pentagon
+        hex : (x y z : A) (b : B)
+          → Hexagon
+              (swap12 x y (f z B.⊗ b)) (ap (f y B.⊗_) (swap12 x z b)) (swap12 y z (f x B.⊗ b))
+              (ap (f z B.⊗_) (swap12 x y b)) (swap12 x z (f y B.⊗ b)) (ap (f x B.⊗_) (swap12 y z b))
+        hex x y z b = ⬡∙→⬡ (swap12-⬡ x y z b)
 
     _♯* : S.SMG*Fun*Sq (SList* A) B* _♯
     _♯* .S.-𝕀 = refl
