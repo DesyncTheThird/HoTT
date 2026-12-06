@@ -70,8 +70,10 @@ jobs:
       ## TIMINGS
       ########################################################################
 
-      # cold builds in temp dirs and no _build cache
+      # cold builds, sticky comment updated per round
       - name: Time base and head
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ "${{ github.event_name }}" = pull_request ]; then
             base=${{ github.event.pull_request.base.sha }}
@@ -80,22 +82,15 @@ jobs:
             base=$(git rev-parse "${{ inputs.base }}")
             head=$(git rev-parse "${{ inputs.head }}")
           fi
-          .github/scripts/timings.py "$base" "$head" --prover="$PROVER" --out=report.md
-          {
-            cat report.md
-            echo
-            echo "_$PROVER $PROVER_VERSION, cubical $CUBICAL_VERSION, run [$GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)_"
-          } > comment.md
-          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          .github/scripts/timings.py "$base" "$head" --prover="$PROVER" --rounds=5 --isolate --json=timings.json \
+            ${PR_NUMBER:+--pr="$PR_NUMBER"} --summary="$GITHUB_STEP_SUMMARY" \
+            --footer="_$PROVER $PROVER_VERSION, cubical $CUBICAL_VERSION, run [$GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)_"
 
-      # sticky comment, updates on each push
-      - name: Comment on PR
-        if: github.event_name == 'pull_request'
-        run: |
-          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/${{ github.event.pull_request.number }}/comments" \
-            -q '.[] | select(.body | startswith("<!-- agda-timings -->")) | .id' | head -n 1)
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md > /dev/null
-          else
-            gh api "repos/$GITHUB_REPOSITORY/issues/${{ github.event.pull_request.number }}/comments" -F body=@comment.md > /dev/null
-          fi
+      - name: Upload samples
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: timings
+          path: timings.json
+          if-no-files-found: ignore
+          retention-days: 90
