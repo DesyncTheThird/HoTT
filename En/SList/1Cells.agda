@@ -45,50 +45,16 @@ opaque
 swap²-++-:: : (x y : A) (xs ys : SList A) → swap x y (xs ++ ys) ∙ swap y x (xs ++ ys) ≡ refl
 swap²-++-:: x y xs ys = σσ SListYBAct x y (xs ++ ys)
 
--- this is the generalised path algebra used in β-boundary
--- if inlined it causes agda to run out of memory
-
-β-chain : {X : Type ℓ} {a a' b c d e f g : X}
-  {A : a ≡ b} {B : b ≡ c} {C : c ≡ d} {D : d ≡ e} {E : b ≡ f} {F : f ≡ g} {G : g ≡ e}
-  {S : a ≡ a'} {T : a' ≡ f}
-  → B ∙ C ∙ D ≡ E ∙ F ∙ G
-  → A ∙ E ≡ S ∙ T
-  → ((A ∙ B) ∙ C) ∙ D ≡ S ∙ ((T ∙ F) ∙ G)
-β-chain {A = A} {B} {C} {D} {E} {F} {G} {S} {T} H N =
-  ((A ∙ B) ∙ C) ∙ D
-    ≡⟨ sym (assoc (A ∙ B) C D) ⟩
-  (A ∙ B) ∙ (C ∙ D)
-    ≡⟨ sym (assoc A B (C ∙ D)) ⟩
-  A ∙ (B ∙ (C ∙ D))
-    ≡⟨ ap (A ∙_) H ⟩
-  A ∙ (E ∙ (F ∙ G))
-    ≡⟨ assoc A E (F ∙ G) ⟩
-  (A ∙ E) ∙ (F ∙ G)
-    ≡⟨ ap (_∙ F ∙ G) N ⟩
-  (S ∙ T) ∙ (F ∙ G)
-    ≡⟨ sym (assoc S T (F ∙ G)) ⟩
-  S ∙ (T ∙ (F ∙ G))
-    ≡⟨ ap (S ∙_) (assoc T F G) ⟩
-  S ∙ ((T ∙ F) ∙ G) ∎
-
 module _ (x y : A) (xs ys : SList A) (z : A) (zs : SList A) (p : xs ++ ys ≡ ys ++ xs) where
   opaque
-    ++-β-aux : (ap (x ::_) (++-:: y ys xs) ∙∙ ++-:: x ys (y :: xs) ∙∙ ap (ys ++_) (swap x y xs))
-      ≡ (swap x y (ys ++ xs) ∙∙ ap (y ::_) (++-:: x ys xs) ∙∙ ++-:: y ys (x :: xs))
+    ++-β-aux : Hexagon∙∙ (ap (x ::_) (++-:: y ys xs)) (++-:: x ys (y :: xs)) (ap (ys ++_) (swap x y xs))
+                         (++-:: y ys (x :: xs)) (ap (y ::_) (++-:: x ys xs)) (swap x y (ys ++ xs))
     ++-β-aux = yb⊳∙∙ SListYBAct x y ys xs
 
   opaque
     β-ap-∙₁ : ap (x ::_) (ap (y ::_) p ∙ ++-:: y ys xs)
       ≡ ap (x ::_) (ap (y ::_) p) ∙ ap (x ::_) (++-:: y ys xs)
     β-ap-∙₁ = ap-∙ (x ::_) (ap (y ::_) p) (++-:: y ys xs)
-
-    β-aux' : ap (x ::_) (++-:: y ys xs) ∙ ++-:: x ys (y :: xs) ∙ ap (ys ++_) (swap x y xs)
-      ≡ swap x y (ys ++ xs) ∙ ap (y ::_) (++-:: x ys xs) ∙ ++-:: y ys (x :: xs)
-    β-aux' = Hexagon∙∙→Hexagon∙ ++-β-aux
-
-    β-nat : ap (x ::_) (ap (y ::_) p) ∙ swap x y (ys ++ xs)
-      ≡ swap x y (xs ++ ys) ∙ ap (y ::_) (ap (x ::_) p)
-    β-nat = sym (homotopyNatural (swap x y) p)
 
     β-ap-∙₂ : ap (y ::_) (ap (x ::_) p) ∙ ap (y ::_) (++-:: x ys xs)
       ≡ ap (y ::_) (ap (x ::_) p ∙ ++-:: x ys xs)

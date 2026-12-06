@@ -30,7 +30,7 @@ record YBAct {ℓ ℓ'} (A : Type ℓ) (C : Type ℓ') : Type (ℓ-max ℓ ℓ')
     σ² : (x y : A) (w : C) → σ x y w ≡ sym (σ y x w)
     yb : (x y z : A) (w : C)
       → Hexagon (σ x y (z ▸ w)) (ap (y ▸_) (σ x z w)) (σ y z (x ▸ w))
-          (ap (x ▸_) (σ y z w)) (σ x z (y ▸ w)) (ap (z ▸_) (σ x y w))
+          (ap (z ▸_) (σ x y w)) (σ x z (y ▸ w)) (ap (x ▸_) (σ y z w))
     isGpd : isGroupoid C
 
 SListYBAct : ∀ {ℓ} {A : Type ℓ} → YBAct A (SList A)

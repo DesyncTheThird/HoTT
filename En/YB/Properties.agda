@@ -29,22 +29,12 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
   σ⊳-swap : (x y z : A) {ys : SList A} {w : C} (p : x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w))
     → Square (σ⊳∷ x y {z :: ys} (σ⊳∷ x z {ys} p)) (σ⊳∷ x z {y :: ys} (σ⊳∷ x y {ys} p))
              (ap (x ▸_) (σ y z (ys ⊳ w))) (σ y z (ys ⊳ (x ▸ w)))
-  σ⊳-swap x y z {ys} {w} p i j =
-    hcomp (λ k → λ
-      { (i = i0) → (σ x y (z ▸ ys ⊳ w) ∙ ap (y ▸_) (compPath-filler (σ x z (ys ⊳ w)) (ap (z ▸_) p) k)) j
-      ; (i = i1) → (σ x z (y ▸ ys ⊳ w) ∙ ap (z ▸_) (compPath-filler (σ x y (ys ⊳ w)) (ap (y ▸_) p) k)) j
-      ; (j = i0) → x ▸ σ y z (ys ⊳ w) i
-      ; (j = i1) → σ y z (p k) i
-      })
-      (Hexagon→compSquare (yb x y z (ys ⊳ w)) i j)
-
-    -- from other attempt at proof via pasting lemmas
-    -- where
-    --   S : Square (σ x y (z ▸ ys ⊳ w) ∙ ap (y ▸_) (σ x z (ys ⊳ w)) ∙ ap (λ v → y ▸ z ▸ v) p)
-          -- σ⊳∷ x y {z :: ys} (σ⊳∷ x z {ys} p)
-          -- σ⊳∷ x y {z :: ys} (σ x z (ys ⊳ w) ∙ ap (z ▹_) p)
-          -- σ x y ((z :: ys) ⊳ w) ∙ ap (y ▹_) (σ x z (ys ⊳ w) ∙ ap (z ▹_) p)
-          -- σ x y ((z :: ys) ⊳ w) ∙ ap (y ▹_) (σ x z (ys ⊳ w)) ∙ ap (λ v → y ▹ z ▹ v) p)
+  σ⊳-swap x y z {ys} {w} p =
+    flipSquare (□-slide (□worm (⬭refl₀₁₁₀ (ap (x ▸_) (σ y z _)))
+                               (ap (σ x z _ ∙_) (sym (ap-∙ (z ▸_) (σ x y _) (ap (y ▸_) p) )))
+                               (⬭refl₀₁₁₀ (σ y z _))
+                               (ap (σ x y (z ▸ ys ⊳ w) ∙_) (sym (ap-∙ (y ▸_) (σ x z _) (ap (z ▸_) p)))))
+                        (yb x y z (ys ⊳ w) ⬡₂□ homotopyNaturalSq' (σ y z) p))
 
   opaque
     σ⊳ : (x : A) (ys : SList A) (w : C) → x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w)
@@ -189,9 +179,9 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
 
     yb⊳-step : (x y z : A) {ys : SList A} (w : C)
              → Hexagon∙∙ (ap (x ▸_) (σ⊳ y ys w)) (σ⊳ x ys (y ▸ w)) (ap (ys ⊳_) (σ x y w))
-                         (σ x y (ys ⊳ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ⊳ y ys (x ▸ w))
+                          (σ⊳ y ys (x ▸ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ x y (ys ⊳ w))
              → Hexagon∙∙ (ap (x ▸_) (σ⊳ y (z :: ys) w)) (σ⊳ x (z :: ys) (y ▸ w)) (ap (z :: ys ⊳_) (σ x y w))
-                         (σ x y (z :: ys ⊳ w)) (ap (y ▸_) (σ⊳ x (z :: ys) w)) (σ⊳ y (z :: ys) (x ▸ w))
+                         (σ⊳ y (z :: ys) (x ▸ w)) (ap (y ▸_) (σ⊳ x (z :: ys) w)) (σ x y (z :: ys ⊳ w))
     yb⊳-step x y z {ys} w p = sorry -- TODO: recursive step of YB hexagon construction
 
     yb⊳∙∙ : (x y : A) (ys : SList A) (w : C)
@@ -202,15 +192,15 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
       (λ ys → ys ⊳ (y ▸ x ▸ w))
       (λ ys → ap (x ▸_) (σ⊳ y ys w) ∙∙ σ⊳ x ys (y ▸ w) ∙∙ ap (ys ⊳_) (σ x y w))
       (λ ys → σ x y (ys ⊳ w) ∙∙ ap (y ▸_) (σ⊳ x ys w) ∙∙ σ⊳ y ys (x ▸ w))
-      (Hexagon∙∙001100 (σ x y w))
+      (⬡refl₀₀₀₁₁₁ (σ x y w))
       (λ z {ys} p → yb⊳-step x y z {ys} w p)
       isGpd
       ys
 
   yb⊳ : (x y : A) (ys : SList A) (w : C)
     → Hexagon (ap (x ▸_) (σ⊳ y ys w)) (σ⊳ x ys (y ▸ w)) (ap (ys ⊳_) (σ x y w))
-        (σ x y (ys ⊳ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ⊳ y ys (x ▸ w))
-  yb⊳ x y ys w = Hexagon∙∙→Hexagon (yb⊳∙∙ x y ys w)
+        (σ⊳ y ys (x ▸ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ x y (ys ⊳ w))
+  yb⊳ x y ys w = ⬡∙∙→⬡ (yb⊳∙∙ x y ys w)
 
 
 open YBActProperties public
