@@ -44,6 +44,9 @@ module _ {a b c d e f : A}
     ⬡₀₁₃₄→⬡₅₁₂₄ = □-slide (□worm (compPath-filler' (sym u) p) (symP (compPath-filler q r))
       (compPath-filler s (sym r)) (symP (compPath-filler' u t)))
 
+    ⬡₀₄₃₁→⬡₅₁₂₄ : Hexagon₀₄₃₁ p q r s t u → Hexagon₅₁₂₄ p q r s t u
+    ⬡₀₄₃₁→⬡₅₁₂₄ H = ⬡₀₁₃₄→⬡₅₁₂₄ (flipSquare H)
+
     -- b₁ ──q₁──(c₂)──r₂──→ d₃       c₂ ──r₂──(d₃)──s₃⁻¹──→ e₄
     -- ↑                    ↑        ↑                      ↑
     -- p₀       ₀₁₃₄        s₃   ↦   q₁        ₁₂₄₅         t₄

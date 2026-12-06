@@ -38,13 +38,13 @@ opaque
       (λ y {xs} p → swap x y (xs ++ ys) ∙ ap (y ::_) p)
       (λ y z {xs} p →
         let S i j = homotopyNaturalSq (swap y z) p j i
-            T = □-symⱼ (flipSquare (△∙→△₀₁₂₀ (sym (ap-∙ (y ::_) (swap x z (xs ++ ys)) (ap (z ::_) p)))))
-            U = □-symᵢ (flipSquare (△∙→△₀₁₂₀ (sym (ap-∙ (z ::_) (swap x y (xs ++ ys)) (ap (y ::_) p)))))
+            T = □-symⱼ (△∙→△₀₀₂₁ (sym (ap-∙ (y ::_) (swap x z (xs ++ ys)) (ap (z ::_) p))))
+            U = □-symᵢ (△∙→△₀₀₂₁ (sym (ap-∙ (z ::_) (swap x y (xs ++ ys)) (ap (y ::_) p))))
             V = T ∙h ⬡₁ x y z (xs ++ ys) ∙h ⬡₂ x y z (xs ++ ys)
-            W = flipSquare (□→□₁₁₂₃ (S ∙v U))
+            W = □→□₁₃₂₁ (S ∙v U)
             X = V ∙v W
             Y = □≡ (sym (lUnit _)) (sym (rUnit _)) refl (sym (rUnit _)) X
-        in ⬡₀₁₃₄→⬡₅₁₂₄ (flipSquare Y))
+        in ⬡₀₄₃₁→⬡₅₁₂₄ Y)
       (λ xs → is-groupoid)
       xs
 

@@ -80,8 +80,11 @@ module _ {a b c d e f : A}
     ⬡∙∙→⬡ H .⬡₁ = flipSquare (doubleCompPath-filler p q r)
     ⬡∙∙→⬡ H .⬡₂ = flipSquare (symP (doubleCompPath-filler u t s ▷ sym H))
 
+    ⬡→⬡₁₅₄₂ : Hexagon p q r s t u → Hexagon₁₅₄₂ p q r s t u
+    ⬡→⬡₁₅₄₂ H = H .⬡₁ ∙h H .⬡₂
+
     ⬡→⬡₁₂₄₅ : Hexagon p q r s t u → Hexagon₁₂₄₅ p q r s t u
-    ⬡→⬡₁₂₄₅ H = flipSquare (H .⬡₁ ∙h H .⬡₂)
+    ⬡→⬡₁₂₄₅ H = flipSquare (⬡→⬡₁₅₄₂ H)
 
     ⬡→⬡∙ : Hexagon p q r s t u → Hexagon∙ p q r s t u
     ⬡→⬡∙ = ⬡∙∙→⬡∙ ∘ ⬡→⬡∙∙

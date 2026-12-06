@@ -26,7 +26,7 @@ SList-⬡ : {A : Type ℓ} (x y z : A) (xs : SList A) →
     (swap y z (x :: xs) ∙ sym (ap (z ::_) (swap x y xs)))
     (ap (y ::_) (swap x z xs))
     (swap x z (y :: xs))
-SList-⬡ x y z xs = flipSquare (⬡→⬡₁₂₄₅ (hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs)))
+SList-⬡ x y z xs = ⬡→⬡₁₅₄₂ (hexagon (⬡₌ x y z xs) (⬡₁ x y z xs) (⬡₂ x y z xs))
 
 SList-⬡' : {A : Type ℓ} (x y z : A) (xs : SList A) →
     Square
