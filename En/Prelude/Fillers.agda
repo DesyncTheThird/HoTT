@@ -44,3 +44,41 @@ module _ {a b : A} where
   --
   ⬭refl₀₀₁₀ : (p : a ≡ b) → Bigon₀₀₁₀ p p
   ⬭refl₀₀₁₀ p i j = p (i ∧ j)
+
+
+module _ {a b c d : A} where
+
+  -- d₃ ───────────r───────────→ c₂
+  -- ↑             │             ↑
+  -- │  ───────────┘             │
+  -- p (b₁) q (c₂) r⁻¹           p (b₁) q
+  -- │  ───────────────────────  │
+  -- │                           │
+  -- │  ───────────────────────  │
+  -- a₀ ════════════════════════ a₀
+  --
+  ∙∙-fill₀₃₂₀ : (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) → Square₀₃₂₀ p q r (p ∙∙ q ∙∙ sym r)
+  ∙∙-fill₀₃₂₀ p q r k j =
+    hcomp (λ l →
+            λ { (j = i0) → p (~ l)
+              ; (j = i1) → r (k ∨ ~ l)
+              ; (k = i1) → compPath-filler' p q l j })
+            (q j)
+
+  -- d₃ ═════════════════════════ d₃
+  -- ↑                            ↑
+  -- │  ────────────────────────  │
+  -- │                            │
+  -- p (b₁) q (c₂) r⁻¹  ────────  q (c₂) r⁻¹
+  -- │                            │
+  -- │  ───────────┐              │
+  -- │             │              │
+  -- a₀ ───────────p────────────→ b₁
+  --
+  ∙∙-fill₀₃₃₁ : (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) → Square₀₃₃₁ p q r (p ∙∙ q ∙∙ sym r)
+  ∙∙-fill₀₃₃₁ p q r k j =
+    hcomp (λ l →
+            λ { (j = i0) → p (k ∨ ~ l)
+              ; (j = i1) → r (~ l)
+              ; (k = i1) → compPath-filler q (sym r) l j })
+            (q j)

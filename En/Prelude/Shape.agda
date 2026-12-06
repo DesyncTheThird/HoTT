@@ -67,9 +67,12 @@ Bigon₀₀₁₀ p q = Square refl q refl p  -- 0 1 | 0 1
 △Shape : ∀ {ℓ} → Type ℓ → Type (ℓ-suc ℓ)
 △Shape {ℓ} A = {a b c : A} (p : a ≡ b) (q : b ≡ c) (r : a ≡ c) → Type ℓ
 
---    ──p₀──(b₁)──q₁──→
--- a₀         ∙         c₂
---    ───────r₂───────→
+--       b₁
+--      ^  \
+--     /    q₁
+--    p₀  ∙  \
+--   /        v
+-- a₀ ──r₂───→ c₂
 --
 Triangle∙ : △Shape A
 Triangle∙ p q r = p ∙ q ≡ r  -- (2,1) cell
@@ -83,11 +86,11 @@ Triangle∙ p q r = p ∙ q ≡ r  -- (2,1) cell
 Triangle₀₁₂₀ : △Shape A
 Triangle₀₁₂₀ p q r = Square p r refl q  -- 1 1 | 0 1
 
--- a₀ ──r₂──→ c₁
+-- a₀ ──r₂──→ c₂
 -- ║          ↑
--- ║   ₀₀₁₂   q₁
+-- ║   ₀₀₂₁   q₁
 -- ║          │
--- a₀ ──p₀──→ b₂
+-- a₀ ──p₀──→ b₁
 --
 Triangle₀₀₂₁ : △Shape A
 Triangle₀₀₂₁ p q r = Square refl q p r  -- 0 1 | 1 1
@@ -101,11 +104,11 @@ Triangle₀₀₂₁ p q r = Square refl q p r  -- 0 1 | 1 1
 Triangle₀₁₂₂ : △Shape A
 Triangle₀₁₂₂ p q r = Square p refl r q  -- 1 1 | 1 0
 
--- c₁ ═══════ c₁
+-- c₂ ═══════ c₂
 -- ↑          ↑
--- r₂  ₀₁₁₂   q₁
+-- r₂  ₀₂₂₁   q₁
 -- │          │
--- a₀ ──p₀──→ b₂
+-- a₀ ──p₀──→ b₁
 --
 Triangle₀₂₂₁ : △Shape A
 Triangle₀₂₂₁ p q r = Square r q p refl  -- 1 0 | 1 1
@@ -120,9 +123,11 @@ Triangle₀₂₂₁ p q r = Square r q p refl  -- 1 0 | 1 1
 □Shape : ∀ {ℓ} → Type ℓ → Type (ℓ-suc ℓ)
 □Shape {ℓ} A = {a b c d : A} (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) (s : a ≡ d) → Type ℓ
 
---    ──p₀──(b₁)──q₁──→
--- a₀         ∙         c₂
---    ──s₃──(d₃)──r₂──→
+-- b₁ ──q₁──→ c₂
+-- ↑          ↑
+-- p₀   ∙     r₂
+-- │          │
+-- a₀ ──s₃──→ d₃
 --
 Square∙ : □Shape A
 Square∙ p q r s = p ∙ q ≡ s ∙ r  -- (2,2) cell
@@ -163,14 +168,32 @@ Square₁₁₂₃ : □Shape A
 Square₁₁₂₃ p q r s = Square refl r (sym p ∙ s) q  -- 0 1 | 2 1 from b
 {-# DISPLAY Square refl r (_∙_ (sym p) s) q = Square₁₁₂₃ p q r s #-}
 
--- d₁ ──────r₂───────→ c₂
+-- d₃ ──────r₂───────→ c₂
 -- ↑                   ↑
--- p₀⁻¹ (a₀) s₃  ₃₁₂₃  q₁
+-- p₀⁻¹ (a₀) s₃  ₁₃₂₁  q₁
 -- │                   │
--- b₃ ════════════════ b₃
+-- b₁ ════════════════ b₁
 --
 Square₁₃₂₁ : □Shape A
 Square₁₃₂₁ p q r s = Square (sym p ∙ s) q refl r  -- 2 1 | 0 1 from b
+
+-- d₃ ─────r₂──────→ c₂
+-- ↑                 ↑
+-- s₃     ₀₃₂₀       p₀ (b₁) q₁
+-- │                 │
+-- a₀ ══════════════ a₀
+--
+Square₀₃₂₀ : □Shape A
+Square₀₃₂₀ p q r s = Square s (p ∙ q) refl r  -- 1 1 | 0 2
+
+-- d₃ ════════════════ d₃
+-- ↑                   ↑
+-- s₃      ₀₃₃₁        q₁ (c₂) r₂⁻¹
+-- │                   │
+-- a₀ ──────p₀───────→ b₁
+--
+Square₀₃₃₁ : □Shape A
+Square₀₃₃₁ p q r s = Square s (q ∙ sym r) p refl  -- 1 0 | 1 2
 
 
 --       b₁
@@ -187,16 +210,30 @@ Square₁₃₂₁ p q r s = Square (sym p ∙ s) q refl r  -- 2 1 | 0 1 from b
 ⬠Shape : ∀ {ℓ} → Type ℓ → Type (ℓ-suc ℓ)
 ⬠Shape {ℓ} A = {a b c d e : A} (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) (s : e ≡ d) (t : a ≡ e) → Type ℓ
 
---    ───────p₀──(b₁)──q₁───────→
--- a₀             ∙∙              c₂
---    ──t₄──(e₄)──s₃──(d₃)──r₂──→
+--       b₁
+--      ^  \
+--     /    q₁
+--    p₀     \
+--   /        v
+-- a₀          c₂
+-- │    ∙∙     ↑
+-- t₄          r₂
+-- ↓           │
+-- e₄ ──s₃───→ d₃
 --
 Pentagon∙∙ : ⬠Shape A
 Pentagon∙∙ p q r s t = p ∙ q ≡ (t ∙∙ s ∙∙ r)  -- (2,3) cell
 
---    ───────p₀──(b₁)──q₁───────→
--- a₀              ∙              c₂
---    ──t₄──(e₄)──s₃──(d₃)──r₂──→
+--       b₁
+--      ^  \
+--     /    q₁
+--    p₀     \
+--   /        v
+-- a₀          c₂
+-- │     ∙     ↑
+-- t₄          r₂
+-- ↓           │
+-- e₄ ──s₃───→ d₃
 --
 Pentagon∙ : ⬠Shape A
 Pentagon∙ p q r s t = p ∙ q ≡ t ∙ s ∙ r  -- (2,3) cell
@@ -215,17 +252,29 @@ Pentagon∙ p q r s t = p ∙ q ≡ t ∙ s ∙ r  -- (2,3) cell
 ⬡Shape : ∀ {ℓ} → Type ℓ → Type (ℓ-suc ℓ)
 ⬡Shape {ℓ} A = {a b c d e f : A} (p : a ≡ b) (q : b ≡ c) (r : c ≡ d) (s : e ≡ d) (t : f ≡ e) (u : a ≡ f) → Type ℓ
 
---    ──p₀──(b₁)──q₁──(c₂)──r₂──→
--- a₀             ∙∙              d₃
---    ──u₅──(f₅)──t₄──(e₄)──s₃──→
+--      b₁ ──q₁──→ c₂
+--     ^             \
+--    p₀              r₂
+--   /                 v
+-- a₀        ∙∙         d₃
+--   \                 ^
+--    u₅              s₃
+--     v             /
+--      f₅ ──t₄──→ e₄
 --
 Hexagon∙∙ : ⬡Shape A
 Hexagon∙∙ p q r s t u = (p ∙∙ q ∙∙ r) ≡ (u ∙∙ t ∙∙ s)  -- (3,3) cell
 {-# DISPLAY _≡_ (_∙∙_∙∙_ p q r) (_∙∙_∙∙_ u t s) = Hexagon∙∙ p q r s t u #-}
 
---    ──p₀──(b₁)──q₁──(c₂)──r₂──→
--- a₀              ∙              d₃
---    ──u₅──(f₅)──t₄──(e₄)──s₃──→
+--      b₁ ──q₁──→ c₂
+--     ^             \
+--    p₀              r₂
+--   /                 v
+-- a₀        ∙          d₃
+--   \                 ^
+--    u₅              s₃
+--     v             /
+--      f₅ ──t₄──→ e₄
 --
 Hexagon∙ : ⬡Shape A
 Hexagon∙ p q r s t u = p ∙ q ∙ r ≡ u ∙ t ∙ s  -- (3,3) cell
@@ -241,11 +290,11 @@ Hexagon₁₂₄₅ : ⬡Shape A
 Hexagon₁₂₄₅ p q r s t u = Square q t (sym p ∙ u) (r ∙ sym s)  -- 1 2 | 2 1 from b
 {-# DISPLAY Square q t (_∙_ (sym p) u) (_∙_ r (sym s)) = Hexagon₁₂₄₅ p q r s t u #-}
 
--- f₁ ──────t₄───────→ e₂
+-- f₅ ──────t₄───────→ e₄
 -- ↑                   ↑
--- p₀⁻¹ (a₀) u₅  ₅₁₂₄  r₂ (d₃) s₃⁻¹
+-- p₀⁻¹ (a₀) u₅  ₁₅₄₂  r₂ (d₃) s₃⁻¹
 -- │                   │
--- b₅ ──────q₁───────→ c₄
+-- b₁ ──────q₁───────→ c₂
 --
 Hexagon₁₅₄₂ : ⬡Shape A
 Hexagon₁₅₄₂ p q r s t u = Square (sym p ∙ u) (r ∙ sym s) q t  -- 2 1 | 1 2 from b
@@ -260,11 +309,11 @@ Hexagon₀₁₃₄ : ⬡Shape A
 Hexagon₀₁₃₄ p q r s t u = Square p s (u ∙ t) (q ∙ r)  -- 1 2 | 2 1
 {-# DISPLAY Square p s (_∙_ u t) (_∙_ q r) = Hexagon₀₁₃₄ p q r s t u #-}
 
--- e₂ ─────s₃──────→ d₃
+-- e₄ ─────s₃──────→ d₃
 -- ↑                 ↑
--- u₅ (f₁) t₄  ₀₂₃₅  q₁ (c₄) r₂
+-- u₅ (f₅) t₄  ₀₄₃₁  q₁ (c₂) r₂
 -- │                 │
--- a₀ ─────p₀──────→ b₅
+-- a₀ ─────p₀──────→ b₁
 --
 Hexagon₀₄₃₁ : ⬡Shape A
 Hexagon₀₄₃₁ p q r s t u = Square (u ∙ t) (q ∙ r) p s  -- 2 1 | 1 2
