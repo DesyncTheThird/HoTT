@@ -41,8 +41,8 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
     _♯* .S.-α₌ X Y Z = ap _♯ (α X Y Z) -- B.α (X ♯) (Y ♯) (Z ♯)
     _♯* .S.-α₁ X Y Z i j = (ap _♯ (α X Y Z)) j
     _♯* .S.-α₂ X Y Z i j = (B.α (X ♯) (Y ♯) (Z ♯)) j
-    _♯* .S.-Λ X = flipSquare (△∙→△₀₁₂₂ (rCancel (B.Λ (X ♯))))
-    _♯* .S.-ρ X = flipSquare (△∙→△₀₁₂₂ (rCancel (B.ρ (X ♯))))
+    _♯* .S.-Λ X = △∙→△₀₂₂₁ (rCancel (B.Λ (X ♯)))
+    _♯* .S.-ρ X = △∙→△₀₂₂₁ (rCancel (B.ρ (X ♯)))
     _♯* .S.-β X Y i j = (B.β (X ♯) (Y ♯)) i
 
   _♭ : Σ (FSMG A → B) (S.SMG*Fun*Sq (FSMG* A) B*) → (A → B)

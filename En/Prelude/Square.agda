@@ -32,6 +32,9 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
     □→□₁₁₂₃ : Square p r s q → Square₁₁₂₃ p q r s
     □→□₁₁₂₃ = □-slide (□worm (⬭refl₀₁₁₁ p) (⬭refl₀₁₁₀ q) (⬭refl₀₁₁₀ r) (compPath-filler' (sym p) s))
 
+    □→□₁₃₂₁ : Square p r s q → Square₁₃₂₁ p q r s
+    □→□₁₃₂₁ S = □-slide (□worm (compPath-filler' (sym p) s) (⬭refl₀₁₁₀ r) (⬭refl₀₁₁₀ q) (⬭refl₀₁₁₁ p)) (flipSquare S)
+
     □-symᵢ : Square p r s q → Square r p (sym s) (sym q)
     □-symᵢ S i j = S (~ i) j
 

@@ -36,6 +36,12 @@ module _ {a b c : A} {p : a ≡ b} {q : b ≡ c} {r : a ≡ c} where
   △₀₁₂₂→△∙ : Triangle₀₁₂₂ p q r → Triangle∙ p q r
   △₀₁₂₂→△∙ T = Square→compPath (flipSquare T) ∙ sym (rUnit r)
 
+  △∙→△₀₀₂₁ : Triangle∙ p q r → Triangle₀₀₂₁ p q r
+  △∙→△₀₀₂₁ T = compPath→Square (T ∙ lUnit r)
+
+  △∙→△₀₂₂₁ : Triangle∙ p q r → Triangle₀₂₂₁ p q r
+  △∙→△₀₂₂₁ T = compPath→Square (T ∙ rUnit r)
+
   △₀₁₂₀→△₀₁₂₂ : Triangle₀₁₂₀ p q r → Triangle₀₁₂₂ p q r
   △₀₁₂₀→△₀₁₂₂ = □-slide (△₀₁₂₀→△₀₁₂₂-worm p q r)
 

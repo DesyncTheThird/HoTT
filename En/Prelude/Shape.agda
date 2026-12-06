@@ -83,6 +83,15 @@ Triangle∙ p q r = p ∙ q ≡ r  -- (2,1) cell
 Triangle₀₁₂₀ : △Shape A
 Triangle₀₁₂₀ p q r = Square p r refl q  -- 1 1 | 0 1
 
+-- a₀ ──r₂──→ c₁
+-- ║          ↑
+-- ║   ₀₀₁₂   q₁
+-- ║          │
+-- a₀ ──p₀──→ b₂
+--
+Triangle₀₀₂₁ : △Shape A
+Triangle₀₀₂₁ p q r = Square refl q p r  -- 0 1 | 1 1
+
 -- b₁ ──q₁──→ c₂
 -- ↑          ║
 -- p₀  ₀₁₂₂   ║
@@ -91,6 +100,15 @@ Triangle₀₁₂₀ p q r = Square p r refl q  -- 1 1 | 0 1
 --
 Triangle₀₁₂₂ : △Shape A
 Triangle₀₁₂₂ p q r = Square p refl r q  -- 1 1 | 1 0
+
+-- c₁ ═══════ c₁
+-- ↑          ↑
+-- r₂  ₀₁₁₂   q₁
+-- │          │
+-- a₀ ──p₀──→ b₂
+--
+Triangle₀₂₂₁ : △Shape A
+Triangle₀₂₂₁ p q r = Square r q p refl  -- 1 0 | 1 1
 
 
 -- b₁ ──q₁──→ c₂
@@ -144,6 +162,15 @@ Square₀₁₂₂ p q r s = Square p refl (s ∙ r) q  -- 1 1 | 2 0
 Square₁₁₂₃ : □Shape A
 Square₁₁₂₃ p q r s = Square refl r (sym p ∙ s) q  -- 0 1 | 2 1 from b
 {-# DISPLAY Square refl r (_∙_ (sym p) s) q = Square₁₁₂₃ p q r s #-}
+
+-- d₁ ──────r₂───────→ c₂
+-- ↑                   ↑
+-- p₀⁻¹ (a₀) s₃  ₃₁₂₃  q₁
+-- │                   │
+-- b₃ ════════════════ b₃
+--
+Square₁₃₂₁ : □Shape A
+Square₁₃₂₁ p q r s = Square (sym p ∙ s) q refl r  -- 2 1 | 0 1 from b
 
 
 --       b₁
@@ -214,6 +241,15 @@ Hexagon₁₂₄₅ : ⬡Shape A
 Hexagon₁₂₄₅ p q r s t u = Square q t (sym p ∙ u) (r ∙ sym s)  -- 1 2 | 2 1 from b
 {-# DISPLAY Square q t (_∙_ (sym p) u) (_∙_ r (sym s)) = Hexagon₁₂₄₅ p q r s t u #-}
 
+-- f₁ ──────t₄───────→ e₂
+-- ↑                   ↑
+-- p₀⁻¹ (a₀) u₅  ₅₁₂₄  r₂ (d₃) s₃⁻¹
+-- │                   │
+-- b₅ ──────q₁───────→ c₄
+--
+Hexagon₁₅₄₂ : ⬡Shape A
+Hexagon₁₅₄₂ p q r s t u = Square (sym p ∙ u) (r ∙ sym s) q t  -- 2 1 | 1 2 from b
+
 -- b₁ ──q₁──(c₂)──r₂──→ d₃
 -- ↑                    ↑
 -- p₀       ₀₁₃₄        s₃
@@ -223,6 +259,15 @@ Hexagon₁₂₄₅ p q r s t u = Square q t (sym p ∙ u) (r ∙ sym s)  -- 1 2
 Hexagon₀₁₃₄ : ⬡Shape A
 Hexagon₀₁₃₄ p q r s t u = Square p s (u ∙ t) (q ∙ r)  -- 1 2 | 2 1
 {-# DISPLAY Square p s (_∙_ u t) (_∙_ q r) = Hexagon₀₁₃₄ p q r s t u #-}
+
+-- e₂ ─────s₃──────→ d₃
+-- ↑                 ↑
+-- u₅ (f₁) t₄  ₀₂₃₅  q₁ (c₄) r₂
+-- │                 │
+-- a₀ ─────p₀──────→ b₅
+--
+Hexagon₀₄₃₁ : ⬡Shape A
+Hexagon₀₄₃₁ p q r s t u = Square (u ∙ t) (q ∙ r) p s  -- 2 1 | 1 2
 
 -- c₂ ─────r₂──────→ d₃
 -- ↑                 ↑
