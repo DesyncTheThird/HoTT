@@ -39,8 +39,8 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
     _♯* .S.-𝕀 = refl
     _♯* .S.-⊗ X Y = refl
     _♯* .S.-α₌ X Y Z = ap _♯ (α X Y Z) -- B.α (X ♯) (Y ♯) (Z ♯)
-    _♯* .S.-α₁ X Y Z i j = (ap _♯ (α X Y Z)) j
-    _♯* .S.-α₂ X Y Z i j = (B.α (X ♯) (Y ♯) (Z ♯)) j
+    _♯* .S.-α₁ X Y Z i j = (ap _♯ (α X Y Z)) i
+    _♯* .S.-α₂ X Y Z i j = (B.α (X ♯) (Y ♯) (Z ♯)) i
     _♯* .S.-Λ X = △∙→△₀₂₂₁ (rCancel (B.Λ (X ♯)))
     _♯* .S.-ρ X = △∙→△₀₂₂₁ (rCancel (B.ρ (X ♯)))
     _♯* .S.-β X Y i j = (B.β (X ♯) (Y ♯)) i
@@ -62,7 +62,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
            (sym (assoc _ _ _) ∙ ap (h* .-⊗ X (Y FSMG.⊗ Z) ∙_)
               (sym (ap₂-∙ B._⊗_ refl p (h* .-⊗ Y Z) (ap₂ B._⊗_ q r)) ∙ ap (λ x → ap₂ B._⊗_ x _) (sym (lUnit p))))
            refl
-           (flipSquare ((h* .-α₁ X Y Z □∙₂□ h* .-α₂ X Y Z) □∙₂□ B.α-nat p q r)))
+           ((h* .-α₁ X Y Z □∙₁□ h* .-α₂ X Y Z) □∙₁□ B.α-nat p q r))
       (λ {X = X} p →
         let R : Square (h* .-⊗ FSMG.𝕀 X) (sym (B.Λ (h X))) (ap h (FSMG.Λ X)) (ap (B._⊗ h X) (h* .-𝕀))
             R = h* .-Λ X

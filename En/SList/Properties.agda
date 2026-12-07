@@ -117,7 +117,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
       (X ++ (Y ++ Z)) ♯ ≡⟨ _♯* .S.-⊗ X (Y ++ Z) ⟩∙∙
       (X ♯) B.⊗ ((Y ++ Z) ♯) ∎∙∙
     _♯* .S.-α₁ X Y Z =
-      doubleCompPath-filler (sym (_♯* .S.-⊗ (X ++ Y) Z)) (ap _♯ (++-α X Y Z)) (_♯* .S.-⊗ X (Y ++ Z))
+      ∙∙-fill₅₀₃₄ (sym (_♯* .S.-⊗ (X ++ Y) Z)) (ap _♯ (++-α X Y Z)) (sym (_♯* .S.-⊗ X (Y ++ Z)))
     _♯* .S.-α₂ = sorry
       -- TODO: SList ♯ preserves α (-α₂)
     _♯* .S.-Λ X = ♯-Λ X

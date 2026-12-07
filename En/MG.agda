@@ -41,16 +41,16 @@ record MG*Fun*Sq {ℓ₁ ℓ₂}
         → f (X A.⊗ Y) B.⊗ f Z ≡ f X B.⊗ f (Y A.⊗ Z)
     -α₁ : (X Y Z : A)
         → Square
-            (ap f (A.α X Y Z))
-            (-α₌ X Y Z)
             (-⊗ (X A.⊗ Y) Z)
             (-⊗ X (Y A.⊗ Z))
+            (ap f (A.α X Y Z))
+            (-α₌ X Y Z)
     -α₂ : (X Y Z : A)
         → Square
-            (-α₌ X Y Z)
-            (B.α (f X) (f Y) (f Z))
             (ap (B._⊗ f Z) (-⊗ X Y))
             (ap (f X B.⊗_) (-⊗ Y Z))
+            (-α₌ X Y Z)
+            (B.α (f X) (f Y) (f Z))
     -Λ : (X : A)
         → Square
             (-⊗ A.𝕀 X)
