@@ -10,7 +10,7 @@ execute:
 
 website:
   title: "HoTT.jpeg"
-  site-url: https://desyncthethird.github.io/HoTT
+  site-url: https://desyncthethird.github.io/agda-En
   description: "not Vikraman's personal website"
   favicon: favicon.svg
   search:
@@ -28,7 +28,7 @@ website:
         href: agda/
     right:
       - icon: github
-        href: https://github.com/desyncthethird/HoTT
+        href: https://github.com/desyncthethird/agda-En
   reader-mode: true
   page-navigation: true
   back-to-top-navigation: true
