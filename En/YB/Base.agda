@@ -4,6 +4,16 @@ open import En.Prelude
 open import En.SList.Base
 open import En.MG using ( MG*Sq )
 
+-- left swap
+
+module _ {ℓ} {El : Type ℓ} (M* : MG*Sq El) where
+
+  private
+    module M = MG*Sq M*
+
+  σ▸ : {a b : El} → a M.⊗ b ≡ b M.⊗ a → (w : El) → a M.⊗ (b M.⊗ w) ≡ b M.⊗ (a M.⊗ w)
+  σ▸ {a} {b} s w = sym (M.α a b w) ∙∙ ap (M._⊗ w) s ∙∙ M.α b a w
+
 -- colored involutive yang–baxter operators
 
 record YBOp {ℓ ℓ'} {El : Type ℓ} (M* : MG*Sq El) (A : Type ℓ') : Type (ℓ-max ℓ ℓ') where
@@ -13,12 +23,9 @@ record YBOp {ℓ ℓ'} {El : Type ℓ} (M* : MG*Sq El) (A : Type ℓ') : Type (�
     [_] : A → El
     σ : (x y : A) → [ x ] M.⊗ [ y ] ≡ [ y ] M.⊗ [ x ]
     σ² : (x y : A) → σ x y ≡ sym (σ y x)
-    yb : (x y z : A)
-      → ap (M._⊗ [ z ]) (σ x y) ∙ M.α [ y ] [ x ] [ z ] ∙ ap ([ y ] M.⊗_) (σ x z)
-        ∙ sym (M.α [ y ] [ z ] [ x ]) ∙ ap (M._⊗ [ x ]) (σ y z)
-      ≡ M.α [ x ] [ y ] [ z ] ∙ ap ([ x ] M.⊗_) (σ y z) ∙ sym (M.α [ x ] [ z ] [ y ])
-        ∙ ap (M._⊗ [ y ]) (σ x z) ∙ M.α [ z ] [ x ] [ y ] ∙ ap ([ z ] M.⊗_) (σ x y)
-        ∙ sym (M.α [ z ] [ y ] [ x ])
+    yb : (x y z : A) (w : El)
+      → Hexagon∙ (σ▸ M* (σ x y) ([ z ] M.⊗ w)) (ap ([ y ] M.⊗_) (σ▸ M* (σ x z) w)) (σ▸ M* (σ y z) ([ x ] M.⊗ w))
+          (ap ([ z ] M.⊗_) (σ▸ M* (σ x y) w)) (σ▸ M* (σ x z) ([ y ] M.⊗ w)) (ap ([ x ] M.⊗_) (σ▸ M* (σ y z) w))
 
 -- yang–baxter operators acting on a groupoid
 
