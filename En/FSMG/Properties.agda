@@ -74,28 +74,28 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
                □∙₀⬭ ap (h* .-⊗ FSMG.𝕀 X ∙_) (sym (Square→compPath (ap₂-coh₁ B._⊗_ (h* .-𝕀) p)) ∙ sym (rUnit _))
                )
       (λ {X = X} q i j →
-        let left1 : Square (refl {x = h X B.⊗ h FSMG.𝕀})
+        let left1 : Square (sym (h* .-⊗ X FSMG.𝕀))
+                           (refl {x = h X B.⊗ h FSMG.𝕀})
+                           (refl {x = h X B.⊗ h FSMG.𝕀})
                            (h* .-⊗ X FSMG.𝕀)
-                           (sym (h* .-⊗ X FSMG.𝕀))
-                           (refl {x = h X B.⊗ h FSMG.𝕀})
-            left1 i j = (h* .-⊗ X FSMG.𝕀) (~ i ∨ j)
-            left2 : Square (ap (B._⊗ h FSMG.𝕀) q)
-                           (ap₂ B._⊗_ q (h* .-𝕀))
-                           (refl {x = h X B.⊗ h FSMG.𝕀})
+            left1 i j = (h* .-⊗ X FSMG.𝕀) (~ j ∨ i)
+            left2 : Square (refl {x = h X B.⊗ h FSMG.𝕀})
                            (ap ((f ♯) X B.⊗_) (h* .-𝕀))
-            left2 i j = B._⊗_ (q j) (h* .-𝕀 (i ∧ j))
-            left : Square (ap (B._⊗ h FSMG.𝕀) q)
-                          (h* .-⊗ X FSMG.𝕀 ∙ ap₂ B._⊗_ q (h* .-𝕀))
-                          (sym (h* .-⊗ X FSMG.𝕀))
+                           (ap (B._⊗ h FSMG.𝕀) q)
+                           (ap₂ B._⊗_ q (h* .-𝕀))
+            left2 i j = B._⊗_ (q i) (h* .-𝕀 (j ∧ i))
+            left : Square (sym (h* .-⊗ X FSMG.𝕀))
                           (ap ((f ♯) X B.⊗_) (h* .-𝕀))
-            left = (left1 □∙₁□ left2) □∙₀⬭ sym (lUnit _)
-            right : Square q q refl refl
-            right i = q
-            up : Square (ap ((f ♯) X B.⊗_) (h* .-𝕀) ∙ B.ρ ((f ♯) X))
-                        (B.ρ ((f ♯) X))
-                        (ap ((f ♯) X B.⊗_) (h* .-𝕀))
+                          (ap (B._⊗ h FSMG.𝕀) q)
+                          (h* .-⊗ X FSMG.𝕀 ∙ ap₂ B._⊗_ q (h* .-𝕀))
+            left = (left1 □∙₂□ left2) □∙₃⬭ sym (lUnit _)
+            right : Square refl refl q q
+            right = ⬭refl₀₀₁₁ q
+            up : Square (ap ((f ♯) X B.⊗_) (h* .-𝕀))
                         (refl {x = (f ♯) X})
-            up = △∙→△₀₂₂₁ refl
+                        (ap ((f ♯) X B.⊗_) (h* .-𝕀) ∙ B.ρ ((f ♯) X))
+                        (B.ρ ((f ♯) X))
+            up = △∙→△₀₁₂₂ refl
             down' : Square (sym (h* .-⊗ X FSMG.𝕀))
                           (B.ρ (h X))
                           (ap (h X B.⊗_) (h* .-𝕀))
@@ -121,7 +121,7 @@ module Univ {ℓ₁ ℓ₂} (A : Type ℓ₁) (B : Type ℓ₂) (B* : S.SMG*Sq B
                           (ap (h X B.⊗_) (h* .-𝕀) ∙ B.ρ (h X))
                           (ap ((f ♯) X B.⊗_) (h* .-𝕀) ∙ B.ρ ((f ♯) X))
             base = base1 □∙₂□ base2
-            in □-slide (□worm left up right (flipSquare down)) base i j
+            in □-slide (□worm left up right down) base i j
             )
           (λ {X = X} {Y} q q' →
               let P : Square (h* .-⊗ X Y)
