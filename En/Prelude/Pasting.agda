@@ -156,8 +156,8 @@ module _ {a b c d e f g h : A}
   --     v             /
   --      f₅ ──t₄──→ e₄
   --
-  _⬡₂□_ : Hexagon p q r s t u → Square r x v w → Octagon∙₀₇₄₃ p q v x w s t u
+  _⬡₂□_ : Hexagon p q r s t u → Square v w r x → Octagon∙₀₃₄₇ p q v x w s t u
   H ⬡₂□ S =
-    □-slide (□worm (⬭refl₀₀₁₁ u) (⬭→⬭₀₀₁₁ (assoc t s w))
-                   (⬭refl₀₀₁₁ x) (⬭→⬭₀₀₁₁ (assoc p q v)))
-            (⬡∙→⬡₀₅₃₂ (⬡→⬡∙ H) □∙₂□ S)
+    □-slide (□worm (⬭→⬭₀₀₁₁ (assoc p q v)) (⬭refl₀₀₁₁ x)
+                   (⬭→⬭₀₀₁₁ (assoc t s w)) (⬭refl₀₀₁₁ u))
+            (⬡∙→⬡₀₂₃₅ (⬡→⬡∙ H) □∙₁□ S)

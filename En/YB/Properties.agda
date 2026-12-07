@@ -43,11 +43,11 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
     → Square (σ⊳∷ x y {z :: ys} (σ⊳∷ x z {ys} p)) (σ⊳∷ x z {y :: ys} (σ⊳∷ x y {ys} p))
              (ap (x ▸_) (σ y z (ys ⊳ w))) (σ y z (ys ⊳ (x ▸ w)))
   σ⊳-swap x y z {ys} {w} p =
-    flipSquare (□-slide (□worm (⬭refl₀₀₁₁ (ap (x ▸_) (σ y z _)))
-                               (⬭→⬭₀₀₁₁ (ap (σ x z _ ∙_) (ap-∙ (z ▸_) (σ x y _) (ap (y ▸_) p))))
-                               (⬭refl₀₀₁₁ (σ y z _))
-                               (⬭→⬭₀₀₁₁ (ap (σ x y (z ▸ ys ⊳ w) ∙_) (ap-∙ (y ▸_) (σ x z _) (ap (z ▸_) p)))))
-                        (yb x y z (ys ⊳ w) ⬡₂□ homotopyNaturalSq' (σ y z) p))
+    □-slide (□worm (⬭→⬭₀₀₁₁ (ap (σ x y (z ▸ ys ⊳ w) ∙_) (ap-∙ (y ▸_) (σ x z _) (ap (z ▸_) p))))
+                   (⬭refl₀₀₁₁ (σ y z _))
+                   (⬭→⬭₀₀₁₁ (ap (σ x z _ ∙_) (ap-∙ (z ▸_) (σ x y _) (ap (y ▸_) p))))
+                   (⬭refl₀₀₁₁ (ap (x ▸_) (σ y z _))))
+            (yb x y z (ys ⊳ w) ⬡₂□ homotopyNaturalSq (σ y z) p)
 
   opaque
     σ⊳ : (x : A) (ys : SList A) (w : C) → x ▸ ys ⊳ w ≡ ys ⊳ (x ▸ w)
