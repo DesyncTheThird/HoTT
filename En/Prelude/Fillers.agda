@@ -67,6 +67,15 @@ module _ {a b c : A} where
   ∙-fill₀₂₂₁ : (p : a ≡ b) (q : b ≡ c) → Triangle₀₂₂₁ (sym p) (p ∙ q) q
   ∙-fill₀₂₂₁ = compPath-filler'
 
+  sym-fill₀₁₀₂ : (p : a ≡ b) (q : a ≡ c) → Square p (sym q) q (sym p)
+  sym-fill₀₁₀₂ p q i j =
+    hcomp (λ k →
+             λ { (i = i0) → p (j ∧ k)
+               ; (i = i1) → q (~ j ∧ k)
+               ; (j = i0) → q (i ∧ k)
+               ; (j = i1) → p (~ i ∧ k) })
+             a
+
 
 module _ {a b c d : A} where
 

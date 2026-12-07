@@ -174,6 +174,39 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
   --             })
   --           (compPath→Square (lUnit _ ∙ Square→compPath (Hexagon∙∙→Hexagon∙ P) ∙ sym (rUnit _) ∙ assoc _ _ _) i j)
 
+  module _ (x y z : A) (ys : SList A) (w : C) where
+    opaque
+      unfolding σ⊳
+
+      yb⊳-step-worm-□₀ : Square (ap (λ v → z ▸ x ▸ v) (σ⊳ y ys w)) (ap (x ▸_) (σ⊳ y (z :: ys) w)) (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w))) (σ z x (ys ⊳ y ▸ w))
+      yb⊳-step-worm-□₀ = sorry
+
+      yb⊳-step-worm-□₁ : Square (ap (z ▸_) (σ⊳ x ys (y ▸ w))) (σ x z (ys ⊳ y ▸ w) ∙ ap (z ▸_) (σ⊳ x ys (y ▸ w))) (σ z x (ys ⊳ y ▸ w)) refl
+      yb⊳-step-worm-□₁ = flipSquare (□→□₀₁₃₃ (□≡ refl (sym (σ² x z (ys ⊳ y ▸ w))) refl refl (sym-fill₀₁₀₂ (σ z x (ys ⊳ y ▸ w)) (ap (z ▸_) (σ⊳ x ys (y ▸ w))))))
+
+      yb⊳-step-worm-□₂ : Square (ap (z :: ys ⊳_) (σ x y w)) (ap ((z :: ys) ⊳_) (σ x y w)) refl refl
+      yb⊳-step-worm-□₂ = ⬭refl₀₁₁₀ (ap (z :: ys ⊳_) (σ x y w))
+
+      yb⊳-step-worm-□₃ : Square (ap (z ▸_) (σ⊳ y ys (x ▸ w))) (σ y z (ys ⊳ x ▸ w) ∙ ap (z ▸_) (σ⊳ y ys (x ▸ w))) (σ z y (ys ⊳ x ▸ w)) refl
+      yb⊳-step-worm-□₃ = flipSquare (□→□₀₁₃₃ (□≡ refl (sym (σ² y z (ys ⊳ x ▸ w))) refl refl (sym-fill₀₁₀₂ (σ z y (ys ⊳ x ▸ w)) (ap (z ▸_) (σ⊳ y ys (x ▸ w))))))
+
+      yb⊳-step-worm : ⬡Wormhole
+        (ap (λ v → z ▸ x ▸ v) (σ⊳ y ys w))
+        (ap (z ▸_) (σ⊳ x ys (y ▸ w)))
+        (ap ((z :: ys) ⊳_) (σ x y w))
+        (ap (z ▸_) (σ⊳ y ys (x ▸ w)))
+        (ap (λ v → z ▸ (y ▸ v)) (σ⊳ x ys w))
+        (ap (z ▸_) (σ x y (ys ⊳ w)))
+        (ap (x ▸_) (σ⊳ y (z :: ys) w))
+        (σ⊳ x (z :: ys) (y ▸ w))
+        (ap (z :: ys ⊳_) (σ x y w))
+        (σ⊳ y (z :: ys) (x ▸ w))
+        (ap (y ▸_) (σ⊳ x (z :: ys) w))
+        (σ x y (z :: ys ⊳ w))
+      yb⊳-step-worm =
+        ⬡worm yb⊳-step-worm-□₀ yb⊳-step-worm-□₁ yb⊳-step-worm-□₂ yb⊳-step-worm-□₃ sorry sorry
+
+
   opaque
     unfolding σ⊳
 
@@ -182,7 +215,7 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
                           (σ⊳ y ys (x ▸ w)) (ap (y ▸_) (σ⊳ x ys w)) (σ x y (ys ⊳ w))
              → Hexagon∙∙ (ap (x ▸_) (σ⊳ y (z :: ys) w)) (σ⊳ x (z :: ys) (y ▸ w)) (ap (z :: ys ⊳_) (σ x y w))
                          (σ⊳ y (z :: ys) (x ▸ w)) (ap (y ▸_) (σ⊳ x (z :: ys) w)) (σ x y (z :: ys ⊳ w))
-    yb⊳-step x y z {ys} w p = sorry -- TODO: recursive step of YB hexagon construction
+    yb⊳-step x y z {ys} w H = sorry -- TODO: recursive step of YB hexagon construction
 
     yb⊳∙∙ : (x y : A) (ys : SList A) (w : C)
       → (ap (x ▸_) (σ⊳ y ys w) ∙∙ σ⊳ x ys (y ▸ w) ∙∙ ap (ys ⊳_) (σ x y w))
