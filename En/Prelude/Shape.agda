@@ -448,3 +448,12 @@ Octagon∙∙ p q r s t u v w = p ∙ (q ∙∙ r ∙∙ s) ≡ w ∙ (v ∙∙ 
 --
 Octagon∙₀₇₄₃ : OctShape A
 Octagon∙₀₇₄₃ p q r s t u v w = Square w s (p ∙ q ∙ r) (v ∙ u ∙ t)  -- (4,4) cell
+
+-- d₃ ─────────s₃──────────→ e₄
+-- ↑                         ↑
+-- p₀ (b₁) q₁ (c₂) r₂  ₀₃₄₇  v₆ (g₆) u₅ (f₅) t₄
+-- │                         │
+-- a₀ ─────────w₇──────────→ h₇
+--
+Octagon∙₀₃₄₇ : OctShape A
+Octagon∙₀₃₄₇ p q r s t u v w = Square (p ∙ q ∙ r) (v ∙ u ∙ t) w s  -- (4,4) cell
