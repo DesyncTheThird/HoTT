@@ -37,8 +37,8 @@ record SMG* {ℓ} (El : Type ℓ) : Type ℓ where
 
   α-nat : {X X' Y Y' Z Z' : El}
     (p : X ≡ X') (q : Y ≡ Y') (r : Z ≡ Z')
-    → Square (α X Y Z) (α X' Y' Z') (ap₃ (λ X Y Z → (X ⊗ Y) ⊗ Z) p q r) (ap₃ (λ X Y Z → X ⊗ (Y ⊗ Z)) p q r)
-  α-nat p q r i j = α (p i) (q i) (r i) j
+    → Square (ap₃ (λ X Y Z → (X ⊗ Y) ⊗ Z) p q r) (ap₃ (λ X Y Z → X ⊗ (Y ⊗ Z)) p q r) (α X Y Z) (α X' Y' Z')
+  α-nat p q r i j = α (p j) (q j) (r j) i
 
 record SMG*Fun {ℓ₁ ℓ₂}
   {A : Type ℓ₁} (A* : SMG* A)
@@ -105,8 +105,8 @@ record SMG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
 
   α-nat : {X X' Y Y' Z Z' : El}
     (p : X ≡ X') (q : Y ≡ Y') (r : Z ≡ Z')
-    → Square (α X Y Z) (α X' Y' Z') (ap₃ (λ X Y Z → (X ⊗ Y) ⊗ Z) p q r) (ap₃ (λ X Y Z → X ⊗ (Y ⊗ Z)) p q r)
-  α-nat p q r i j = α (p i) (q i) (r i) j
+    → Square (ap₃ (λ X Y Z → (X ⊗ Y) ⊗ Z) p q r) (ap₃ (λ X Y Z → X ⊗ (Y ⊗ Z)) p q r) (α X Y Z) (α X' Y' Z')
+  α-nat p q r i j = α (p j) (q j) (r j) i
 
   β-nat' : {X X' Y Y' : El} (p : X ≡ X') (q : Y ≡ Y')
     → Square (β X Y) (β X' Y') (ap₂ _⊗_ p q) (ap₂ _⊗_ q p)
@@ -134,16 +134,16 @@ record SMG*Fun*Sq {ℓ₁ ℓ₂}
         → f (X A.⊗ Y) B.⊗ f Z ≡ f X B.⊗ f (Y A.⊗ Z)
     -α₁ : (X Y Z : A)
         → Square
-            (ap f (A.α X Y Z))
-            (-α₌ X Y Z)
             (-⊗ (X A.⊗ Y) Z)
             (-⊗ X (Y A.⊗ Z))
+            (ap f (A.α X Y Z))
+            (-α₌ X Y Z)
     -α₂ : (X Y Z : A)
         → Square
-            (-α₌ X Y Z)
-            (B.α (f X) (f Y) (f Z))
             (ap (B._⊗ f Z) (-⊗ X Y))
             (ap (f X B.⊗_) (-⊗ Y Z))
+            (-α₌ X Y Z)
+            (B.α (f X) (f Y) (f Z))
 
     -Λ : (X : A)
         → Square
@@ -196,8 +196,8 @@ idSMG*Fun*Sq : ∀ {ℓ} {A : Type ℓ} (A* : SMG*Sq A) → SMG*Fun*Sq A* A* (id
 idSMG*Fun*Sq A* .-𝕀 = refl
 idSMG*Fun*Sq A* .-⊗ X Y = refl
 idSMG*Fun*Sq A* .-α₌ X Y Z = A* .α X Y Z
-idSMG*Fun*Sq A* .-α₁ X Y Z i j = A* .α X Y Z j
-idSMG*Fun*Sq A* .-α₂ X Y Z i j = A* .α X Y Z j
+idSMG*Fun*Sq A* .-α₁ X Y Z i j = A* .α X Y Z i
+idSMG*Fun*Sq A* .-α₂ X Y Z i j = A* .α X Y Z i
 idSMG*Fun*Sq A* .-Λ X i j = A* .Λ X (i ∧ ~ j)
 idSMG*Fun*Sq A* .-ρ X i j = A* .ρ X (i ∧ ~ j)
 idSMG*Fun*Sq A* .-β X Y i j = A* .β X Y i
@@ -264,8 +264,8 @@ module _ {ℓ ℓ'}
     nat-α-worm : (s : SMG*Nat*Sq f* g*) (X Y Z : A)
       → □Wormhole (ap f (A.α X Y Z)) (s .nat (X A.⊗ (Y A.⊗ Z))) (ap g (A.α X Y Z)) (s .nat ((X A.⊗ Y) A.⊗ Z))
           (f* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat X) (s .nat (Y A.⊗ Z))) (g* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat (X A.⊗ Y)) (s .nat Z))
-    nat-α-worm s X Y Z = □worm (flipSquare (f* .-α₁ X Y Z)) (s .nat-⊗ X (Y A.⊗ Z))
-      (flipSquare (g* .-α₁ X Y Z)) (s .nat-⊗ (X A.⊗ Y) Z)
+    nat-α-worm s X Y Z = □worm (f* .-α₁ X Y Z) (s .nat-⊗ X (Y A.⊗ Z))
+      (g* .-α₁ X Y Z) (s .nat-⊗ (X A.⊗ Y) Z)
 
   lemma : (s : SMG*Nat*Sq f* g*) → PathP (λ i → SMG*Fun*Sq A* B* (λ x → SMG*Nat*Sq.nat s x i)) f* g*
   -- lemma s i =
@@ -278,18 +278,18 @@ module _ {ℓ ℓ'}
 
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) k .-α₁ X Y Z i j =
     isGroupoid→Cube
-      (λ j k → nat (A.α X Y Z j) k)
-      (λ j k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k j)
-      (λ i k → nat-⊗ (X A.⊗ Y) Z k i)
-      (λ i k → nat-⊗ X (Y A.⊗ Z) k i)
+      (λ j k → nat-⊗ (X A.⊗ Y) Z k j)
+      (λ j k → nat-⊗ X (Y A.⊗ Z) k j)
+      (λ i k → nat (A.α X Y Z i) k)
+      (λ i k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k i)
       (f* .-α₁ X Y Z) (g* .-α₁ X Y Z) B.is-groupoid i j k
 
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) k .-α₂ X Y Z i j =
     isGroupoid→Cube
-      (λ j k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k j)
-      (λ j k → B.α (nat X k) (nat Y k) (nat Z k) j)
-      (λ i k → nat-⊗ X Y k i B.⊗ nat Z k)
-      (λ i k → nat X k B.⊗ nat-⊗ Y Z k i)
+      (λ j k → nat-⊗ X Y k j B.⊗ nat Z k)
+      (λ j k → nat X k B.⊗ nat-⊗ Y Z k j)
+      (λ i k → □-slide (nat-α-worm (smg*nat*sq nat nat-𝕀 nat-⊗) X Y Z) (homotopyNaturalSq nat (A.α X Y Z)) k i)
+      (λ i k → B.α (nat X k) (nat Y k) (nat Z k) i)
       (f* .-α₂ X Y Z ) (g* .-α₂ X Y Z) B.is-groupoid i j k
 
   lemma (smg*nat*sq nat nat-𝕀 nat-⊗) k .-Λ X i j =
