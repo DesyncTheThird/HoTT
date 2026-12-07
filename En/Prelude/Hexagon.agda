@@ -48,8 +48,8 @@ module _ {a b c d e f : A}
     --      f₅ ──t₄──→ e₄
     --
     ⬡∙∙→⬡₀₂₃₅ : Hexagon∙∙ p q r s t u → Hexagon₀₂₃₅ p q r s t u
-    ⬡∙∙→⬡₀₂₃₅ = □-slide (□worm (∙∙-fill₀₃₂₀ p q (sym r)) (symP (⬭refl₀₁₁₁ r))
-      (∙∙-fill₀₃₃₁ u t (sym s)) (⬭refl₀₀₁₀ u))
+    ⬡∙∙→⬡₀₂₃₅ = □-slide (□worm (∙∙-fill₀₀₂₃ p q (sym r)) (λ i j → r (i ∨ ~ j))
+      (∙∙-fill₀₁₃₃ u t (sym s)) (⬭refl₀₀₁₀ u))
 
     --      b₁ ──q₁──→ c₂
     --     ^             \
@@ -62,7 +62,7 @@ module _ {a b c d e f : A}
     --      f₅ ──t₄──→ e₄
     --
     ⬡∙→⬡₀₁₃₄ : Hexagon∙ p q r s t u → Hexagon₀₁₃₄ p q r s t u
-    ⬡∙→⬡₀₁₃₄ H = flipSquare (compPath→Square (H ∙ assoc u t s))
+    ⬡∙→⬡₀₁₃₄ H = compPath→Square (sym (H ∙ assoc u t s))
 
     --                                    b₁ ──q₁──→ c₂
     --                                   ^             \
@@ -75,7 +75,7 @@ module _ {a b c d e f : A}
     --                                    f₅ ──t₄──→ e₄
     --
     ⬡₀₁₃₄→⬡∙ : Hexagon₀₁₃₄ p q r s t u → Hexagon∙ p q r s t u
-    ⬡₀₁₃₄→⬡∙ H = Square→compPath (flipSquare H) ∙ sym (assoc u t s)
+    ⬡₀₁₃₄→⬡∙ H = sym (Square→compPath H) ∙ sym (assoc u t s)
 
     --      b₁ ──q₁──→ c₂
     --     ^             \
@@ -114,7 +114,7 @@ module _ {a b c d e f : A}
     --      f₅ ──t₄──→ e₄
     --
     ⬡∙→⬡₀₃₄₅ : Hexagon∙ p q r s t u → Hexagon₀₃₄₅ p q r s t u
-    ⬡∙→⬡₀₃₄₅ H = flipSquare (compPath→Square
+    ⬡∙→⬡₀₃₄₅ H = compPath→Square (sym
       (ap (_∙ sym s) H ∙ sym (assoc u (t ∙ s) (sym s))
       ∙ ap (u ∙_) (sym (assoc t s (sym s)) ∙ ap (t ∙_) (rCancel s) ∙ sym (rUnit t))))
 
@@ -125,8 +125,8 @@ module _ {a b c d e f : A}
     -- a₀ ──u₅──(f₅)──t₄──→ e₄       f₅ ──────t₄───────→ e₄
     --
     ⬡₀₁₃₄→⬡₅₁₂₄ : Hexagon₀₁₃₄ p q r s t u → Hexagon₅₁₂₄ p q r s t u
-    ⬡₀₁₃₄→⬡₅₁₂₄ = □-slide (□worm (compPath-filler' (sym u) p) (symP (compPath-filler q r))
-      (compPath-filler s (sym r)) (symP (compPath-filler' u t)))
+    ⬡₀₁₃₄→⬡₅₁₂₄ = □-slide (□worm (∙-fill₀₁₂₂ (sym u) p) (λ i j → ∙-fill₀₀₂₁ q r i (~ j))
+      (∙-fill₀₀₂₁ s (sym r)) (λ i j → ∙-fill₀₁₂₂ u t i (~ j)))
 
     -- e₄ ─────s₃──────→ d₃               b₁ ──────q₁───────→ c₂
     -- ↑                 ↑                ↑                   ↑
@@ -144,9 +144,9 @@ module _ {a b c d e f : A}
     -- a₀ ──u₅──(f₅)──t₄──→ e₄       b₁ ──p₀⁻¹──(a₀)──u₅──→ f₅
     --
     ⬡₀₁₃₄→⬡₁₂₄₅ : Hexagon₀₁₃₄ p q r s t u → Hexagon₁₂₄₅ p q r s t u
-    ⬡₀₁₃₄→⬡₁₂₄₅ H = □-rot₁ (□-slide (□worm (λ k j → compPath-filler (sym p) u k (~ j))
-      (symP (compPath-filler q r)) (λ k j → compPath-filler' r (sym s) k (~ j))
-      (symP (compPath-filler' u t))) H)
+    ⬡₀₁₃₄→⬡₁₂₄₅ H = □-rot₁ (□-slide (□worm (λ i j → ∙-fill₀₀₂₁ (sym p) u (~ i) j)
+      (λ i j → ∙-fill₀₀₂₁ q r i (~ j)) (λ i j → ∙-fill₀₁₂₂ r (sym s) (~ i) j)
+      (λ i j → ∙-fill₀₁₂₂ u t i (~ j))) H)
 
     -- b₁ ──q₁──(c₂)──r₂──→ d₃       d₃ ────s₃⁻¹─────→ e₄
     -- ↑                    ↑        ↑                 ↑

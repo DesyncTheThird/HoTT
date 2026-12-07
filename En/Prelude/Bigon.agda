@@ -100,7 +100,7 @@ module _ {a b : A} where
   --                               a₀ ────p────→ b₁
   --
   ⬭→⬭₀₁₁₁-refl : (p : a ≡ b) → ⬭→⬭₀₁₁₁ (refl {x = p}) ≡ ⬭refl₀₁₁₁ p
-  ⬭→⬭₀₁₁₁-refl p = □-slide-uniq _ (λ k i j → ⬭refl₀₀₁₀ (⬭refl₀₁₁₁ p j) k i)
+  ⬭→⬭₀₁₁₁-refl p = □-slide-uniq _ (λ i j k → ⬭refl₀₀₁₀ (⬭refl₀₁₁₁ p j) k i)
 
   --                               a₀ ────p────→ b₁
   --    ───────p────────→          ║   │  │  └─  ↑
@@ -109,7 +109,7 @@ module _ {a b : A} where
   --                               a₀ ══════════ a₀
   --
   ⬭→⬭₀₀₁₀-refl : (p : a ≡ b) → ⬭→⬭₀₀₁₀ (refl {x = p}) ≡ ⬭refl₀₀₁₀ p
-  ⬭→⬭₀₀₁₀-refl p = □-slide-uniq _ (λ k i j → symP (⬭refl₀₁₁₁ (⬭refl₀₀₁₀ p i)) k j)
+  ⬭→⬭₀₀₁₀-refl p = □-slide-uniq _ (λ i j k → symP (⬭refl₀₁₁₁ (⬭refl₀₀₁₀ p i)) k j)
 
 module _ {a b : A} {p q : a ≡ b} where
 

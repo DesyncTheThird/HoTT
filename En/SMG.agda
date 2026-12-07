@@ -264,8 +264,8 @@ module _ {ℓ ℓ'}
     nat-α-worm : (s : SMG*Nat*Sq f* g*) (X Y Z : A)
       → □Wormhole (ap f (A.α X Y Z)) (s .nat (X A.⊗ (Y A.⊗ Z))) (ap g (A.α X Y Z)) (s .nat ((X A.⊗ Y) A.⊗ Z))
           (f* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat X) (s .nat (Y A.⊗ Z))) (g* .-α₌ X Y Z) (ap₂ B._⊗_ (s .nat (X A.⊗ Y)) (s .nat Z))
-    nat-α-worm s X Y Z = □worm (f* .-α₁ X Y Z) (flipSquare (s .nat-⊗ X (Y A.⊗ Z)))
-      (g* .-α₁ X Y Z) (flipSquare (s .nat-⊗ (X A.⊗ Y) Z))
+    nat-α-worm s X Y Z = □worm (flipSquare (f* .-α₁ X Y Z)) (s .nat-⊗ X (Y A.⊗ Z))
+      (flipSquare (g* .-α₁ X Y Z)) (s .nat-⊗ (X A.⊗ Y) Z)
 
   lemma : (s : SMG*Nat*Sq f* g*) → PathP (λ i → SMG*Fun*Sq A* B* (λ x → SMG*Nat*Sq.nat s x i)) f* g*
   -- lemma s i =

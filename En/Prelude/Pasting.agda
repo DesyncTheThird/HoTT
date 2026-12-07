@@ -78,16 +78,16 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
   _□∙₂□_ : {c' d' : A} {q' : c ≡ c'} {r' : d' ≡ c'} {s' : d ≡ d'}
     → Square p r s q → Square r r' s' q' → Hexagon₀₁₃₄ p q q' r' s' s
   S □∙₂□ T = S ∙v T
-  -- _□∙₂□_ {q' = q'} {s' = s'} S T = □-slide (□worm (⬭refl₀₁₁₀ p) (compPath-filler q q') T (compPath-filler s s')) S
+  -- _□∙₂□_ {q' = q'} {s' = s'} S T = □-slide (□worm (⬭refl₀₀₁₁ p) (∙-fill₀₀₂₁ q q') (flipSquare T) (∙-fill₀₀₂₁ s s')) S
 
 private
   Square→doubleCompPath : {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {x : a ≡ d}
-    → Square q x (sym p) r → p ∙∙ q ∙∙ r ≡ x
+    → Square (sym p) r q x → p ∙∙ q ∙∙ r ≡ x
   Square→doubleCompPath {p = p} {q} {r} S i j =
     hcomp (λ k →
             λ { (j = i0) → p (~ k)
               ; (j = i1) → r k
-              ; (i = i1) → S k j })
+              ; (i = i1) → S j k })
             (q j)
 
 --      b₁ ──q₁──→ c₂
@@ -119,15 +119,15 @@ module _ {a b c d e f : A}
     ⬡→⬡∙∙ : Hexagon p q r s t u → Hexagon∙∙ p q r s t u
     ⬡→⬡∙∙ H =
       (p ∙∙ q ∙∙ r)
-        ≡⟨ Square→doubleCompPath (flipSquare (H .⬡₁)) ⟩
+        ≡⟨ Square→doubleCompPath (H .⬡₁) ⟩
       H .⬡₌
-        ≡⟨ sym (Square→doubleCompPath (symP (flipSquare (H .⬡₂)))) ⟩
+        ≡⟨ sym (Square→doubleCompPath (λ i j → H .⬡₂ i (~ j))) ⟩
       (u ∙∙ t ∙∙ s)
         ∎
 
     ⬡∙∙→⬡ : Hexagon∙∙ p q r s t u → Hexagon p q r s t u
     ⬡∙∙→⬡ H .⬡₌ = p ∙∙ q ∙∙ r
-    ⬡∙∙→⬡ H .⬡₁ = flipSquare (doubleCompPath-filler p q r)
+    ⬡∙∙→⬡ H .⬡₁ = ∙∙-fill₅₀₃₄ p q (sym r)
     ⬡∙∙→⬡ H .⬡₂ = flipSquare (symP (doubleCompPath-filler u t s ▷ sym H))
 
     ⬡→⬡₁₅₄₂ : Hexagon p q r s t u → Hexagon₁₅₄₂ p q r s t u
@@ -158,6 +158,6 @@ module _ {a b c d e f g h : A}
   --
   _⬡₂□_ : Hexagon p q r s t u → Square r x v w → Octagon∙₀₇₄₃ p q v x w s t u
   H ⬡₂□ S =
-    □-slide (□worm (⬭refl₀₁₁₀ u) (sym (assoc t s w))
-                   (⬭refl₀₁₁₀ x) (sym (assoc p q v)))
+    □-slide (□worm (⬭refl₀₀₁₁ u) (⬭→⬭₀₀₁₁ (assoc t s w))
+                   (⬭refl₀₀₁₁ x) (⬭→⬭₀₀₁₁ (assoc p q v)))
             (⬡∙→⬡₀₅₃₂ (⬡→⬡∙ H) □∙₂□ S)

@@ -43,10 +43,10 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
     → Square (σ⊳∷ x y {z :: ys} (σ⊳∷ x z {ys} p)) (σ⊳∷ x z {y :: ys} (σ⊳∷ x y {ys} p))
              (ap (x ▸_) (σ y z (ys ⊳ w))) (σ y z (ys ⊳ (x ▸ w)))
   σ⊳-swap x y z {ys} {w} p =
-    flipSquare (□-slide (□worm (⬭refl₀₁₁₀ (ap (x ▸_) (σ y z _)))
-                               (ap (σ x z _ ∙_) (sym (ap-∙ (z ▸_) (σ x y _) (ap (y ▸_) p) )))
-                               (⬭refl₀₁₁₀ (σ y z _))
-                               (ap (σ x y (z ▸ ys ⊳ w) ∙_) (sym (ap-∙ (y ▸_) (σ x z _) (ap (z ▸_) p)))))
+    flipSquare (□-slide (□worm (⬭refl₀₀₁₁ (ap (x ▸_) (σ y z _)))
+                               (⬭→⬭₀₀₁₁ (ap (σ x z _ ∙_) (ap-∙ (z ▸_) (σ x y _) (ap (y ▸_) p))))
+                               (⬭refl₀₀₁₁ (σ y z _))
+                               (⬭→⬭₀₀₁₁ (ap (σ x y (z ▸ ys ⊳ w) ∙_) (ap-∙ (y ▸_) (σ x z _) (ap (z ▸_) p)))))
                         (yb x y z (ys ⊳ w) ⬡₂□ homotopyNaturalSq' (σ y z) p))
 
   opaque
@@ -78,15 +78,15 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
   σ⊳-nat x ys p i j = σ⊳ x ys (p i) j
 
   σ²-fill : (a b : A) {v u : C} (q : a ▸ v ≡ u)
-    → Square (ap (b ▸_) q) (σ a b v ∙ ap (b ▸_) q) (σ b a v) refl
-  σ²-fill a b {v} q = flipSquare (□→□₀₁₃₃ (□≡ refl (sym (σ² a b v)) refl refl (sym-fill₀₁₀₂ (σ b a v) (ap (b ▸_) q))))
+    → Square (σ b a v) refl (ap (b ▸_) q) (σ a b v ∙ ap (b ▸_) q)
+  σ²-fill a b {v} q = □→□₀₁₃₃ (□≡ refl (sym (σ² a b v)) refl refl (sym-fill₀₁₀₂ (σ b a v) (ap (b ▸_) q)))
 
   opaque
     unfolding σ⊳
 
     σ⊳-cons-□ : (a b z : A) (ys : SList A) (w : C)
-      → Square (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ⊳ b (z :: ys) w))
-               (σ z a (b ▸ ys ⊳ w) ∙ ap (a ▸_) (σ z b (ys ⊳ w))) (σ z a (ys ⊳ (b ▸ w)))
+      → Square (σ z a (b ▸ ys ⊳ w) ∙ ap (a ▸_) (σ z b (ys ⊳ w))) (σ z a (ys ⊳ (b ▸ w)))
+               (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ⊳ b (z :: ys) w))
     σ⊳-cons-□ = sorry -- TODO: cons face of the yb⊳ wormhole (σ⊳-cons-□)
 
   module _ (x y z : A) (ys : SList A) (w : C) where
@@ -94,28 +94,28 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
     opaque
       unfolding σ⊳
 
-      yb⊳-step-worm-□₀ : Square (ap (λ v → z ▸ x ▸ v) (σ⊳ y ys w)) (ap (x ▸_) (σ⊳ y (z :: ys) w))
-                                (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w))) (σ z x (ys ⊳ (y ▸ w)))
+      yb⊳-step-worm-□₀ : Square (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w))) (σ z x (ys ⊳ (y ▸ w)))
+                                (ap (λ v → z ▸ x ▸ v) (σ⊳ y ys w)) (ap (x ▸_) (σ⊳ y (z :: ys) w))
       yb⊳-step-worm-□₀ = σ⊳-cons-□ x y z ys w
 
-      yb⊳-step-worm-□₁ : Square (ap (z ▸_) (σ⊳ x ys (y ▸ w))) (σ x z (ys ⊳ (y ▸ w)) ∙ ap (z ▸_) (σ⊳ x ys (y ▸ w)))
-                                (σ z x (ys ⊳ (y ▸ w))) refl
+      yb⊳-step-worm-□₁ : Square (σ z x (ys ⊳ (y ▸ w))) refl
+                                (ap (z ▸_) (σ⊳ x ys (y ▸ w))) (σ x z (ys ⊳ (y ▸ w)) ∙ ap (z ▸_) (σ⊳ x ys (y ▸ w)))
       yb⊳-step-worm-□₁ = σ²-fill x z (σ⊳ x ys (y ▸ w))
 
-      yb⊳-step-worm-□₂ : Square (ap ((z :: ys) ⊳_) (σ x y w)) (ap ((z :: ys) ⊳_) (σ x y w)) refl refl
-      yb⊳-step-worm-□₂ = ⬭refl₀₁₁₀ (ap ((z :: ys) ⊳_) (σ x y w))
+      yb⊳-step-worm-□₂ : Square refl refl (ap ((z :: ys) ⊳_) (σ x y w)) (ap ((z :: ys) ⊳_) (σ x y w))
+      yb⊳-step-worm-□₂ = ⬭refl₀₀₁₁ (ap ((z :: ys) ⊳_) (σ x y w))
 
-      yb⊳-step-worm-□₃ : Square (ap (z ▸_) (σ⊳ y ys (x ▸ w))) (σ y z (ys ⊳ (x ▸ w)) ∙ ap (z ▸_) (σ⊳ y ys (x ▸ w)))
-                                (σ z y (ys ⊳ (x ▸ w))) refl
+      yb⊳-step-worm-□₃ : Square (σ z y (ys ⊳ (x ▸ w))) refl
+                                (ap (z ▸_) (σ⊳ y ys (x ▸ w))) (σ y z (ys ⊳ (x ▸ w)) ∙ ap (z ▸_) (σ⊳ y ys (x ▸ w)))
       yb⊳-step-worm-□₃ = σ²-fill y z (σ⊳ y ys (x ▸ w))
 
-      yb⊳-step-worm-□₄ : Square (ap (λ v → z ▸ y ▸ v) (σ⊳ x ys w)) (ap (y ▸_) (σ⊳ x (z :: ys) w))
-                                (σ z y (x ▸ ys ⊳ w) ∙ ap (y ▸_) (σ z x (ys ⊳ w))) (σ z y (ys ⊳ (x ▸ w)))
+      yb⊳-step-worm-□₄ : Square (σ z y (x ▸ ys ⊳ w) ∙ ap (y ▸_) (σ z x (ys ⊳ w))) (σ z y (ys ⊳ (x ▸ w)))
+                                (ap (λ v → z ▸ y ▸ v) (σ⊳ x ys w)) (ap (y ▸_) (σ⊳ x (z :: ys) w))
       yb⊳-step-worm-□₄ = σ⊳-cons-□ y x z ys w
 
-      yb⊳-step-worm-□₅ : Square (ap (z ▸_) (σ x y (ys ⊳ w))) (σ x y (z ▸ ys ⊳ w))
-                                (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w)))
+      yb⊳-step-worm-□₅ : Square (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w)))
                                 (σ z y (x ▸ ys ⊳ w) ∙ ap (y ▸_) (σ z x (ys ⊳ w)))
+                                (ap (z ▸_) (σ x y (ys ⊳ w))) (σ x y (z ▸ ys ⊳ w))
       yb⊳-step-worm-□₅ = sorry -- TODO: yb face of the yb⊳ wormhole (yb⊳-step-worm-□₅)
 
       yb⊳-step-worm : ⬡Wormhole

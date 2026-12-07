@@ -27,16 +27,16 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
       ∙ ap (_∙ (p ∙ q)) (rCancel s) ∙ sym (lUnit (p ∙ q)))
 
     □→□₀₁₂₂ : Square p r s q → Square₀₁₂₂ p q r s
-    □→□₀₁₂₂ = □-slide (□worm (⬭refl₀₁₁₀ p) (⬭refl₀₁₁₀ q) (⬭refl₀₁₁₁ r) (compPath-filler s r))
+    □→□₀₁₂₂ = □-slide (□worm (⬭refl₀₀₁₁ p) (⬭refl₀₀₁₁ q) (⬭refl₀₁₁₁ r) (∙-fill₀₀₂₁ s r))
 
     □→□₁₁₂₃ : Square p r s q → Square₁₁₂₃ p q r s
-    □→□₁₁₂₃ = □-slide (□worm (⬭refl₀₁₁₁ p) (⬭refl₀₁₁₀ q) (⬭refl₀₁₁₀ r) (compPath-filler' (sym p) s))
+    □→□₁₁₂₃ = □-slide (□worm (⬭refl₀₁₁₁ p) (⬭refl₀₀₁₁ q) (⬭refl₀₀₁₁ r) (∙-fill₀₁₂₂ (sym p) s))
 
     □→□₁₃₂₁ : Square p r s q → Square₁₃₂₁ p q r s
-    □→□₁₃₂₁ S = □-slide (□worm (compPath-filler' (sym p) s) (⬭refl₀₁₁₀ r) (⬭refl₀₁₁₀ q) (⬭refl₀₁₁₁ p)) (flipSquare S)
+    □→□₁₃₂₁ S = □-slide (□worm (∙-fill₀₁₂₂ (sym p) s) (⬭refl₀₀₁₁ r) (⬭refl₀₀₁₁ q) (⬭refl₀₁₁₁ p)) (flipSquare S)
 
     □→□₀₁₃₃ : Square p r s q → Square₀₁₃₃ p q r s
-    □→□₀₁₃₃ S = □-slide (□worm (⬭refl₀₁₁₀ p) (compPath-filler q (sym r)) (λ j k → r (k ∧ ~ j)) (⬭refl₀₁₁₀ s)) S
+    □→□₀₁₃₃ S = □-slide (□worm (⬭refl₀₀₁₁ p) (∙-fill₀₀₂₁ q (sym r)) (λ i j → r (i ∧ ~ j)) (⬭refl₀₀₁₁ s)) S
 
     □-symᵢ : Square p r s q → Square r p (sym s) (sym q)
     □-symᵢ S i j = S (~ i) j
@@ -61,10 +61,10 @@ module _ where
   □→□∙-worm p q r s .e₁ = sym p
   □→□∙-worm {c = c} p q r s .e₂ _ = c
   □→□∙-worm p q r s .e₃ = r
-  □→□∙-worm p q r s .S₀ = symP (⬭refl₀₀₁₀ p)
-  □→□∙-worm p q r s .S₁ = compPath-filler' p q
+  □→□∙-worm p q r s .S₀ i j = p (i ∧ ~ j)
+  □→□∙-worm p q r s .S₁ = ∙-fill₀₁₂₂ p q
   □→□∙-worm p q r s .S₂ = ⬭refl₀₁₁₁ r
-  □→□∙-worm p q r s .S₃ = compPath-filler s r
+  □→□∙-worm p q r s .S₃ = ∙-fill₀₀₂₁ s r
 
 
 module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} where
