@@ -195,6 +195,14 @@ Square₀₃₂₀ p q r s = Square s (p ∙ q) refl r  -- 1 1 | 0 2
 Square₀₃₃₁ : □Shape A
 Square₀₃₃₁ p q r s = Square s (q ∙ sym r) p refl  -- 1 0 | 1 2
 
+-- b₁ ──q₁──(c₂)──r₂⁻¹──→ d₃
+-- ↑                      ║
+-- p₀        ₀₁₃₃         ║
+-- │                      ║
+-- a₀ ────────s₃────────→ d₃
+--
+Square₀₁₃₃ : □Shape A
+Square₀₁₃₃ p q r s = Square p refl s (q ∙ sym r)  -- 1 2 | 1 0
 
 --       b₁
 --      ^  \
