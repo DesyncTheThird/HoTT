@@ -6,6 +6,34 @@ private
   variable
     A : Type ℓ
 
+module _ {a b c d : A} {p p' : a ≡ b} {q q' : b ≡ c} {r r' : d ≡ c} {s s' : a ≡ d} where
+
+  opaque
+
+    □≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Square p r s q → Square p' r' s' q'
+    □≡ B₀ B₁ B₂ B₃ = □-slide (□worm (⬭→⬭₀₀₁₁ (⬭-flip B₀)) (⬭→⬭₀₀₁₁ (⬭-flip B₁))
+                                   (⬭→⬭₀₀₁₁ (⬭-flip B₂)) (⬭→⬭₀₀₁₁ (⬭-flip B₃)))
+
+    □∙≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Square∙ p q r s → Square∙ p' q' r' s'
+    □∙≡ B₀ B₁ B₂ B₃ = □∙-slide (□worm (⬭→⬭₀₀₁₁ (⬭-flip B₀)) (⬭→⬭₀₀₁₁ (⬭-flip B₁))
+                                     (⬭→⬭₀₀₁₁ (⬭-flip B₂)) (⬭→⬭₀₀₁₁ (⬭-flip B₃)))
+
+module _ {a b : A} {p p' q q' : a ≡ b} where
+
+  opaque
+
+    ⬭≡ : Bigon p p' → Bigon q q' → Bigon p q → Bigon p' q'
+    ⬭≡ B₀ B₁ = ⬭-slide (⬭worm (⬭→⬭₀₀₁₁ (⬭-flip B₀)) (⬭→⬭₀₀₁₁ (⬭-flip B₁)))
+
+module _ {a b c d e f : A} {p p' : a ≡ b} {q q' : b ≡ c} {r r' : c ≡ d} {s s' : e ≡ d} {t t' : f ≡ e} {u u' : a ≡ f} where
+
+  opaque
+
+    ⬡∙≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Bigon t t' → Bigon u u'
+      → Hexagon∙ p q r s t u → Hexagon∙ p' q' r' s' t' u'
+    ⬡∙≡ B₀ B₁ B₂ B₃ B₄ B₅ = ⬡∙-slide (⬡worm (⬭→⬭₀₀₁₁ (⬭-flip B₀)) (⬭→⬭₀₀₁₁ (⬭-flip B₁)) (⬭→⬭₀₀₁₁ (⬭-flip B₂))
+                                           (⬭→⬭₀₀₁₁ (⬭-flip B₃)) (⬭→⬭₀₀₁₁ (⬭-flip B₄)) (⬭→⬭₀₀₁₁ (⬭-flip B₅)))
+
 module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} where
 
   infixl 25 _□∙₀⬭_ _□∙₁⬭_ _□∙₂⬭_ _□∙₃⬭_

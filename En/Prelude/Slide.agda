@@ -127,11 +127,6 @@ module _ where
       → □-slide (□worm-∙ W W') S ≡ □-slide W' (□-slide W S)
     □-slide-∙ W W' S = sorry -- TODO: slide along stacked side squares (□-slide-∙)
 
-  opaque
-
-    □≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Square p r s q → Square p' r' s' q'
-    □≡ B₀ B₁ B₂ B₃ = □-slide (□worm (flipSquare B₀) (flipSquare B₁) (flipSquare B₂) (flipSquare B₃))
-
 
 record ⬭Wormhole {ℓ} {A : Type ℓ} {a b a' b' : A} (p q : a ≡ b) (p' q' : a' ≡ b') : Type ℓ where
   constructor ⬭worm
@@ -210,11 +205,6 @@ module _ where
       → ⬭-slide (⬭worm-∙ W W') B ≡ ⬭-slide W' (⬭-slide W B)
     ⬭-slide-∙ W W' = □-slide-∙ (⬭₀₁₁₀worm W) (⬭₀₁₁₀worm W')
 
-  opaque
-
-    ⬭≡ : Bigon p p' → Bigon q q' → Bigon p q → Bigon p' q'
-    ⬭≡ B₀ B₁ = ⬭-slide (⬭worm (flipSquare B₀) (flipSquare B₁))
-
 
 module _ where
 
@@ -282,11 +272,6 @@ module _ where
       (S : Square∙ p q r s)
       → □∙-slide (□worm-∙ W W') S ≡ □∙-slide W' (□∙-slide W S)
     □∙-slide-∙ W W' S = ap (flip ⬭-slide S) (□∙worm-∙ W W') ∙ ⬭-slide-∙ (□∙worm W) (□∙worm W') S
-
-  opaque
-
-    □∙≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Square∙ p q r s → Square∙ p' q' r' s'
-    □∙≡ B₀ B₁ B₂ B₃ = □∙-slide (□worm (flipSquare B₀) (flipSquare B₁) (flipSquare B₂) (flipSquare B₃))
 
 
 record ⬡Wormhole {ℓ} {A : Type ℓ} {a b c d e f a' b' c' d' e' f' : A}
@@ -444,9 +429,3 @@ module _ where
       (W' : ⬡Wormhole p' q' r' s' t' u' p'' q'' r'' s'' t'' u'') (H : Hexagon∙ p q r s t u)
       → ⬡∙-slide (⬡worm-∙ W W') H ≡ ⬡∙-slide W' (⬡∙-slide W H)
     ⬡∙-slide-∙ W W' H = ap (flip ⬭-slide H) (⬡∙worm-∙ W W') ∙ ⬭-slide-∙ (⬡∙worm W) (⬡∙worm W') H
-
-  opaque
-
-    ⬡∙≡ : Bigon p p' → Bigon q q' → Bigon r r' → Bigon s s' → Bigon t t' → Bigon u u'
-      → Hexagon∙ p q r s t u → Hexagon∙ p' q' r' s' t' u'
-    ⬡∙≡ B₀ B₁ B₂ B₃ B₄ B₅ = ⬡∙-slide (⬡worm (flipSquare B₀) (flipSquare B₁) (flipSquare B₂) (flipSquare B₃) (flipSquare B₄) (flipSquare B₅))
