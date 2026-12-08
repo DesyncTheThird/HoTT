@@ -108,6 +108,34 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
   S □∙₂□ T = S ∙v T
   -- _□∙₂□_ {q' = q'} {s' = s'} S T = □-slide (□worm (⬭refl₀₀₁₁ p) (∙-fill₀₀₂₁ q q') (flipSquare T) (∙-fill₀₀₂₁ s s')) S
 
+
+module _ {a b c d e : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : e ≡ d} {t : a ≡ e} where
+
+  --       b₁ ──v──→ f₅
+  --      ^  \       /
+  --     /    q₁ □  w
+  --    p₀     \   /
+  --   /        v v
+  -- a₀          c₂
+  -- │     ⬠     ↑
+  -- t₄          r₂
+  -- ↓           │
+  -- e₄ ──s₃───→ d₃
+  --
+  _⬠∙₁△₀₁₂₂_ : {f : A} {v : b ≡ f} {w : f ≡ c}
+    → Pentagon∙ p q r s t → Triangle₀₁₂₂ v w q → Hexagon₀₂₃₅ p v w r s t
+  _⬠∙₁△₀₁₂₂_ {v = v} {w = w} P T =
+    let S : Hexagon₀₂₃₅ p v w refl r (t ∙ s)
+        S = ⬠∙→⬠₀₁₂₃ P □∙₁□ T
+        T : Square refl r (sym r) refl
+        T j k = r (~ j ∨ k)
+        R : Square r s (sym s) (sym r)
+        R = sym-fill₀₁₀₂ r (sym s)
+    in □-slide
+         (□worm (λ j k → (p ∙ v) j) (λ i k → w i)
+                (flipSquare (R □∙₁□ T)) (λ i k → ∙-fill₀₀₂₁ t s i (~ k)))
+         S
+
 private
   Square→doubleCompPath : {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {x : a ≡ d}
     → Square (sym p) r q x → p ∙∙ q ∙∙ r ≡ x

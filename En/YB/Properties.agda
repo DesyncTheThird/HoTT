@@ -86,8 +86,20 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
 
     σ⊳-cons-□ : (a b z : A) (ys : SList A) (w : C)
       → Square (σ z a (b ▸ ys ⊳ w) ∙ ap (a ▸_) (σ z b (ys ⊳ w))) (σ z a (ys ⊳ (b ▸ w)))
-               (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ⊳ b (z :: ys) w))
-    σ⊳-cons-□ = sorry -- TODO: cons face of the yb⊳ wormhole (σ⊳-cons-□)
+               (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w)))
+    σ⊳-cons-□ a b z ys w =
+      let S : Square (σ z a (b ▸ ys ⊳ w)) (σ z a (ys ⊳ b ▸ w)) (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (λ v → a ▸ z ▸ v) (σ⊳ b ys w))
+          S = homotopyNaturalSq' (σ z a) (σ⊳ b ys w)
+          T : Triangle₀₁₂₂ (σ z b (ys ⊳ w)) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w)) (ap (z ▸_) (σ⊳ b ys w))
+          T = σ²-fill b z (σ⊳ b ys w)
+          R : Triangle₀₁₂₂ (ap (a ▸_) (σ z b (ys ⊳ w))) (ap (a ▸_) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w))) (ap (λ v → a ▸ z ▸ v) (σ⊳ b ys w))
+          R i = ap (a ▸_) (T i)
+          V : Hexagon₀₂₃₅ (σ z a (b ▸ ys ⊳ w)) (ap (a ▸_) (σ z b (ys ⊳ w))) (ap (a ▸_) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w))) refl (σ z a (ys ⊳ b ▸ w)) (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w))
+          V = S □∙₁□ R
+          W : Square (σ z a (b ▸ ys ⊳ w) ∙ ap (a ▸_) (σ z b (ys ⊳ w))) (σ z a (ys ⊳ (b ▸ w)))
+               (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w)))
+          W = □≡ refl refl (sym (rUnit (σ z a (ys ⊳ b ▸ w)))) refl V
+      in W
 
   module _ (x y z : A) (ys : SList A) (w : C) where
 
