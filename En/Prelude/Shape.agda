@@ -255,6 +255,13 @@ Pentagon∙∙ p q r s t = p ∙ q ≡ (t ∙∙ s ∙∙ r)  -- (2,3) cell
 Pentagon∙ : ⬠Shape A
 Pentagon∙ p q r s t = p ∙ q ≡ t ∙ s ∙ r  -- (2,3) cell
 
+-- b₁ ───────q₁───────→ c₂
+-- ↑                    ↑
+-- p₀       ₀₁₂₃        r₂
+-- │                    │
+-- a₀ ──t₄──(e₄)──s₃──→ d₃
+⬠₀₁₂₃ : ⬠Shape A
+⬠₀₁₂₃ p q r s t = Square p r (t ∙ s) q
 
 --      b₁ ──q₁──→ c₂
 --     ^             \
