@@ -128,7 +128,7 @@ module YBActProperties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A 
       yb⊳-step-worm-□₅ : Square (σ z x (y ▸ ys ⊳ w) ∙ ap (x ▸_) (σ z y (ys ⊳ w)))
                                 (σ z y (x ▸ ys ⊳ w) ∙ ap (y ▸_) (σ z x (ys ⊳ w)))
                                 (ap (z ▸_) (σ x y (ys ⊳ w))) (σ x y (z ▸ ys ⊳ w))
-      yb⊳-step-worm-□₅ = sorry -- TODO: yb face of the yb⊳ wormhole (yb⊳-step-worm-□₅)
+      yb⊳-step-worm-□₅ = ⬡∙→⬡₀₂₃₅ (⬡→⬡∙ (yb z x y (ys ⊳ w)))
 
       yb⊳-step-worm : ⬡Wormhole
         (ap (λ v → z ▸ x ▸ v) (σ⊳ y ys w))
