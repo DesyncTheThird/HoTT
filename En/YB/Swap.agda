@@ -64,8 +64,6 @@ module Swap {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
   σ²-fill a b {v} q = □→□₀₁₃₃ (□≡ refl (sym (σ² a b v)) refl refl (sym-fill₀₁₀₂ (σ b a v) (ap (b ▸_) q)))
 
   opaque
-    unfolding σ⊳
-
     σ⊳-cons-□ : (a b z : A) (ys : SList A) (w : C)
       → Square (σ z a (b ▸ ys ⊳ w) ∙ ap (a ▸_) (σ z b (ys ⊳ w))) (σ z a (ys ⊳ (b ▸ w)))
                (ap (λ v → z ▸ a ▸ v) (σ⊳ b ys w)) (ap (a ▸_) (σ b z (ys ⊳ w) ∙ ap (z ▸_) (σ⊳ b ys w)))
