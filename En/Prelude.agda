@@ -7,6 +7,10 @@ open import En.Prelude.Pasting public
 open import En.Prelude.Dec public
 open import En.Prelude.Eta public
 
+isGroupoid→isPropSquare : ∀ {ℓ} {C : Type ℓ} → isGroupoid C
+  → {a b c d : C} {p : a ≡ b} {q : c ≡ d} {r : a ≡ c} {s : b ≡ d} → isProp (Square p q r s)
+isGroupoid→isPropSquare isGroupoidC = isOfHLevelPathP' 1 (isGroupoidC _ _) _ _
+
 isSet→Square :
   ∀ {ℓ}
   {A : Type ℓ}
