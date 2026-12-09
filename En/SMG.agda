@@ -73,12 +73,12 @@ record SMG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
     ρ : (X : El) → X ⊗ 𝕀 ≡ X
     β : (X Y : El) → X ⊗ Y ≡ Y ⊗ X
   field
-    ▽ : (X Y : El) → Square (ap (X ⊗_) (Λ Y)) (ap (_⊗ Y) (ρ X)) (sym (α X 𝕀 Y)) refl
+    ▽ : (X Y : El) → Triangle₀₂₂₁ (sym (α X 𝕀 Y)) (ap (_⊗ Y) (ρ X)) (ap (X ⊗_) (Λ Y))
 
     ⬠₌ : (W X Y Z : El)
         → ((W ⊗ X) ⊗ Y) ⊗ Z ≡ W ⊗ (X ⊗ (Y ⊗ Z))
     ⬠₁ : (W X Y Z : El)
-        → Square (sym (α (W ⊗ X) Y Z)) (α W X (Y ⊗ Z)) refl (⬠₌ W X Y Z)
+        → Triangle₀₁₂₀ (sym (α (W ⊗ X) Y Z)) (⬠₌ W X Y Z) (α W X (Y ⊗ Z))
     ⬠₂ : (W X Y Z : El)
         → Square (ap (_⊗ Z) (α W X Y)) (sym (ap (W ⊗_) (α X Y Z))) (⬠₌ W X Y Z) (α W (X ⊗ Y) Z)
 
@@ -226,7 +226,7 @@ record SMG*Nat*Sq {ℓ ℓ'}
     module g* = SMG*Fun*Sq g*
   field
     nat : (X : A) → f X ≡ g X
-    nat-𝕀 : Square (f* .-𝕀) (g* .-𝕀) (nat A.𝕀) refl
+    nat-𝕀 : Triangle₀₂₂₁ (nat A.𝕀) (g* .-𝕀) (f* .-𝕀)
     nat-⊗ : (X Y : A) → Square (f* .-⊗ X Y) (g* .-⊗ X Y) (nat (X A.⊗ Y)) (ap₂ B._⊗_ (nat X) (nat Y))
 
 module _ {ℓ ℓ'}
