@@ -26,3 +26,26 @@ module Properties {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) wh
   σσ x y w = ap (σ x y w ∙_) (σ² y x w) ∙ rCancel (σ x y w)
 
 open Properties public
+
+module _ {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
+
+  idYBActHom : YBActHom Act Act (idfun C)
+  idYBActHom .-▸ x w = refl
+  idYBActHom .-σ x y w = ⬡∙→⬡₀₂₃₅ (⬡∙∙→⬡∙ (⬡refl₀₀₀₁₁₁ (YBAct.σ Act x y w)))
+
+module _ {ℓ ℓ' ℓ''} {A : Type ℓ} {C : Type ℓ'} {D : Type ℓ''}
+  {ActC : YBAct A C} {ActD : YBAct A D} {f : C → D} where
+
+  private
+    module C = YBAct ActC
+    module D = YBAct ActD
+
+  YBActHom≡ : {h h' : YBActHom ActC ActD f} → (∀ x w → h .-▸ x w ≡ h' .-▸ x w) → h ≡ h'
+  YBActHom≡ {h} {h'} e i .-▸ x w = e x w i
+  YBActHom≡ {h} {h'} e i .-σ =
+    isProp→PathP
+      {B = λ i → (x y : A) (w : C)
+        → Square (e x (y C.▸ w) i ∙ ap (x D.▸_) (e y w i)) (e y (x C.▸ w) i ∙ ap (y D.▸_) (e x w i))
+            (ap f (C.σ x y w)) (D.σ x y (f w))}
+      (λ i → isPropΠ3 λ _ _ _ → isGroupoid→isPropSquare D.isGpd)
+      (h .-σ) (h' .-σ) i
