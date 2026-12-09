@@ -40,22 +40,27 @@ record YBAct {ℓ ℓ'} (A : Type ℓ) (C : Type ℓ') : Type (ℓ-max ℓ ℓ')
           (ap (z ▸_) (σ x y w)) (σ x z (y ▸ w)) (ap (x ▸_) (σ y z w))
     isGpd : isGroupoid C
 
-SListYBAct : ∀ {ℓ} {A : Type ℓ} → YBAct A (SList A)
-SListYBAct .YBAct._▸_ = _::_
-SListYBAct .YBAct.σ = swap
-SListYBAct .YBAct.σ² = swap²
-SListYBAct .YBAct.yb = SList-hexagon
-SListYBAct .YBAct.isGpd = is-groupoid
+module _ {ℓ} {A : Type ℓ} where
 
-module YBActBase {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
+  open YBAct
+
+  SListYBAct : YBAct A (SList A)
+  SListYBAct ._▸_ = _::_
+  SListYBAct .σ = swap
+  SListYBAct .σ² = swap²
+  SListYBAct .yb = SList-hexagon
+  SListYBAct .isGpd = is-groupoid
+
+module YBAct⊳ {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
 
   open YBAct Act
+
+  private
+    module H (x y z : A) (w : C) = Hexagon (yb x y z w)
 
   infixr 5 _⊳_
 
   _⊳_ : SList A → C → C
-  xs ⊳ w =
-    SListRec.rec w _▸_ σ σ² (λ x y z a → yb x y z a .Hexagon.⬡₌)
-      (λ x y z a → yb x y z a .Hexagon.⬡₁) (λ x y z a → yb x y z a .Hexagon.⬡₂) isGpd xs
+  xs ⊳ w = SListRec.rec w _▸_ σ σ² H.⬡₌ H.⬡₁ H.⬡₂ isGpd xs
 
-open YBActBase public
+open YBAct⊳ public

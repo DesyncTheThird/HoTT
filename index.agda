@@ -12,6 +12,9 @@ open import En.FSMG
 -- spicy lists
 open import En.SList
 
+-- yang–baxter machinery
+open import En.YB
+
 -- group actions
 open import En.GroupAction
 
