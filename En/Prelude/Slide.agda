@@ -11,6 +11,26 @@ private
 -- ───'        └─────  │  └────┘  └─────  │  └──  ───'
 --
 
+-- b₁' ─────────q'──────────→ c₂'
+-- ↑  ^                      ^↑
+-- │   \                    / │
+-- │    e₁       □         /  │
+-- │     \                e₂  │
+-- │      \              /    │
+-- │       \            /     │
+-- │        b₁ ──q──→ c₂      │
+-- │        ↑         ↑       │
+-- p'  □    p         r   □   r'
+-- │        │         │       │
+-- │        a₀ ──s──→ d₃      │
+-- │       /            \     │
+-- │      /              \    │
+-- │     /       □        e₃  │
+-- │    e₀                 \  │
+-- │   /                    \ │
+-- │  v                      v│
+-- a₀' ─────────s'──────────→ d₃'
+--
 record □Wormhole {ℓ} {A : Type ℓ} {a b c d a' b' c' d' : A}
     (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) (s : a ≡ d)
     (p' : a' ≡ b') (q' : b' ≡ c') (r' : d' ≡ c') (s' : a' ≡ d') : Type ℓ where
@@ -98,6 +118,26 @@ module _ where
   □-slide-faces W i j k (j = i0) = W .S₃ i k
   □-slide-faces W i j k (j = i1) = W .S₁ i k
 
+  -- b₁' ─────────q'──────────→ c₂'
+  -- ↑  ^                      ^↑
+  -- │   \                    / │
+  -- │    e₁       □         /  │
+  -- │     \                e₂  │
+  -- │      \              /    │
+  -- │       \            /     │
+  -- │        b₁ ──q──→ c₂      │
+  -- │        ↑         ↑       │
+  -- p'  □    p    □    r   □   r'
+  -- │        │         │       │
+  -- │        a₀ ──s──→ d₃      │
+  -- │       /            \     │
+  -- │      /              \    │
+  -- │     /       □        e₃  │
+  -- │    e₀                 \  │
+  -- │   /                    \ │
+  -- │  v                      v│
+  -- a₀' ─────────s'──────────→ d₃'
+  --
   □-slide : □Wormhole p q r s p' q' r' s' → Square p r s q → Square p' r' s' q'
   □-slide W S i j = hcomp (□-slide-faces W i j) (S i j)
 
@@ -128,6 +168,14 @@ module _ where
     □-slide-∙ W W' S = sorry -- TODO: slide along stacked side squares (□-slide-∙)
 
 
+--     ─────────────p'──────────────→
+--                     □
+--                  ──p──→
+-- a₀' ──e₀⁻¹──→ a₀        b₁ ──e₁──→ b₁'
+--                  ──q──→
+--                     □
+--     ─────────────q'──────────────→
+--
 record ⬭Wormhole {ℓ} {A : Type ℓ} {a b a' b' : A} (p q : a ≡ b) (p' q' : a' ≡ b') : Type ℓ where
   constructor ⬭worm
   field
@@ -178,6 +226,14 @@ module _ where
   ⬭₀₁₁₀worm W .S₂ = W .S₁
   ⬭₀₁₁₀worm W .S₃ = ⬭refl₀₁₁₀ (W .e₀)
 
+  --     ──────────────p'──────────────→
+  --                     □
+  --                  ──p───→
+  -- a₀' ──e₀⁻¹──→ a₀    ⬭    b₁ ──e₁──→ b₁'
+  --                  ──q───→
+  --                     □
+  --     ──────────────q'──────────────→
+  --
   ⬭-slide : ⬭Wormhole p q p' q' → Bigon p q → Bigon p' q'
   ⬭-slide W = □-slide (⬭₀₁₁₀worm W)
 
@@ -274,6 +330,36 @@ module _ where
     □∙-slide-∙ W W' S = ap (flip ⬭-slide S) (□∙worm-∙ W W') ∙ ⬭-slide-∙ (□∙worm W) (□∙worm W') S
 
 
+-- b₁' ────────────q'─────────────→ c₂'
+-- ↑  ^                            ^│
+-- │   \                          / │
+-- │    \                        /  │
+-- │     \                      /   │
+-- │      e₁        □          e₂   │
+-- │       \                  /     │
+-- p'       \                /      r'
+-- │         \              /       │
+-- │     □    \            /  □     │
+-- │           b₁ ──q──→ c₂         │
+-- │           ↑         │          │
+-- │           p         r          │
+-- │           │         ↓          ↓
+-- a₀' ─e₀⁻¹─→ a₀        d₃ ──e₃──→ d₃'
+-- │           │         ↑          ↑
+-- │           u         s          │
+-- │           ↓         │          │
+-- │     □     f₅ ──t──→ e₄   □     │
+-- │          /            \        │
+-- │         /              \       │
+-- u'       /                \      s'
+-- │       /                  \     │
+-- │      e₅        □          e₄   │
+-- │     /                      \   │
+-- │    /                        \  │
+-- │   /                          \ │
+-- ↓  v                            v│
+-- f₅' ────────────t'─────────────→ e₄'
+--
 record ⬡Wormhole {ℓ} {A : Type ℓ} {a b c d e f a' b' c' d' e' f' : A}
     (p : a ≡ b) (q : b ≡ c) (r : c ≡ d) (s : e ≡ d) (t : f ≡ e) (u : a ≡ f)
     (p' : a' ≡ b') (q' : b' ≡ c') (r' : c' ≡ d') (s' : e' ≡ d') (t' : f' ≡ e') (u' : a' ≡ f') : Type ℓ where
@@ -398,6 +484,36 @@ module _ where
   ⬡₀₁₃₄worm W .S₂ = W .S₃
   ⬡₀₁₃₄worm W .S₃ = W .S₅ ∙v W .S₄
 
+  -- b₁' ────────────q'─────────────→ c₂'
+  -- ↑  ^                            ^│
+  -- │   \                          / │
+  -- │    \                        /  │
+  -- │     \                      /   │
+  -- │      e₁        □          e₂   │
+  -- │       \                  /     │
+  -- p'       \                /      r'
+  -- │         \              /       │
+  -- │     □    \            /  □     │
+  -- │           b₁ ──q──→ c₂         │
+  -- │           ↑         │          │
+  -- │           p         r          │
+  -- │           │         ↓          ↓
+  -- a₀' ─e₀⁻¹─→ a₀   ⬡    d₃ ──e₃──→ d₃'
+  -- │           │         ↑          ↑
+  -- │           u         s          │
+  -- │           ↓         │          │
+  -- │     □     f₅ ──t──→ e₄   □     │
+  -- │          /            \        │
+  -- │         /              \       │
+  -- u'       /                \      s'
+  -- │       /                  \     │
+  -- │      e₅        □          e₄   │
+  -- │     /                      \   │
+  -- │    /                        \  │
+  -- │   /                          \ │
+  -- ↓  v                            v│
+  -- f₅' ────────────t'─────────────→ e₄'
+  --
   ⬡∙-slide : ⬡Wormhole p q r s t u p' q' r' s' t' u' → Hexagon∙ p q r s t u → Hexagon∙ p' q' r' s' t' u'
   ⬡∙-slide W = ⬭-slide (⬡∙worm W)
 
