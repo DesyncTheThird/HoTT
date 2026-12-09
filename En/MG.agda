@@ -13,12 +13,12 @@ record MG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
     Λ : (X : El) → 𝕀 ⊗ X ≡ X
     ρ : (X : El) → X ⊗ 𝕀 ≡ X
   field
-    ▽ : (X Y : El) → Square (ap (X ⊗_) (Λ Y)) (ap (_⊗ Y) (ρ X)) (sym (α X 𝕀 Y)) refl
+    ▽ : (X Y : El) → Triangle₀₂₂₁ (sym (α X 𝕀 Y)) (ap (_⊗ Y) (ρ X)) (ap (X ⊗_) (Λ Y))
 
     ⬠₌ : (W X Y Z : El)
         → ((W ⊗ X) ⊗ Y) ⊗ Z ≡ W ⊗ (X ⊗ (Y ⊗ Z))
     ⬠₁ : (W X Y Z : El)
-        → Square (sym (α (W ⊗ X) Y Z)) (α W X (Y ⊗ Z)) refl (⬠₌ W X Y Z)
+        → Triangle₀₁₂₀ (sym (α (W ⊗ X) Y Z)) (⬠₌ W X Y Z) (α W X (Y ⊗ Z))
     ⬠₂ : (W X Y Z : El)
         → Square (ap (_⊗ Z) (α W X Y)) (sym (ap (W ⊗_) (α X Y Z))) (⬠₌ W X Y Z) (α W (X ⊗ Y) Z)
 
