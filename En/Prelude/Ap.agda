@@ -1,6 +1,7 @@
 module En.Prelude.Ap where
 
 open import En.Prelude.Base public
+open import Cubical.Functions.Embedding using ( isEquiv→isEmbedding )
 
 
 module _ where
@@ -10,6 +11,9 @@ module _ where
       B : Type ℓ'
       C : Type ℓ''
       D : Type ℓ'''
+
+  isEquiv→ap-inj : {f : A → B} → isEquiv f → {x y : A} (p q : x ≡ y) → ap f p ≡ ap f q → p ≡ q
+  isEquiv→ap-inj e {x} {y} p q = invIsEq (isEquiv→isEmbedding (isEquiv→isEmbedding e x y) p q)
 
   ap₂ :
     (f : A → B → C) {x x' : A} {y y' : B}

@@ -194,3 +194,15 @@ module SListRec2Paths {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} (f g : SList A �
     where
     rec : (xs : SList A) → p xs ≡ q xs
     rec = SListElim2Paths.elim (λ _ → B) f g p q nil* _::*_ (λ _ → is-groupoid*)
+
+module SListRecSquares {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} {a b c d : SList A → B}
+    (p : (xs : SList A) → a xs ≡ b xs) (r : (xs : SList A) → d xs ≡ c xs)
+    (s : (xs : SList A) → a xs ≡ d xs) (q : (xs : SList A) → b xs ≡ c xs)
+    (nil* : Square (p nil) (r nil) (s nil) (q nil))
+    (_::*_ : (x : A) {xs : SList A} → Square (p xs) (r xs) (s xs) (q xs)
+      → Square (p (x :: xs)) (r (x :: xs)) (s (x :: xs)) (q (x :: xs)))
+    (is-groupoid* : isGroupoid B)
+    where
+    rec : (xs : SList A) → Square (p xs) (r xs) (s xs) (q xs)
+    rec = SListElimProp.elim (λ xs → Square (p xs) (r xs) (s xs) (q xs)) nil* _::*_
+      (λ xs → isOfHLevelPathP' 1 (is-groupoid* _ _) _ _)

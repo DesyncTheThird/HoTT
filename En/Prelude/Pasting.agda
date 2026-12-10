@@ -217,3 +217,12 @@ module _ {a b c d e f g h : A}
     □-slide (□worm (⬭→⬭₀₀₁₁ (assoc p q v)) (⬭refl₀₀₁₁ x)
                    (⬭→⬭₀₀₁₁ (assoc t s w)) (⬭refl₀₀₁₁ u))
             (⬡∙→⬡₀₂₃₅ (⬡→⬡∙ H) □∙₁□ S)
+
+module _ {a b c d e f : A}
+  {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f} where
+
+  ⬡-ap : ∀ {ℓ'} {B : Type ℓ'} (g : A → B) → Hexagon p q r s t u
+    → Hexagon (ap g p) (ap g q) (ap g r) (ap g s) (ap g t) (ap g u)
+  ⬡-ap g H .⬡₌ = ap g (H .⬡₌)
+  ⬡-ap g H .⬡₁ = □-ap g (H .⬡₁)
+  ⬡-ap g H .⬡₂ = □-ap g (H .⬡₂)

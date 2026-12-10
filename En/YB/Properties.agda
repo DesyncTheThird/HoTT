@@ -45,7 +45,7 @@ module _ {ℓ ℓ' ℓ''} {A : Type ℓ} {C : Type ℓ'} {D : Type ℓ''}
   YBActHom≡ {h} {h'} e i .-σ =
     isProp→PathP
       {B = λ i → (x y : A) (w : C)
-        → Square (e x (y C.▸ w) i ∙ ap (x D.▸_) (e y w i)) (e y (x C.▸ w) i ∙ ap (y D.▸_) (e x w i))
-            (ap f (C.σ x y w)) (D.σ x y (f w))}
+        → Hexagon₀₂₃₅ (e x (y C.▸ w) i) (ap (x D.▸_) (e y w i)) (D.σ x y (f w))
+                      (ap (y D.▸_) (e x w i)) (e y (x C.▸ w) i) (ap f (C.σ x y w))}
       (λ i → isPropΠ3 λ _ _ _ → isGroupoid→isPropSquare D.isGpd)
       (h .-σ) (h' .-σ) i
