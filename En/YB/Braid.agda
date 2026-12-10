@@ -17,10 +17,57 @@ module Braid {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
     SListRecPaths.rec (λ xs → (xs ++ ys) ⊳ w) (λ xs → xs ⊳ ys ⊳ w)
       refl (λ x → ap (x ▸_)) (λ x y → homotopyNaturalSq (σ x y)) isGpd xs
 
-  σ⊳-++ : (x : A) (xs ys : SList A) (w : C)
-    → Pentagon∙ (σ⊳ x (xs ++ ys) w) (⊳-++ xs ys (x ▸ w)) (ap (xs ⊳_) (σ⊳ x ys w))
-                (σ⊳ x xs (ys ⊳ w)) (ap (x ▸_) (⊳-++ xs ys w))
-  σ⊳-++ = sorry -- TODO: moving past a concatenation (σ⊳-++)
+  opaque
+    unfolding σ⊳
+
+    σ⊳-cons-fill : (x z : A) (zs : SList A) (v : C)
+      → Triangle₀₁₂₂ (sym (σ x z (zs ⊳ v))) (σ⊳ x (z :: zs) v) (ap (z ▸_) (σ⊳ x zs v))
+    σ⊳-cons-fill x z zs v = ∙-fill₀₁₂₂ (σ x z (zs ⊳ v)) (ap (z ▸_) (σ⊳ x zs v))
+
+  opaque
+    --                        b₁' ───────────────────z ▸ ⊳-++ x1s ys (x ▸ w)────────────────────→ c₂'
+    --                        ↑  \                                                              /↑
+    --                        │   \                                                            / │
+    --                        │    \                            □                             /  │
+    --                        │     \                                                        /   │
+    --                        │      \                                                      /    │
+    --                        │       \                                                    /     │
+    --                        │        b₁ ───────────z ▸ ⊳-++ xs ys (x ▸ w)────────────→ c₂      │
+    --                        │        ↑                                                 ↑       │
+    -- σ⊳ x (z :: xs ++ ys) w │   □    │ z ▸ σ⊳ x (xs ++ ys) w  □     z ▸ xs ⊳ σ⊳ x ys w │   □   │ z ▸ xs ⊳ σ⊳ x ys w
+    --                        │        │                                                 │       │
+    --                        │        a₀ ──z ▸ (x ▸ ⊳-++ xs ys w ∙ σ⊳ x xs (ys ⊳ w))──→ d₃      │
+    --                        │       /                                                    \     │
+    --                        │      /                                                      \    │
+    --                        │     /                           □                            \   │
+    --                        │    /                                                          \  │
+    --                        │   σ x z ((xs ++ ys) ⊳ w)⁻¹                                     \ │
+    --                        │  v                                                              \│
+    --                        a₀' ───────x ▸ z ▸ ⊳-++ xs ys w ∙ σ⊳ x (z :: xs) (ys ⊳ w)────────→ d₃'
+    --
+    σ⊳-++ : (x : A) (xs ys : SList A) (w : C)
+      → ⬠₀₁₂₃ (σ⊳ x (xs ++ ys) w) (⊳-++ xs ys (x ▸ w)) (ap (xs ⊳_) (σ⊳ x ys w))
+              (σ⊳ x xs (ys ⊳ w)) (ap (x ▸_) (⊳-++ xs ys w))
+    σ⊳-++ x xs ys w =
+      SListRecSquares.rec (λ xs → σ⊳ x (xs ++ ys) w) (λ xs → ap (xs ⊳_) (σ⊳ x ys w))
+        (λ xs → ap (x ▸_) (⊳-++ xs ys w) ∙ σ⊳ x xs (ys ⊳ w)) (λ xs → ⊳-++ xs ys (x ▸ w))
+        (⬭refl₀₁₁₀ (σ⊳ x ys w) □∙₃⬭ (rUnit refl ∙ ap (refl ∙_) (sym (σ⊳-nil x (ys ⊳ w)))))
+        (λ z {xs} S →
+          --                          b₁ ──x ▸ z ▸ ⊳-++ xs ys w───→ c₂ ───σ⊳ x (z :: xs) (ys ⊳ w)───→ f₅
+          --                          ↑                             ↑                                 ║
+          -- σ x z ((xs ++ ys) ⊳ w)⁻¹ │              □              │ σ x z (xs ⊳ ys ⊳ w)⁻¹     □     ║
+          --                          │                             │                                 ║
+          --                          a₀ ──z ▸ x ▸ ⊳-++ xs ys w───→ d₃ ────z ▸ σ⊳ x xs (ys ⊳ w)─────→ e₄
+          --
+          let S₃ = (□-symⱼ (homotopyNaturalSq' (σ x z) (⊳-++ xs ys w))
+                     □∙₂□ σ⊳-cons-fill x z xs (ys ⊳ w))
+                   □∙₃⬭ sym (ap-∙ (z ▸_) _ _)
+          in □-slide (□worm (σ⊳-cons-fill x z (xs ++ ys) w)
+                            (⬭refl₀₀₁₁ (ap (z ▸_) (⊳-++ xs ys (x ▸ w))))
+                            (⬭refl₀₀₁₁ (ap (λ v → z ▸ xs ⊳ v) (σ⊳ x ys w)))
+                            S₃)
+                     (□-ap (z ▸_) S))
+        isGpd xs
 
   β⊳∷ : (x : A) (ys : SList A) {a b : C} → a ≡ ys ⊳ b → x ▸ a ≡ ys ⊳ (x ▸ b)
   β⊳∷ x ys {b = b} p = ap (x ▸_) p ∙ σ⊳ x ys b
@@ -167,7 +214,7 @@ module Braid {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
                 S₁ = homotopyNaturalSq (σ⊳ x ys) (β⊳ xs zs w)
                 P : ⬠₀₁₂₃ (σ⊳ x (ys ++ zs) (xs ⊳ w)) (⊳-++ ys zs (x ▸ xs ⊳ w)) (ap (ys ⊳_) (σ⊳ x zs (xs ⊳ w)))
                           (σ⊳ x ys (zs ⊳ xs ⊳ w)) (ap (x ▸_) (⊳-++ ys zs (xs ⊳ w)))
-                P = ⬠∙→⬠₀₁₂₃ (σ⊳-++ x ys zs (xs ⊳ w))
+                P = σ⊳-++ x ys zs (xs ⊳ w)
                 B₀ : Bigon (ap (x ▸_) (β⊳ xs (ys ++ zs) w) ∙ σ⊳ x (ys ++ zs) (xs ⊳ w)) (β⊳ (x :: xs) (ys ++ zs) w)
                 B₀ = sym (β⊳-cons x xs (ys ++ zs) w)
                 B₂ : Bigon (ap (ys ⊳_) (ap (x ▸_) (β⊳ xs zs w)) ∙ ap (ys ⊳_) (σ⊳ x zs (xs ⊳ w))) (ap (ys ⊳_) (β⊳ (x :: xs) zs w))
