@@ -112,6 +112,10 @@ module _ where
 □-refl : {a b c : A} (p : a ≡ b) (q : b ≡ c) → Square p q p q
 □-refl p q = □∙→□ refl
 
+□-ap : ∀ {ℓ'} {B : Type ℓ'} {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d}
+  (f : A → B) → Square p r s q → Square (ap f p) (ap f r) (ap f s) (ap f q)
+□-ap f S i j = f (S i j)
+
 forceSquare : {a b c : A} {p : a ≡ b} {q : c ≡ a}
   → Square p q (q ⁻¹) (p ⁻¹) → Square refl q ((q ∙ p) ⁻¹) (p ⁻¹)
 forceSquare {p = p} {q} _ = □-symᵢ (compPath→Square (sym (rUnit (q ∙ p))))

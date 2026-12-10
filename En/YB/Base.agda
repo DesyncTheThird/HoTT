@@ -48,11 +48,8 @@ record YBActHom {ℓ ℓ' ℓ''} {A : Type ℓ} {C : Type ℓ'} {D : Type ℓ''}
   field
     -▸ : (x : A) (w : C) → f (x C.▸ w) ≡ x D.▸ f w
     -σ : (x y : A) (w : C)
-      → Square
-          (-▸ x (y C.▸ w) ∙ ap (x D.▸_) (-▸ y w))
-          (-▸ y (x C.▸ w) ∙ ap (y D.▸_) (-▸ x w))
-          (ap f (C.σ x y w))
-          (D.σ x y (f w))
+      → Hexagon₀₂₃₅ (-▸ x (y C.▸ w)) (ap (x D.▸_) (-▸ y w)) (D.σ x y (f w))
+                    (ap (y D.▸_) (-▸ x w)) (-▸ y (x C.▸ w)) (ap f (C.σ x y w))
 
 open YBActHom public
 
