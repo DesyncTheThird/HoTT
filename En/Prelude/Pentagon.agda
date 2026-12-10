@@ -60,3 +60,17 @@ module _ {a b c d e : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : e ≡ d}
   --
   ⬠₀₃₂₁→⬠∙ : ⬠₀₃₂₁ p q r s t → Pentagon∙ p q r s t
   ⬠₀₃₂₁→⬠∙ S = ⬠₀₁₂₃→⬠∙ (flipSquare S)
+
+  --       b₁
+  --      ^  \
+  --     /    q₁          b₁ ────q₁────→ c₂
+  --    p₀     \          ↑              ↑
+  --   /        v         p₀    ₀₁₂₄     s₃ ∙ r₂
+  -- a₀          c₂   ↦   │              │
+  -- │     ∙     ↑        a₀ ────t₄────→ e₄
+  -- t₄          r₂
+  -- ↓           │
+  -- e₄ ──s₃───→ d₃
+  --
+  ⬠∙→⬠₀₁₂₄ : Pentagon∙ p q r s t → ⬠₀₁₂₄ p q r s t
+  ⬠∙→⬠₀₁₂₄ = □∙→□

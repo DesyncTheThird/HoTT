@@ -106,6 +106,24 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
   _□∙₂□_ : {c' d' : A} {q' : c ≡ c'} {r' : d' ≡ c'} {s' : d ≡ d'}
     → Square p r s q → Square r r' s' q' → Hexagon₀₁₃₄ p q q' r' s' s
   S □∙₂□ T = S ∙v T
+
+  -- b₁ ──q₁───→ c₂ ──q₁'──→ f₅ ──q₁''───→ h₇
+  -- ↑           ↑           ↑             ↑
+  -- p₀    □     r₂    □     r₂'     □     r₂''
+  -- │           │           │             │
+  -- a₀ ──s₃───→ d₃ ──s₃'──→ e₄ ──s₃''───→ g₆
+  --
+  _□∙∙₂□_∙∙₂□_ : {c' d' c'' d'' : A} {q' : c ≡ c'} {r' : d' ≡ c'} {s' : d ≡ d'}
+      {q'' : c' ≡ c''} {r'' : d'' ≡ c''} {s'' : d' ≡ d''}
+    → Square p r s q → Square r r' s' q' → Square r' r'' s'' q''
+    → Square p r'' (s ∙∙ s' ∙∙ s'') (q ∙∙ q' ∙∙ q'')
+  _□∙∙₂□_∙∙₂□_ {q' = q'} {s' = s'} {q'' = q''} {s'' = s''} S T U i j =
+    hcomp (λ k →
+            λ { (i = i0) → S (~ k) j
+              ; (i = i1) → U k j
+              ; (j = i0) → doubleCompPath-filler s s' s'' k i
+              ; (j = i1) → doubleCompPath-filler q q' q'' k i })
+            (T i j)
   -- _□∙₂□_ {q' = q'} {s' = s'} S T = □-slide (□worm (⬭refl₀₀₁₁ p) (∙-fill₀₀₂₁ q q') (flipSquare T) (∙-fill₀₀₂₁ s s')) S
 
 
@@ -145,6 +163,73 @@ private
               ; (j = i1) → r k
               ; (i = i1) → S j k })
             (q j)
+
+--       b₁
+--      ^  \
+--     /    q₁
+--    p₀     \
+--   /  ⬠₁    v
+-- a₀ ──⬠₌───→ c₂
+-- │           ↑
+-- t₄   ⬠₂     r₂
+-- ↓           │
+-- e₄ ──s₃───→ d₃
+-- (2,3) cell
+--
+record Pentagon {A : Type ℓ} {a b c d e : A}
+    (p : a ≡ b) (q : b ≡ c) (r : d ≡ c) (s : e ≡ d) (t : a ≡ e)
+    : Type ℓ where
+  constructor pentagon
+  field ⬠₌ : a ≡ c
+  field ⬠₁ : Triangle₀₁₂₀ (sym p) ⬠₌ q
+  field ⬠₂ : Square t (sym r) ⬠₌ s
+
+open Pentagon
+
+module _ {a b c d e : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : e ≡ d} {t : a ≡ e} where
+  opaque
+
+    --       b₁
+    --      ^  \
+    --     /    q₁                b₁
+    --    p₀     \               ^  \
+    --   /  ⬠₁    v             /    q₁
+    -- a₀ ──⬠₌───→ c₂   ↦      p₀  ∙  \
+    -- │           ↑          /        v
+    -- t₄   ⬠₂     r₂       a₀ ──⬠₌───→ c₂
+    -- ↓           │
+    -- e₄ ──s₃───→ d₃
+    --
+    ⬠₁∙ : (P : Pentagon p q r s t) → Triangle∙ p q (P .⬠₌)
+    ⬠₁∙ P = ap (p ∙_) (sym (△₀₁₂₀→△∙ (P .⬠₁))) ∙ compPathl-cancel p (P .⬠₌)
+
+    --       b₁                   b₁
+    --      ^  \                 ^  \
+    --     /    q₁              /    q₁
+    --    p₀     \             p₀     \
+    --   /  ⬠₁    v           /        v
+    -- a₀ ──⬠₌───→ c₂   ↦   a₀          c₂
+    -- │           ↑        │     ∙     ↑
+    -- t₄   ⬠₂     r₂       t₄          r₂
+    -- ↓           │        ↓           │
+    -- e₄ ──s₃───→ d₃       e₄ ──s₃───→ d₃
+    --
+    ⬠→⬠∙ : Pentagon p q r s t → Pentagon∙ p q r s t
+    ⬠→⬠∙ P = ⬠₁∙ P ∙ sym (□→□∙₀₃ (P .⬠₂))
+
+    --       b₁
+    --      ^  \
+    --     /    q₁          b₁ ────q₁────→ c₂
+    --    p₀     \          ↑              ↑
+    --   /  ⬠₁    v         p₀    ₀₁₂₄     s₃ ∙ r₂
+    -- a₀ ──⬠₌───→ c₂   ↦   │              │
+    -- │           ↑        a₀ ────t₄────→ e₄
+    -- t₄   ⬠₂     r₂
+    -- ↓           │
+    -- e₄ ──s₃───→ d₃
+    --
+    ⬠→⬠₀₁₂₄ : Pentagon p q r s t → ⬠₀₁₂₄ p q r s t
+    ⬠→⬠₀₁₂₄ = ⬠∙→⬠₀₁₂₄ ∘ ⬠→⬠∙
 
 --      b₁ ──q₁──→ c₂
 --     ^             \
@@ -197,6 +282,37 @@ module _ {a b c d e f : A}
 
     ⬡∙→⬡ : Hexagon∙ p q r s t u → Hexagon p q r s t u
     ⬡∙→⬡ = ⬡∙∙→⬡ ∘ ⬡∙→⬡∙∙
+
+    --      b₁ ──q₁──→ c₂
+    --     ^             \
+    --    p₀     ⬡₁       r₂         d₃ ─────r₂⁻¹──────→ c₂
+    --   /                 v         ↑                   ↑
+    -- a₀ ───────⬡₌───────→ d₃   ↦   u₅ ∙ t₄ ∙ s₃  ₀₃₂₁  q₁
+    --   \                 ^         │                   │
+    --    u₅     ⬡₂       s₃         a₀ ──────p₀───────→ b₁
+    --     v             /
+    --      f₅ ──t₄──→ e₄
+    --
+    ⬡→⬡₀₃₂₁ : Hexagon p q r s t u → Hexagon₀₃₂₁ p q r s t u
+    ⬡→⬡₀₃₂₁ = ⬡∙→⬡₀₃₂₁ ∘ ⬡→⬡∙
+
+    --                                   b₁ ──q₁──→ c₂
+    --                                  ^             \
+    -- c₂ ────r₂────→ d₃               p₀     ⬡₁       r₂
+    -- ↑              ↑               /                 v
+    -- p₀ ∙ q₁  ₀₂₃₅  t₄ ∙ s₃   ↦   a₀ ───────⬡₌───────→ d₃
+    -- │              │               \                 ^
+    -- a₀ ────u₅────→ f₅               u₅     ⬡₂       s₃
+    --                                  v             /
+    --                                   f₅ ──t₄──→ e₄
+    --
+    ⬡₀₂₃₅→⬡ : Hexagon₀₂₃₅ p q r s t u → Hexagon p q r s t u
+    ⬡₀₂₃₅→⬡ H .⬡₌ = p ∙∙ q ∙∙ r
+    ⬡₀₂₃₅→⬡ H .⬡₁ = ∙∙-fill₅₀₃₄ p q (sym r)
+    ⬡₀₂₃₅→⬡ H .⬡₂ =
+      □-slide (□worm (⬭refl₀₀₁₁ u) (□-symⱼ (∙-fill₀₀₂₁ t s)) (□-refl r (sym s))
+                     (□-symⱼ (∙∙-fill₀₀₂₃ p q (sym r))))
+              (flipSquare H)
 
 module _ {a b c d e f g h : A}
   {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f}
