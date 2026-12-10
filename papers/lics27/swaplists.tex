@@ -1,0 +1,33 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Swap Lists}
+\label{sec:swaplists}
+% pages: 2
+% outline:
+% - naive attempt: lists with a swap path, its defect: too many 2-cells, not a groupoid with the right loops
+% - instead: add swap², the yang–baxter hexagon, and truncate to a groupoid
+% - the eliminator, and its set/prop variants
+% - concatenation, associator and unitors by recursion
+% - the braiding: moving a list past a list, and the hexagon and β² by pasting
+% - forward hook: proving the smg laws directly is painful; yang–baxter actions organize them
+
+\begin{definition}[Swap lists]
+  \label{def:slist}
+  \todo{constructors $\nil$, $\cons$, $\term{swap}$, $\term{swap}^2$, the yang--baxter hexagon, groupoid truncation}
+\end{definition}
+% agda: En.SList.Base.SList, En.SList.Base.SList-hexagon
+
+\begin{proposition}
+  \label{prop:slist-elim}
+  \todo{elimination into families of groupoids, sets, and propositions}
+\end{proposition}
+% agda: En.SList.Base.SListElim
+
+\begin{propositionrep}
+  \label{prop:slist-smg}
+  \todo{$(\SList(A), \nil, \doubleplus)$ is an smg}
+\end{propositionrep}
+% agda: En.SList.Properties, En.SList.1Cells, En.SList.2Cells
+\begin{proof}
+  \todo{$\alpha$ from \cref{prop:beta-past-list}; hexagon and $\beta^2$ by pasting}
+\end{proof}

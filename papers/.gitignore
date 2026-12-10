@@ -11,3 +11,4 @@ dist/
 *.vtc
 *.tar.gz
 *.zip
+*.auctex-auto/

@@ -2,16 +2,29 @@
 
 \section{Introduction}
 \label{sec:introduction}
+% pages: 2
+% outline:
+% - mac lane's coherence: all diagrams commute; for smgs, all parallel morphisms with the same underlying permutation are equal
+% - in hott/uf types are groupoids so coherence is a statement about types: the free smg on a groupoid is the type of homotopy-finite bags
+% - naive attempts: the fsmg hit has a constructor per axiom, hence an eliminator with a method per axiom; set-quotient approaches stop at sets
+% - prior work: piceghello's coherence for (s)mgs; symmetric rig groupoids; symmetry book
+% - idea: a small presentation (swap lists) whose 2-cells are a single yang–baxter hexagon, and joyal–street's yang–baxter operators to bridge it to the smg axioms
+% - an example: the three ways to reverse [x, y, z]
+% - we work in hott/uf formalised in cubical agda which requires adjusting our definitions and proofs
+% - applications: formal combinatorics, identities, combinatorial species, generalised species
 
-% TODO: introduction
-We work in HoTT/UF~\cite{univalentfoundationsprogramHomotopyTypeTheory2013},
-and our work is formalised in Cubical Agda~\cite{vezzosiCubicalAgdaDependently2019}.
+\subparagraph*{Contributions.}
+% outline: one item per main result with a reference
+\begin{itemize}
+  \item \todo{a polygon and pasting library for coherence proofs in cubical agda (\cref{sec:pasting})}
+  \item \todo{swap lists, with their smg structure (\cref{sec:swaplists})}
+  \item \todo{yang--baxter actions, and swap lists as the free one (\cref{sec:yangbaxter})}
+  \item \todo{swap lists are the free smg, hence $\FSMG \simeq \SList$ (\cref{thm:slist-free,cor:fsmg-slist})}
+  \item \todo{swap lists are bags, hence $\FSMG \simeq \Bag$ (\cref{thm:fsmg-bag})}
+  \item \todo{applications (\cref{sec:applications})}
+  \item \todo{the formalisation (\cref{sec:formalisation})}
+\end{itemize}
 
-% TODO: remove sample
-\begin{lemmarep}
-  \label{lem:sample}
-  $\unit \simeq \unit$.
-\end{lemmarep}
-\begin{proof}
-  The identity function is an equivalence.
-\end{proof}
+\subparagraph*{Outline.}
+% outline: a sentence per section, and the sketch of the main equivalence?
+\todo{roadmap}

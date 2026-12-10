@@ -1,0 +1,48 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Pasting Polygons}
+\label{sec:pasting}
+% pages: 3
+% outline:
+% - why: coherence proofs are equations between composites of paths; assoc chains are brittle and slow
+% - instead: 2-cells as polygons in cubical agda, proved by pasting and sliding
+% - polygons: squares, bigons, triangles, pentagons, hexagons; clockwise convention; the square p q / r s
+% - views: the same polygon read from different vertices, and conversions between them; canonical views
+% - shapes and fillers: generic fillers from cubical composition
+% - slides and wormholes: moving a face across a cylinder; the uniform slide laws
+% - pasting: gluing polygons along common edges
+% - some worked examples with wormholes
+% - forward hook: this is the toolkit we use for proving coherence
+
+\begin{definition}[Polygons and views]
+  \label{def:polygon}
+  \todo{an $n$-gon as a 2-cell bounded by $n$ paths, with a view per vertex}
+\end{definition}
+% agda: En.Prelude.Square, En.Prelude.Bigon, En.Prelude.Triangle, En.Prelude.Pentagon, En.Prelude.Hexagon, En.Prelude.Shape
+
+\begin{proposition}
+  \label{prop:fillers}
+  \todo{every polygon view determines the others; fillers from composition}
+\end{proposition}
+% agda: En.Prelude.Fillers
+
+\begin{definition}[Wormholes]
+  \label{def:wormhole}
+  \todo{a cylinder of squares between two polygons}
+\end{definition}
+% agda: En.Prelude.Slide
+
+\begin{lemmarep}[Slide laws]
+  \label{lem:slide-laws}
+  \todo{sliding is unique, symmetric, and composes: slide-uniq, slide-sym, slide-$\cdot$}
+\end{lemmarep}
+% agda: En.Prelude.Slide
+\begin{proof}
+  \todo{from the primitives $\square$-slide-uniq and $\cdot_v$-$\cdot_h$}
+\end{proof}
+
+\begin{proposition}
+  \label{prop:pasting}
+  \todo{pasting polygons along a common edge}
+\end{proposition}
+% agda: En.Prelude.Pasting

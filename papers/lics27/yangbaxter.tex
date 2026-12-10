@@ -1,0 +1,64 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Yang--Baxter Actions}
+\label{sec:yangbaxter}
+% pages: 4
+% outline:
+% - joyal–street: a braiding is determined by a coloured yang–baxter operator on generators
+% - yang–baxter operators in a monoidal groupoid, and yang–baxter actions on a groupoid
+% - homomorphisms of actions, and swap lists as the free action
+% - one element past a list: σ⊳ and yb⊳ by sliding wormholes
+% - a list past a list: ⊳-++, σ⊳-++, β⊳ and its laws
+% - every smg gives a yang–baxter operator on its generators
+% - forward hook: restricting smg functors out of swap lists to yang–baxter operators
+
+\begin{definition}[Yang--Baxter operator]
+  \label{def:ybop}
+  \todo{in a monoidal groupoid: generators $[\blank]$, $\sigma$, $\sigma^2$, the yang--baxter hexagon}
+\end{definition}
+% agda: En.YB.Base.YBOp
+
+\begin{definition}[Yang--Baxter action]
+  \label{def:ybact}
+  \todo{$\triangleright \colon A \to C \to C$ with $\sigma$, $\sigma^2$, the hexagon, on a groupoid $C$}
+\end{definition}
+% agda: En.YB.Base.YBAct, En.YB.Properties.YBOp→YBAct
+
+\begin{definition}[Homomorphism of actions]
+  \label{def:ybact-hom}
+  \todo{$-\triangleright$ and the $-\sigma$ hexagon}
+\end{definition}
+% agda: En.YB.Base.YBActHom
+
+\begin{theoremrep}
+  \label{thm:slist-initial}
+  \todo{$\SList(A)$ is the free yang--baxter action: homs out of it into any action on $C$ over $c : C$ form a contractible type}
+\end{theoremrep}
+% agda: En.YB.Free.isContrYBActHom, En.YB.Free.YBActHom-uniq
+\begin{proof}
+  \todo{by elimination, faces by pasting}
+\end{proof}
+
+\begin{propositionrep}
+  \label{prop:sigma-past-list}
+  \todo{one element past a list: $\sigma\triangleright$ and $\term{yb}\triangleright$}
+\end{propositionrep}
+% agda: En.YB.Swap
+\begin{proof}
+  \todo{the $\term{yb}\triangleright$ wormhole and its faces}
+\end{proof}
+
+\begin{propositionrep}
+  \label{prop:beta-past-list}
+  \todo{a list past a list: $\triangleright$-$\doubleplus$, $\sigma\triangleright$-$\doubleplus$, $\beta\triangleright$ and its laws}
+\end{propositionrep}
+% agda: En.YB.Braid
+\begin{proof}
+  \todo{pentagon pastes}
+\end{proof}
+
+\begin{proposition}
+  \label{prop:smg-ybop}
+  \todo{an smg $B$ with $f \colon A \to B$ gives a yang--baxter operator, $\sigma = \beta$; tensoring is a hom of actions}
+\end{proposition}
+% agda: En.YB.SMG.SMGYBOp, En.YB.SMG.SMGYBAct, En.YB.Properties.⊗-hom

@@ -1,0 +1,72 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Swap Lists are Bags}
+\label{sec:permutations}
+% pages: 3
+% outline:
+% - goal: compute the loops of swap lists, and identify them with permutations
+% - group presentations and their universal property; the coxeter presentation of the symmetric groups
+% - groupoid quotients: vectors up to a group action
+% - the abstract chain: slist ≃ vec//𝔖 ≃ vec//aut ≃ plist ≃ bag
+% - completeness of the coxeter presentation via lehmer codes
+% - the concrete chain: deloopings, B𝔖 ≃ BAut(Fin n)
+% - headline: fsmg ≃ bag, and the truncated variant for any type
+% - still lots todo, will update as we complete it
+% - forward hook: what it took to formalise
+
+\begin{definition}[Coxeter presentation]
+  \label{def:coxeter}
+  \todo{generators $s_i$, relations $s_i^2$, braid, far commutativity; the group $\Sym_n$}
+\end{definition}
+% agda: En.Sn.Presentation, En.GroupPresentation
+
+\begin{definition}[Groupoid quotients]
+  \label{def:gpd-quot}
+  \todo{$\Vect(A)/\!/\Sym$ and $\Vect(A)/\!/\Aut$ as action groupoids}
+\end{definition}
+% agda: En.GroupoidQuotients, En.PList.Base.PList
+
+\begin{propositionrep}
+  \label{prop:slist-vec}
+  \todo{$\SList(A) \simeq \Vect(A)/\!/\Sym$}
+\end{propositionrep}
+% agda: En.Equiv.Abstract.SList≃Vec//𝔖, En.SList.Sym
+\begin{proof}
+  \todo{cells of $\SList$ to coxeter generators and relations}
+\end{proof}
+
+\begin{theoremrep}
+  \label{thm:coxeter}
+  \todo{$\Sym_n \cong \Aut(\Fin[n])$, completeness of the coxeter presentation}
+\end{theoremrep}
+% agda: En.Sn.Permutation, En.LehmerCode, En.Sn.Concrete.B𝔖≃BAut
+\begin{proof}
+  \todo{normal forms via lehmer codes}
+\end{proof}
+
+\begin{proposition}
+  \label{prop:change-group}
+  \todo{$\Vect(A)/\!/\Sym \simeq \Vect(A)/\!/\Aut \simeq \PList(A)$}
+\end{proposition}
+% agda: En.Equiv.Abstract.Vec//𝔖≃Vec//Aut, En.Equiv.Abstract.Vec//Aut≃PList
+
+\begin{proposition}
+  \label{prop:plist-bag}
+  \todo{$\PList(A) \simeq \Bag(A)$ for a groupoid $A$}
+\end{proposition}
+% agda: En.Equiv.Abstract.PList≃Bag
+
+\begin{theorem}[Coherence]
+  \label{thm:fsmg-bag}
+  \todo{$\FSMG(A) \simeq \Bag(A)$ for a groupoid $A$}
+\end{theorem}
+% agda: En.Equiv.Concrete.FSMG≃Bag, En.Bag.Free
+\begin{proof}
+  \todo{\cref{cor:fsmg-slist,prop:slist-vec,prop:change-group,prop:plist-bag}}
+\end{proof}
+
+\begin{corollary}
+  \label{cor:fsmg-truncbag}
+  \todo{$\FSMG(A) \simeq \Trunc[1]{\Bag(A)}$ for any type $A$}
+\end{corollary}
+% agda: En.Bag.Free.FSMG≃TruncBag

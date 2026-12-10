@@ -1,0 +1,60 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Symmetric Monoidal Groupoids}
+\label{sec:background}
+% pages: 3
+% outline:
+% - hott/uf and cubical agda conventions: paths, squares, ap, groupoids; composition order stated once in a margin note
+% - smgs as 1-types with mac lane's data; morphisms as structure squares
+% - the universal property and why free objects are unique
+% - the fsmg hit and its freeness
+% - bags as the semantic side: families over the universe of finite sets
+% - forward hook: the fsmg is free but unwieldy, so we look for a smaller presentation
+
+\begin{definition}[Symmetric monoidal groupoid]
+  \label{def:smg}
+  \todo{$\mathbb{I}$, $\otimes$, $\alpha$, $\Lambda$, $\rho$, $\beta$, triangle, pentagon, hexagon, $\beta^2$, groupoid}
+\end{definition}
+% agda: En.SMG.SMG*, En.SMG.SMG*Sq
+
+\begin{definition}[Symmetric monoidal functor]
+  \label{def:smg-fun}
+  \todo{strong symmetric monoidal functor with coherence squares; a set of structures for a fixed map}
+\end{definition}
+% agda: En.SMG.SMG*Fun*Sq, En.SMG.SMG*Fun*Sq-isSet
+
+\begin{definition}[Free symmetric monoidal groupoid]
+  \label{def:free-smg}
+  \todo{$\eta \colon A \to F$ such that restriction along $\eta$ is an equivalence}
+\end{definition}
+% agda: En.SMG.Free.isFreeSMG
+
+\begin{proposition}
+  \label{prop:free-smg-unique}
+  \todo{any two free smgs on $A$ are equivalent}
+\end{proposition}
+% agda: En.SMG.Free.freeSMG≃
+
+\begin{definition}[$\FSMG$]
+  \label{def:fsmg}
+  \todo{the hit with a constructor per smg operation and axiom}
+\end{definition}
+% agda: En.FSMG.Base.FSMG
+
+\begin{proposition}
+  \label{prop:fsmg-free}
+  \todo{$\FSMG(A)$ is the free smg on $A$}
+\end{proposition}
+% agda: En.FSMG.Properties.isFreeFSMG
+
+\begin{definition}[Bags]
+  \label{def:bag}
+  \todo{$\Bag(A) \defeq \dsum{X : \UFin}{(\El(X) \to A)}$, with $\eta$, $\mathbb{I}$, $\otimes$ by disjoint union}
+\end{definition}
+% agda: En.Bag.Base.Bag, En.UFin.Base, En.Univ.Fam
+
+\begin{proposition}
+  \label{prop:bag-smg}
+  \todo{$\Bag(A)$ is an smg for a groupoid $A$}
+\end{proposition}
+% agda: En.Bag.Properties

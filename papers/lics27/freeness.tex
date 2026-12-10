@@ -1,0 +1,53 @@
+% !TeX root = lics27-fsmg.tex
+
+\section{Swap Lists are Free}
+\label{sec:freeness}
+% pages: 3
+% outline:
+% - goal: smg functors out of swap lists are maps out of A
+% - naive attempt: build the smg functor by elimination, its defect: one face per smg axiom
+% - instead: factor restriction through yang–baxter operators
+% - acting on the unit: ⊳𝕀 is a monoidal functor, equivariant, unique
+% - monoidal functors out of swap lists are yang–baxter operators
+% - preserving β is the same as preserving σ, so smg functors are yang–baxter operators, which are maps out of A
+% - fsmg ≃ slist
+% - forward hook: identify swap lists with bags
+
+\begin{proposition}
+  \label{prop:act-unit}
+  \todo{acting on $\mathbb{I}$ is a monoidal functor $\SList(A) \to B$, the unique equivariant one}
+\end{proposition}
+% agda: En.YB.Monoidal.⊳𝕀, En.YB.Monoidal.⊳𝕀*, En.YB.Monoidal.⊳≡⊗, En.YB.Monoidal.⊳𝕀-uniq*
+
+\begin{theoremrep}
+  \label{thm:ybop-slistmgfun}
+  \todo{monoidal functors $\SList(A) \to B$ are equivalent to yang--baxter operators on $A$ in $B$}
+\end{theoremrep}
+% agda: En.YB.Coherence.YBOp≃SListMGFun
+\begin{proof}
+  \todo{restriction, with inverse by \cref{prop:act-unit}}
+\end{proof}
+
+\begin{proposition}
+  \label{prop:preserves-beta}
+  \todo{a monoidal functor out of $\SList(A)$ preserves $\beta$ iff it preserves $\sigma$}
+\end{proposition}
+% agda: En.YB.Coherence.preservesβ≃preservesσ
+
+\begin{theorem}
+  \label{thm:slist-free}
+  \todo{$\SList(A)$ is the free smg on $A$}
+\end{theorem}
+% agda: En.SList.Free.isFreeSList
+\begin{proof}
+  \todo{combine \cref{thm:ybop-slistmgfun,prop:preserves-beta,prop:smg-ybop}}
+\end{proof}
+
+\begin{corollary}
+  \label{cor:fsmg-slist}
+  \todo{$\FSMG(A) \simeq \SList(A)$}
+\end{corollary}
+% agda: En.Equiv.FSMG≃SList
+\begin{proof}
+  \todo{\cref{prop:free-smg-unique,prop:fsmg-free,thm:slist-free}}
+\end{proof}
