@@ -196,6 +196,19 @@ module _ {a b c d e f : A}
     ⬡∙→⬡₀₅₃₂ : Hexagon∙ p q r s t u → Hexagon₀₅₃₂ p q r s t u
     ⬡∙→⬡₀₅₃₂ = flipSquare ∘ ⬡∙→⬡₀₂₃₅
 
+    --      b₁ ──q₁──→ c₂
+    --     ^             \
+    --    p₀              r₂         d₃ ─────r₂⁻¹──────→ c₂
+    --   /                 v         ↑                   ↑
+    -- a₀        ∙          d₃   ↦   u₅ ∙ t₄ ∙ s₃  ₀₃₂₁  q₁
+    --   \                 ^         │                   │
+    --    u₅              s₃         a₀ ──────p₀───────→ b₁
+    --     v             /
+    --      f₅ ──t₄──→ e₄
+    --
+    ⬡∙→⬡₀₃₂₁ : Hexagon∙ p q r s t u → Hexagon₀₃₂₁ p q r s t u
+    ⬡∙→⬡₀₃₂₁ H = □∙→□ (ap (_∙ sym r) (sym H ∙ assoc p q r) ∙ compPathr-cancel (sym r) (p ∙ q))
+
 module _ {a b c d e f : A}
   {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f} where
   opaque

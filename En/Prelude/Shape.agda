@@ -272,6 +272,24 @@ Pentagon∙ p q r s t = p ∙ q ≡ t ∙ s ∙ r  -- (2,3) cell
 ⬠₀₃₂₁ : ⬠Shape A
 ⬠₀₃₂₁ p q r s t = Square (t ∙ s) q p r  -- 2 1 | 1 1
 
+-- b₁ ────q₁────→ c₂
+-- ↑              ↑
+-- p₀    ₀₁₂₄     s₃ ∙ r₂
+-- │              │
+-- a₀ ────t₄────→ e₄
+--
+⬠₀₁₂₄ : ⬠Shape A
+⬠₀₁₂₄ p q r s t = Square p (s ∙ r) t q  -- 1 2 | 1 1
+
+-- c₂ ───r₂⁻¹───→ d₃
+-- ↑              ↑
+-- p₀ ∙ q₁  ₀₂₃₄  s₃
+-- │              │
+-- a₀ ────t₄────→ e₄
+--
+⬠₀₂₃₄ : ⬠Shape A
+⬠₀₂₃₄ p q r s t = Square (p ∙ q) s t (sym r)  -- 2 1 | 1 1
+
 --      b₁ ──q₁──→ c₂
 --     ^             \
 --    p₀              r₂
@@ -370,6 +388,16 @@ Hexagon₀₂₃₅ p q r s t u = Square (p ∙ q) (t ∙ s) u r  -- 2 1 | 1 2
 Hexagon₀₃₄₅ : ⬡Shape A
 Hexagon₀₃₄₅ p q r s t u = Square (p ∙ q ∙ r) t u (sym s)  -- 3 1 | 1 1
 {-# DISPLAY Square (_∙_ p (_∙_ q r)) t u (sym s) = Hexagon₀₃₄₅ p q r s t u #-}
+
+-- d₃ ─────r₂⁻¹──────→ c₂
+-- ↑                   ↑
+-- u₅ ∙ t₄ ∙ s₃  ₀₃₂₁  q₁
+-- │                   │
+-- a₀ ──────p₀───────→ b₁
+--
+Hexagon₀₃₂₁ : ⬡Shape A
+Hexagon₀₃₂₁ p q r s t u = Square (u ∙ t ∙ s) q p (sym r)  -- 3 1 | 1 1
+{-# DISPLAY Square (_∙_ u (_∙_ t s)) q p (sym r) = Hexagon₀₃₂₁ p q r s t u #-}
 
 -- b₁ ──────q₁───────→ c₂
 -- ↑                   ↑

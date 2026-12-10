@@ -77,6 +77,9 @@ module _ {a b c d : A} {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} w
     □→□∙ : Square p r s q → Square∙ p q r s
     □→□∙ S i j = □-slide (□→□∙-worm p q r s) S j (~ i)
 
+    □→□∙₀₃ : Square p r s q → Square∙₀₃ p q r s
+    □→□∙₀₃ S = assoc p q (sym r) ∙ ap (_∙ sym r) (□→□∙ S) ∙ compPathr-cancel (sym r) s
+
     □∙≃□ : Square∙ p q r s ≃ Square p r s q
     □∙≃□ = isoEquiv □∙→□ □→□∙ (sec , ret)
       where

@@ -93,6 +93,14 @@ record SMG*Sq {ℓ} (El : Type ℓ) : Type ℓ where
 
     is-groupoid : isGroupoid El
 
+  ⬠ : (W X Y Z : El)
+    → Pentagon (α (W ⊗ X) Y Z) (α W X (Y ⊗ Z)) (ap (W ⊗_) (α X Y Z)) (α W (X ⊗ Y) Z) (ap (_⊗ Z) (α W X Y))
+  ⬠ W X Y Z = pentagon (⬠₌ W X Y Z) (⬠₁ W X Y Z) (⬠₂ W X Y Z)
+
+  ⬡ : (X Y Z : El)
+    → Hexagon (α X Y Z) (β X (Y ⊗ Z)) (α Y Z X) (ap (Y ⊗_) (β X Z)) (α Y X Z) (ap (_⊗ Z) (β X Y))
+  ⬡ X Y Z = hexagon (⬡₌ X Y Z) (⬡₁ X Y Z) (⬡₂ X Y Z)
+
   Λ-nat*sq' : {X Y : El} (p : X ≡ Y) → Square (Λ X) (Λ Y) (ap (𝕀 ⊗_) p) p
   Λ-nat*sq' p = homotopyNaturalSq' Λ p
 
