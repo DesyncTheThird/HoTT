@@ -122,3 +122,9 @@ module _ where
 forceSquare : {a b c : A} {p : a ≡ b} {q : c ≡ a}
   → Square p q (q ⁻¹) (p ⁻¹) → Square refl q ((q ∙ p) ⁻¹) (p ⁻¹)
 forceSquare {p = p} {q} _ = □-symᵢ (compPath→Square (sym (rUnit (q ∙ p))))
+
+module _ {a b c d : A} {p : a ≡ b} {q q' : b ≡ c} {r : d ≡ c} {s : a ≡ d} where
+
+  □-uniq₁ : Square p r s q → Square p r s q' → q ≡ q'
+  □-uniq₁ S S' =
+    sym (compPathl-cancel (sym p) q) ∙ ap (sym p ∙_) (□→□∙ S ∙ sym (□→□∙ S')) ∙ compPathl-cancel (sym p) q'
