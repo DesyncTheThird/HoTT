@@ -23,14 +23,32 @@ module _ {ℓ ℓ' ℓ''} {A : Type ℓ} {C : Type ℓ'} {D : Type ℓ''}
 
   module _ (h : Base.YBActHom ActC ActD f) where
 
+    -⊳∷ : (x : A) {u : C} {v : D} → f u ≡ v → f (x C.▸ u) ≡ x D.▸ v
+    -⊳∷ x {u} p = h .-▸ x u ∙ ap (x D.▸_) p
+
+    --                           g₆ ────σ x y v────→ h₇
+    --                           ↑                   ↑
+    --                 x ▸ y ▸ p │         □         │ y ▸ x ▸ p
+    --                           │                   │
+    --                           c₂ ──σ x y (f u)──→ d₃
+    --                           ↑                   ↑
+    -- -▸ x (y ▸ u) ∙ x ▸ -▸ y u │       ₀₂₃₅        │ -▸ y (x ▸ u) ∙ y ▸ -▸ x u
+    --                           │                   │
+    --                           a₀ ──f (σ x y u)──→ f₅
+    --
+    -⊳-swap : (x y : A) {u : C} {v : D} (p : f u ≡ v)
+      → Square (-⊳∷ x (-⊳∷ y p)) (-⊳∷ y (-⊳∷ x p)) (ap f (C.σ x y u)) (D.σ x y v)
+    -⊳-swap x y {u} p =
+      (h .-σ x y u ⬡₀₂₃₅∙₂□ homotopyNaturalSq (D.σ x y) p) □∙₀⬭ B x y □∙₂⬭ B y x
+      where
+        B : (a b : A) → Bigon (h .-▸ a (b C.▸ u) ∙ ap (a D.▸_) (h .-▸ b u) ∙ ap (λ v → a D.▸ b D.▸ v) p)
+                              (-⊳∷ a (-⊳∷ b p))
+        B a b = ap (h .-▸ a (b C.▸ u) ∙_) (sym (ap-∙ (a D.▸_) (h .-▸ b u) (ap (b D.▸_) p)))
+
     -⊳ : (xs : SList A) (w : C) → f (xs C.⊳ w) ≡ xs D.⊳ f w
     -⊳ xs w =
       SListRecPaths.rec (λ xs → f (xs C.⊳ w)) (λ xs → xs D.⊳ f w)
-        refl
-        (λ x {xs} p → h .-▸ x (xs C.⊳ w) ∙ ap (x D.▸_) p)
-        sorry -- TODO: swap case of acting by a list (-⊳)
-        D.isGpd
-        xs
+        refl (λ x → -⊳∷ x) (λ x y → -⊳-swap x y) D.isGpd xs
 
 
 module Free {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
@@ -62,12 +80,6 @@ module Free {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
   ♭♯ : (w : C) → (w ♯) ♭ ≡ w
   ♭♯ w = refl
 
-  ♯♭ : (g : Σ (SList A → C) SL.YBActHom) → (g ♭) ♯ ≡ g
-  ♯♭ g = sorry -- TODO: equivariant maps out of SList are determined by nil (♯♭)
-
-  univ : isEquiv _♭
-  univ = isoToIsEquiv (iso _♭ _♯ ♭♯ ♯♭)
-
   module _ {f g : SList A → C} (hf : SL.YBActHom f) (hg : SL.YBActHom g) where
 
     hom≡ : (H : (xs : SList A) → f xs ≡ g xs)
@@ -82,6 +94,15 @@ module Free {ℓ ℓ'} {A : Type ℓ} {C : Type ℓ'} (Act : YBAct A C) where
                         (ap (y ▸_) (N x v i)) (N y (x :: v) i) (ap (λ xs → H xs i) (swap x y v))}
         (λ i → isPropΠ3 λ _ _ _ → isGroupoid→isPropSquare isGpd)
         (hf .-σ) (hg .-σ) i
+
+  ♯♭ : (g : Σ (SList A → C) SL.YBActHom) → (g ♭) ♯ ≡ g
+  ♯♭ (g , hg) = sym (hom≡ hg (⊳-hom (g nil)) H (λ x xs → △∙→△₀₁₂₂ refl))
+    where
+      H : (xs : SList A) → g xs ≡ xs ⊳ g nil
+      H = SListRecPaths.rec g (_⊳ g nil) refl (λ x → -⊳∷ hg x) (λ x y → -⊳-swap hg x y) isGpd
+
+  univ : isEquiv _♭
+  univ = isoToIsEquiv (iso _♭ _♯ ♭♯ ♯♭)
 
   ⊳-++-σ⊳ : (x : A) (ys v : SList A) (w : C)
     → Square (ap (x ▸_) (⊳-++ ys v w)) (⊳-++ ys (x :: v) w)
