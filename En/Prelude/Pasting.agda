@@ -318,6 +318,22 @@ module _ {a b c d e f g h : A}
   {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f}
   {v : c ≡ g} {x : g ≡ h} {w : d ≡ h} where
 
+  -- g₆ ────x─────→ h₇
+  -- ↑              ↑
+  -- v      □       w
+  -- │              │
+  -- c₂ ────r₂────→ d₃
+  -- ↑              ↑
+  -- p₀ ∙ q₁  ₀₂₃₅  t₄ ∙ s₃
+  -- │              │
+  -- a₀ ────u₅────→ f₅
+  --
+  _⬡₀₂₃₅∙₂□_ : Hexagon₀₂₃₅ p q r s t u → Square v w r x → Octagon∙₀₃₄₇ p q v x w s t u
+  H ⬡₀₂₃₅∙₂□ S =
+    □-slide (□worm (⬭→⬭₀₀₁₁ (assoc p q v)) (⬭refl₀₀₁₁ x)
+                   (⬭→⬭₀₀₁₁ (assoc t s w)) (⬭refl₀₀₁₁ u))
+            (H □∙₁□ S)
+
   --      b₁ ──q₁──→ c₂ ──v──→ g₆
   --     ^             \         \
   --    p₀              r₂  □     x
@@ -329,10 +345,7 @@ module _ {a b c d e f g h : A}
   --      f₅ ──t₄──→ e₄
   --
   _⬡₂□_ : Hexagon p q r s t u → Square v w r x → Octagon∙₀₃₄₇ p q v x w s t u
-  H ⬡₂□ S =
-    □-slide (□worm (⬭→⬭₀₀₁₁ (assoc p q v)) (⬭refl₀₀₁₁ x)
-                   (⬭→⬭₀₀₁₁ (assoc t s w)) (⬭refl₀₀₁₁ u))
-            (⬡∙→⬡₀₂₃₅ (⬡→⬡∙ H) □∙₁□ S)
+  H ⬡₂□ S = ⬡∙→⬡₀₂₃₅ (⬡→⬡∙ H) ⬡₀₂₃₅∙₂□ S
 
 module _ {a b c d e f : A}
   {p : a ≡ b} {q : b ≡ c} {r : c ≡ d} {s : e ≡ d} {t : f ≡ e} {u : a ≡ f} where
