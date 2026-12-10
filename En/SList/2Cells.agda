@@ -200,7 +200,7 @@ module _ (Y Z : SList A) where
               S₁ = homotopyNaturalSq (++-:: x Y) (++-β X Z)
               P : ⬠₀₁₂₃ (++-:: x (Y ++ Z) X) (++-α Y Z (x :: X)) (ap (Y ++_) (++-:: x Z X))
                         (++-:: x Y (Z ++ X)) (ap (x ::_) (++-α Y Z X))
-              P = ⬠∙→⬠₀₁₂₃ (σ⊳-++ x Y Z X)
+              P = σ⊳-++ x Y Z X
               B₂ : Bigon (ap (Y ++_) (ap (x ::_) (++-β X Z)) ∙ ap (Y ++_) (++-:: x Z X)) (ap (Y ++_) (++-β (x :: X) Z))
               B₂ = sym (ap-∙ (Y ++_) (ap (x ::_) (++-β X Z)) (++-:: x Z X))
               B₃ : Bigon (ap (x ::_) (β⊳ X Y Z) ∙ ++-:: x Y (X ++ Z)) (β⊳ (x :: X) Y Z)
