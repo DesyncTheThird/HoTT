@@ -355,3 +355,9 @@ module _ {a b c d e f : A}
   ⬡-ap g H .⬡₌ = ap g (H .⬡₌)
   ⬡-ap g H .⬡₁ = □-ap g (H .⬡₁)
   ⬡-ap g H .⬡₂ = □-ap g (H .⬡₂)
+
+  opaque
+
+    ⬡∙∙-ap : ∀ {ℓ'} {B : Type ℓ'} (g : A → B) → Hexagon∙∙ p q r s t u
+      → Hexagon∙∙ (ap g p) (ap g q) (ap g r) (ap g s) (ap g t) (ap g u)
+    ⬡∙∙-ap g H = sym (ap-∙∙ g p q r) ∙∙ ap (ap g) H ∙∙ ap-∙∙ g u t s

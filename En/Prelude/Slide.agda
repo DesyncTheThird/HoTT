@@ -57,6 +57,21 @@ module _ {a b c a' b' c' a'' b'' c'' : A}
     ∙v-∙h S₀ S₁ T₀ T₁ = sorry -- TODO: interchange of ∙v and ∙h (∙v-∙h)
 
 
+module _ {a b c d e f g h : A}
+  {p : a ≡ b} {q : b ≡ c} {r : d ≡ c} {s : a ≡ d} {w : c ≡ f} {x : e ≡ f} {v : d ≡ e}
+  {w' : f ≡ h} {x' : g ≡ h} {v' : e ≡ g} where
+
+  -- b₁ ──q₁──→ c₂ ──w──→ f₅ ──w'──→ h₇
+  -- ↑          ↑         ↑          ↑
+  -- p₀   □     r₂   □    x    □     x'
+  -- │          │         │          │
+  -- a₀ ──s₃──→ d₃ ──v──→ e₄ ──v'──→ g₆
+  --
+  _∙∙v_∙∙v_ : Square p r s q → Square r x v w → Square x x' v' w'
+    → Square p x' (s ∙∙ v ∙∙ v') (q ∙∙ w ∙∙ w')
+  (S ∙∙v T ∙∙v U) i j = ((λ i → S i j) ∙∙ (λ i → T i j) ∙∙ (λ i → U i j)) i
+
+
 module _ where
 
   private
@@ -545,3 +560,67 @@ module _ where
       (W' : ⬡Wormhole p' q' r' s' t' u' p'' q'' r'' s'' t'' u'') (H : Hexagon∙ p q r s t u)
       → ⬡∙-slide (⬡worm-∙ W W') H ≡ ⬡∙-slide W' (⬡∙-slide W H)
     ⬡∙-slide-∙ W W' H = ap (flip ⬭-slide H) (⬡∙worm-∙ W W') ∙ ⬭-slide-∙ (⬡∙worm W) (⬡∙worm W') H
+
+  ⬡∙∙worm : ⬡Wormhole p q r s t u p' q' r' s' t' u'
+    → ⬭Wormhole (p ∙∙ q ∙∙ r) (u ∙∙ t ∙∙ s) (p' ∙∙ q' ∙∙ r') (u' ∙∙ t' ∙∙ s')
+  ⬡∙∙worm W .e₀ = W .e₀
+  ⬡∙∙worm W .e₁ = W .e₃
+  ⬡∙∙worm W .S₀ = W .S₀ ∙∙v W .S₁ ∙∙v W .S₂
+  ⬡∙∙worm W .S₁ = W .S₅ ∙∙v W .S₄ ∙∙v W .S₃
+
+  -- b₁' ────────────q₁'─────────────→ c₂'
+  -- ↑  ^                             ^│
+  -- │   e₁                         e₂ │
+  -- │    \                         /  │
+  -- │     \                       /   │
+  -- │      \         □           /    │
+  -- │       \                   /     │
+  -- p₀'      \                 /      r₂'
+  -- │         \               /       │
+  -- │     □    \             /  □     │
+  -- │           b₁ ──q₁──→ c₂         │
+  -- │           ↑          │          │
+  -- │           p₀         r₂         │
+  -- │           │          ↓          ↓
+  -- a₀' ─e₀⁻¹─→ a₀   ⬡     d₃ ──e₃──→ d₃'
+  -- │           │          ↑          ↑
+  -- │           u₅         s₃         │
+  -- │           ↓          │          │
+  -- │     □     f₅ ──t₄──→ e₄   □     │
+  -- │          /             \        │
+  -- │         /               \       │
+  -- u₅'      /                 \      s₃'
+  -- │       /                   \     │
+  -- │      /         □           \    │
+  -- │     /                       \   │
+  -- │    /                         \  │
+  -- │   e₅                         e₄ │
+  -- ↓  v                             v│
+  -- f₅' ────────────t₄'─────────────→ e₄'
+  --
+  ⬡∙∙-slide : ⬡Wormhole p q r s t u p' q' r' s' t' u' → Hexagon∙∙ p q r s t u → Hexagon∙∙ p' q' r' s' t' u'
+  ⬡∙∙-slide W = ⬭-slide (⬡∙∙worm W)
+
+  opaque
+
+    ⬡∙∙-slide-fill : (W : ⬡Wormhole p q r s t u p' q' r' s' t' u') (H : Hexagon∙∙ p q r s t u)
+      → PathP (λ i → Square (W .e₀) (W .e₃) (H i) (⬡∙∙-slide W H i))
+          (⬡∙∙worm W .S₀) (⬡∙∙worm W .S₁)
+    ⬡∙∙-slide-fill W = ⬭-slide-fill (⬡∙∙worm W)
+
+    ⬡∙∙-slide-uniq : (W : ⬡Wormhole p q r s t u p' q' r' s' t' u')
+      {H : Hexagon∙∙ p q r s t u} {H' : Hexagon∙∙ p' q' r' s' t' u'}
+      → PathP (λ i → Square (W .e₀) (W .e₃) (H i) (H' i))
+          (⬡∙∙worm W .S₀) (⬡∙∙worm W .S₁)
+      → ⬡∙∙-slide W H ≡ H'
+    ⬡∙∙-slide-uniq W = ⬭-slide-uniq (⬡∙∙worm W)
+
+    ⬡∙∙-slide-refl : (H : Hexagon∙∙ p q r s t u) → ⬡∙∙-slide (⬡worm-refl p q r s t u) H ≡ H
+    ⬡∙∙-slide-refl = ⬭-slide-refl
+
+    ⬡∙∙-slide-sym : (W : ⬡Wormhole p q r s t u p' q' r' s' t' u') (H : Hexagon∙∙ p q r s t u)
+      → ⬡∙∙-slide (⬡worm-sym W) (⬡∙∙-slide W H) ≡ H
+    ⬡∙∙-slide-sym W = ⬭-slide-sym (⬡∙∙worm W)
+
+    ⬡∙∙-slide≃ : ⬡Wormhole p q r s t u p' q' r' s' t' u' → Hexagon∙∙ p q r s t u ≃ Hexagon∙∙ p' q' r' s' t' u'
+    ⬡∙∙-slide≃ W = ⬭-slide≃ (⬡∙∙worm W)
